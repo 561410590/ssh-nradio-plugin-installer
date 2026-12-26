@@ -3,688 +3,374 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="NRadio NROS 插件脚本 V3.3.5，适配 C5800-688 NROS 2.4.1 应用商店，更新 Open-Box、EasyTier、DDNS-GO 及插件版本显示。">
+    <meta name="description" content="NRadio 原厂 NROS 插件安装脚本 V3.3.7。下载脚本和插件，查看机型支持、SSH 安装步骤与更新记录。">
     <meta name="robots" content="index,follow">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta name="color-scheme" content="light">
+    <meta name="color-scheme" content="light dark">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="NRadio 插件工具 V3.3.5">
-    <meta property="og:description" content="V3.3.5 / 2026-11-24，适配 C5800-688 NROS 2.4.1 应用商店，更新 Open-Box、EasyTier、DDNS-GO 及插件版本显示。">
-    <meta name="theme-color" content="#fff1f2">
-    <title>NRadio 插件脚本 V3.3.5 | C5800-688 NROS 2.4.1</title>
+    <meta property="og:title" content="NRadio 插件脚本 V3.3.7 · 应用商店与多线分流">
+    <meta property="og:description" content="更新应用商店界面，适配 C5800-688 的 NROS 2.4.3 多线分流，调整 OpenClash 和 AdGuardHome 联合设置。">
+    <meta name="theme-color" content="#eff4fb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#060c19" media="(prefers-color-scheme: dark)">
+    <title>NRadio 插件脚本 V3.3.7 | 安装教程与更新记录</title>
     <style>
-        /* 
-         * ============================================================
-         * 1. 全局设计规范 (Design Tokens)
-         * ============================================================
-         */
         :root {
-            --rose-50: #fff1f2;
-            --rose-100: #ffe4e6;
-            --rose-200: #fecdd3;
-            --rose-300: #fda4af;
-            --rose-400: #fb7185;
-            --rose-500: #f43f5e;
-            --rose-600: #e11d48;
-            --rose-700: #be185d;
-            --rose-800: #9f1239;
-            --rose-900: #881337;
-            --rose-950: #4c0519;
-            
-            --slate-900: #0f172a;
-            --slate-950: #020617;
-
-            /* 阴影系统 */
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 6px -1px rgba(159, 18, 57, 0.1), 0 2px 4px -1px rgba(159, 18, 57, 0.06);
-            --shadow-lg: 0 20px 25px -5px rgba(159, 18, 57, 0.1), 0 10px 10px -5px rgba(159, 18, 57, 0.04);
-            --shadow-xl: 0 35px 60px -15px rgba(159, 18, 57, 0.3);
-
-            --ease: cubic-bezier(0.4, 0, 0.2, 1);
-            --spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color-scheme: light dark;
+            --page: #eff4fb;
+            --ink: #0d1932;
+            --text: #344664;
+            --quiet: #4c607c;
+            --accent: #005ac9;
+            --accent-soft: rgba(23,117,246,.10);
+            --pane: rgba(250,253,255,.76);
+            --lens: rgba(250,253,255,.55);
+            --lift: rgba(255,255,255,.86);
+            --inset: rgba(104,137,190,.09);
+            --line: rgba(58,90,128,.16);
+            --rim: rgba(255,255,255,.86);
+            --flare: #fff;
+            --shade: 53,86,148;
+            --depth: 0 18px 45px -17px rgba(var(--shade),.23), 0 3px 9px rgba(var(--shade),.045);
+            --edge: inset 0 1px 1px var(--flare), inset 1px 0 2px var(--rim), inset -1px -1px 2px rgba(255,255,255,.42);
+            --tint-a: #bae9ff;
+            --tint-b: #d6d7ff;
+            --ease: cubic-bezier(.22,.8,.2,1);
+            --width: 1140px;
+            --gutter: clamp(20px,5vw,64px);
         }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-        ::selection { background: var(--rose-200); color: var(--rose-950); }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --page:#060c19; --ink:#f3f7ff; --text:#d0daed; --quiet:#acbfdc;
+                --accent:#83caff; --accent-soft:rgba(57,158,255,.18);
+                --pane:rgba(20,29,48,.8); --lens:rgba(17,26,46,.68); --lift:rgba(255,255,255,.12);
+                --inset:rgba(179,203,255,.075); --line:rgba(202,224,255,.14);
+                --rim:rgba(215,234,255,.18); --flare:rgba(240,249,255,.42);
+                --shade:0,0,0; --tint-a:#102f54; --tint-b:#242352;
+                --edge:inset 0 1px 1px var(--flare),inset 1px 0 2px var(--rim),inset -1px -1px 2px rgba(173,216,255,.12);
+            }
+            .wallpaper svg { opacity:.48; filter:saturate(1.45) brightness(.74); }
+            .radio-art { filter:drop-shadow(0 16px 48px #0562ff5c); }
+        }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
         body {
-            background-color: var(--rose-50);
-            color: var(--rose-950);
-            font-family: "SF Pro SC", "HarmonyOS Sans SC", "MiSans", system-ui, sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
+            isolation:isolate; background:var(--page); color:var(--ink);
+            font: 16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+            -webkit-font-smoothing:antialiased; overflow-wrap:break-word;
         }
+        a { color:var(--accent); text-decoration:none; }
+        button { color:inherit; background:none; border:none; font:inherit; }
+        :is(a,button,summary) { cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+        :focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+        [hidden] { display:none !important; }
+        ::selection { background:#227cf9; color:white; }
+        h1,h2,h3 { text-wrap:balance; line-height:1.22; }
+        h2 { font-size:clamp(1.7rem,3.1vw,2.55rem); font-weight:700; letter-spacing:-.045em; }
+        h3 { font-size:1.1rem; letter-spacing:-.016em; font-weight:650; }
+        p { color:var(--text); text-wrap:pretty; }
+        small { color:var(--quiet); font-size:.78rem; font-weight:500; }
+        code,kbd { font: .92em/1.6 ui-monospace,"SFMono-Regular",Consolas,monospace; overflow-wrap:anywhere; }
+        .container,.bar-content { width:calc(100% - 2 * var(--gutter)); max-width:var(--width); margin-inline:auto; }
+        section[id],#historyGrid { scroll-margin-top:106px; }
+        .symbols { position:absolute; overflow:hidden; }
+        .icon { display:block; flex:none; width:1.2em; height:1.2em; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+        .skip-link { position:fixed; z-index:20; top:10px; left:12px; padding:8px 15px; transform:translateY(-150%); background:var(--page); }
+        .skip-link:focus { transform:none; }
+        .wallpaper {
+            position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+            background:radial-gradient(ellipse at 85% 11%,var(--tint-a),transparent 48%),
+                       radial-gradient(ellipse at 15% 64%,var(--tint-b),transparent 43%),
+                       linear-gradient(125deg,var(--page) 12%,var(--tint-a) 105%);
+        }
+        .wallpaper svg {
+            position:absolute; inset:0 0 auto; width:100%; height:max(100%,960px);
+            mask-image:linear-gradient(110deg,transparent 4%,#0002 32%,#000 80%);
+            -webkit-mask-image:linear-gradient(110deg,transparent 4%,#0002 32%,#000 80%);
+        }
+        .progress-wrap { position:fixed; top:0; left:0; z-index:15; width:100%; height:2px; background:linear-gradient(90deg,#007fff,#33d2fc,#816bff); transform:scaleX(0); transform-origin:left; }
 
-        :focus-visible {
-            outline: 3px solid var(--rose-500);
-            outline-offset: 4px;
+        /* A tinted backing stays readable when backdrop filters are unavailable. */
+        .glass {
+            border:1px solid var(--rim); background:var(--pane);
+            box-shadow:var(--edge),var(--depth);
+            border-radius:32px;
         }
+        @supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
+            .glass:not(.history-grid,.steps) {
+                background:linear-gradient(124deg,var(--rim) -80%,transparent 30%,transparent 75%,var(--inset)),var(--lens);
+                -webkit-backdrop-filter:blur(24px) saturate(160%);
+                backdrop-filter:blur(24px) saturate(160%);
+            }
+        }
+        @supports (corner-shape:squircle) {
+            .glass:not(.nav-pill,.btn,.repo,.back-top),.tile,.brand-mark,.qr-frame { corner-shape:squircle; }
+        }
+        .sitebar { position:absolute; z-index:10; inset:22px 0 auto; pointer-events:none; }
+        .bar-content { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+        .bar-content > * { pointer-events:auto; }
+        .brand,.repo,.nav-pill,.nav-link,.btn,.get,.hero-specs,.hero-meta,.hero-meta a,.hero-specs a,.heading a {
+            display:inline-flex; align-items:center; justify-content:center;
+        }
+        .brand { justify-self:start; gap:10px; font-size:23px; color:var(--ink); font-weight:740; letter-spacing:-.055em; }
+        .brand-mark,.tile {
+            width:42px; aspect-ratio:1; flex:none; display:grid; place-items:center; color:#fff;
+            border-radius:13px; background:linear-gradient(150deg,#45d9ff,#1878ff 57%,#3549ed);
+            box-shadow:inset 0 1.5px 2px #fff9,inset 0 -2px 3px #00164322,0 4px 9px rgba(var(--shade),.14);
+        }
+        .brand-mark { width:35px; border-radius:11px; }
+        .brand-mark .icon,.tile .icon { width:59%; height:59%; }
+        .nav-pill { position:fixed; top:18px; left:50%; transform:translateX(-50%); gap:2px; padding:5px; border-radius:40px; }
+        .nav-link,.repo,.btn,.get,.back-top,.hero-meta a {
+            border-radius:100px; transition:transform .25s var(--ease),color .2s,background-color .22s,box-shadow .22s;
+        }
+        .nav-link { gap:6px; padding:0 15px; min-height:40px; font-size:14px; font-weight:570; color:var(--text); white-space:nowrap; }
+        .nav-link .icon { width:17px; height:17px; }
+        .nav-link.active,.nav-link:active {
+            color:var(--accent); background:linear-gradient(155deg,var(--lift),var(--accent-soft) 60%,var(--lift));
+            box-shadow:var(--edge),inset 0 -1px 1px rgba(var(--shade),.12),0 3px 9px rgba(var(--shade),.14);
+        }
+        .repo { justify-self:end; font-weight:620; font-size:14px; gap:8px; padding:10px 17px; color:var(--ink); }
+        .repo .icon { width:18px; height:18px; }
+        .repo span { font-weight:400; color:var(--quiet); }
+        .hero { display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); align-items:center; padding:118px 0 42px; }
+        .hero-content { padding-left:clamp(0px,2.4vw,32px); min-width:0; }
+        .hero-meta { gap:13px; color:var(--quiet); font-size:14px; font-weight:550; font-variant-numeric:tabular-nums; letter-spacing:.035em; }
+        .hero-meta a { gap:5px; font-weight:700; letter-spacing:.005em; padding:4px 11px; background:var(--accent-soft); }
+        .hero-meta .icon,.hero-specs .icon,.heading .icon { width:13px; height:13px; stroke-width:2.3; }
+        h1 { font-size:clamp(2.65rem,4.35vw,3.85rem); margin:17px 0; line-height:1.14; letter-spacing:-.055em; font-weight:730; }
+        h1 span {
+            display:block; font-size:1.61em; margin:0 0 6px -.032em; line-height:1.02; font-weight:760; letter-spacing:-.07em;
+            color:var(--accent); background:linear-gradient(110deg,#028eff 3%,#195bfa 50%,#6e5cff 98%);
+            width:fit-content; padding-right:.075em; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+        }
+        .hero-content > p { font-size:clamp(1rem,1.34vw,1.14rem); line-height:1.65; max-width:25em; }
+        .hero-btns { display:flex; align-items:center; flex-wrap:wrap; gap:13px; margin:29px 0 19px; }
+        .btn { gap:9px; min-height:54px; padding:12px 24px; color:var(--ink); font-size:16px; font-weight:620; line-height:1.3; }
+        .prominent {
+            color:#fff; background:linear-gradient(175deg,#2c9dff,#0769f3 60%,#0050d6);
+            box-shadow:inset 0 2px 3px #fff9,inset 0 -1px 3px #012bad7a,0 9px 21px -6px #0070ff88,0 2px 4px #004de21a;
+            text-shadow:0 1px 3px #002d8a55;
+        }
+        #installer-download::before {
+            content:""; width:19px; height:19px; background:currentColor;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 15v3.5Q4 21 7 21h10q3 0 3-2.5V15'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+        .hero-specs { gap:13px; font-size:14px; color:var(--quiet); }
+        .hero-specs a { gap:2px; color:inherit; }
+        .hero-specs span { border-left:1px solid var(--line); padding-left:13px; }
+        .radio-art { display:block; width:100%; height:auto; max-width:560px; aspect-ratio:7/6; overflow:visible; pointer-events:none; }
+        @media (prefers-color-scheme:dark) {
+            h1 span { background-image:linear-gradient(115deg,#52d6ff,#70aaff 56%,#bbb3ff); }
+        }
+        .block,.support { margin-top:clamp(64px,7vw,96px); }
+        .heading { display:flex; align-items:baseline; gap:20px; justify-content:space-between; margin:0 6px 24px; }
+        .heading p { color:var(--quiet); font-size:15px; }
+        .heading a { gap:5px; font-size:15px; font-weight:550; }
+        .release,.device-list,.support { padding:clamp(24px,3vw,40px); }
+        .release .heading { margin:0 0 26px; }
+        .release h2 { font-size:clamp(1.45rem,2.4vw,1.95rem); }
+        .features { display:grid; grid-template-columns:repeat(4,1fr); }
+        .features article { padding-inline:clamp(18px,2.3vw,32px); border-left:1px solid var(--line); }
+        .features article:first-child { padding-left:0; border:0; }
+        .features article:last-child { padding-right:0; }
+        .features h3 { margin:16px 0 7px; }
+        .features p,.package p,.device-list p,.history-grid p { font-size:14px; line-height:1.68; }
+        .violet { background:linear-gradient(150deg,#bc9aff,#804df5 63%,#5832da); }
+        .teal { background:linear-gradient(145deg,#4ce5ca,#08b7a4 55%,#008787); }
+        .orange { background:linear-gradient(160deg,#ffd263,#ff922e 53%,#fb6521); }
+        .ink { background:linear-gradient(150deg,#687c98,#253753 56%,#0d1829); }
+        .pink { background:linear-gradient(150deg,#ff94bc,#fa497f 58%,#ea1d50); }
 
-        .skip-link {
-            position: fixed; top: 10px; left: 12px; z-index: 10000;
-            padding: 10px 16px; border-radius: 12px; background: var(--rose-950); color: #fff;
-            font-weight: 900; text-decoration: none; transform: translateY(-160%);
-            transition: transform .2s ease;
+        .downloads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:4px 28px; column-gap:42px; }
+        .package { display:grid; align-items:center; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; padding:25px 0; }
+        .package:nth-child(n+3) { border-top:1px solid var(--line); }
+        .package:last-child { grid-column:1/-1; }
+        .package .tile { width:50px; border-radius:15px; }
+        .package small,.step small { display:inline-block; margin-left:5px; }
+        .package p { margin-top:6px; }
+        .get,.subtle { background:var(--accent-soft); color:var(--accent); font-size:14px; padding:9px 16px; min-height:40px; font-weight:650; gap:5px; }
+        .get { min-width:80px; }
+        summary { display:flex; align-items:center; justify-content:space-between; gap:12px; list-style:none; font-weight:600; color:var(--ink); }
+        summary::-webkit-details-marker { display:none; }
+        summary::after {
+            content:""; width:7px; height:7px; flex:none; margin-right:6px;
+            border-right:2px solid currentColor; border-bottom:2px solid currentColor; color:var(--quiet);
+            transform:rotate(-45deg); transition:transform .23s var(--ease);
         }
-        .skip-link:focus { transform: translateY(0); }
-
-        .sr-only {
-            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-            overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+        details[open] > summary::after { transform:rotate(45deg); }
+        .checksum { font-size:12px; color:var(--quiet); }
+        .checksum summary { width:fit-content; color:var(--accent); padding-top:6px; }
+        .checksum summary::after { width:5px; height:5px; }
+        .checksum code { display:block; margin-top:6px; user-select:all; }
+        .steps { padding:0 clamp(22px,4vw,50px); counter-reset:step; }
+        .step { position:relative; padding:32px 0 32px 64px; counter-increment:step; }
+        .step + .step,.step details,.release-archive { border-top:1px solid var(--line); }
+        .step::before {
+            content:counter(step,decimal-leading-zero); position:absolute; left:0; top:29px; width:42px; height:42px; border-radius:50%;
+            display:grid; place-items:center; color:var(--accent); background:var(--accent-soft); font-size:15px; font-weight:700; font-variant-numeric:tabular-nums;
         }
-
-        /* 进度条 */
-        .progress-wrap {
-            position: fixed; top: 0; left: 0; width: 100%; height: 4px;
-            background: linear-gradient(90deg, var(--rose-400), var(--rose-600));
-            z-index: 9999; box-shadow: 0 0 10px rgba(225, 29, 72, 0.3);
-            transform: scaleX(0); transform-origin: left center; will-change: transform;
-        }
-
-        .container { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
-        
-        /* 避免顶部导航栏遮挡内容 */
-        section { scroll-margin-top: 120px; }
-
-        /* 
-         * ============================================================
-         * 2. 导航系统 (Navigation)
-         * ============================================================
-         */
-        .nav-anchor {
-            position: fixed; top: 24px; left: 50%;
-            transform: translateX(-50%); z-index: 2000;
-            width: max-content; max-width: 95%;
-        }
-
-        .nav-pill {
-            display: flex; align-items: center; gap: 5px; padding: 6px;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 100px; box-shadow: var(--shadow-lg);
-            overflow-x: auto; scrollbar-width: none;
-            scroll-snap-type: x proximity; overscroll-behavior-x: contain;
-            touch-action: pan-x;
-        }
-        .nav-pill::-webkit-scrollbar { display: none; }
-
-        .nav-link {
-            text-decoration: none; color: var(--rose-800);
-            font-size: 14px; font-weight: 700; padding: 10px 22px;
-            border-radius: 50px; transition: all 0.3s var(--ease);
-            white-space: nowrap; scroll-snap-align: center;
-        }
-        .nav-link:hover { color: var(--rose-600); background: rgba(255, 255, 255, 0.5); }
-        .nav-link.active {
-            background: var(--rose-700); color: #fff !important;
-            box-shadow: 0 8px 15px rgba(190, 24, 93, 0.3);
-        }
-
-        .nav-v-info {
-            padding: 8px 16px; background: #fff;
-            border: 1px solid var(--rose-100); border-radius: 50px;
-            font-size: 11px; font-weight: 900; color: var(--rose-600);
-            margin-left: 5px; white-space: nowrap;
-        }
-
-        /* 
-         * ============================================================
-         * 3. 英雄区 (Hero Section)
-         * ============================================================
-         */
-        .hero-section {
-            padding: 200px 0 100px; 
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            min-height: 80vh;
-        }
-
-        .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 7.5vw, 6.5rem); font-weight: 1000;
-            line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 24px;
-            background: linear-gradient(135deg, var(--rose-950) 0%, var(--rose-600) 100%);
-            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--rose-800);
-            max-width: 680px; margin-bottom: 45px; opacity: 0.85; font-weight: 600;
-        }
-
-        .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 50px; }
-
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center;
-            padding: 18px 45px; border-radius: 20px; font-weight: 800;
-            text-decoration: none; transition: all 0.4s var(--spring);
-            cursor: pointer; font-size: 1.1rem; white-space: nowrap;
-        }
-
-        .btn-solid {
-            background: linear-gradient(135deg, var(--rose-600), var(--rose-800));
-            color: white; box-shadow: 0 15px 30px rgba(190, 24, 93, 0.3); border: 2px solid transparent;
-        }
-        .btn-solid:hover {
-            transform: translateY(-5px); box-shadow: 0 20px 40px rgba(190, 24, 93, 0.4);
-            background: linear-gradient(135deg, var(--rose-500), var(--rose-700));
-        }
-
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.6); border: 2px solid var(--rose-300);
-            color: var(--rose-800); backdrop-filter: blur(10px); box-shadow: var(--shadow-sm);
-        }
-        .btn-outline:hover {
-            background: #fff; border-color: var(--rose-500);
-            transform: translateY(-5px); box-shadow: 0 15px 30px rgba(190, 24, 93, 0.15);
-        }
-
-        .badge-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 15px; }
-        
-        .badge-item { 
-            background: white; padding: 8px 18px; border-radius: 12px; 
-            font-weight: 800; font-size: 13px; color: var(--rose-700);
-            border: 1px solid var(--rose-100); box-shadow: var(--shadow-sm);
-        }
-
-        .release-panel {
-            width: min(920px, 100%);
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 32px;
-            padding: 14px;
-            border: 1px solid rgba(253, 164, 175, 0.65);
-            border-radius: 26px;
-            background: rgba(255, 255, 255, 0.72);
-            box-shadow: var(--shadow-lg);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-        }
-
-        .release-stat {
-            min-width: 0;
-            padding: 16px 14px;
-            border-radius: 18px;
-            background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,241,242,.78));
-            border: 1px solid var(--rose-100);
-            text-align: left;
-        }
-
-        .release-stat span {
-            display: block;
-            margin-bottom: 4px;
-            color: var(--rose-500);
-            font-size: 11px;
-            font-weight: 900;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-        }
-
-        .release-stat strong {
-            display: block;
-            overflow-wrap: anywhere;
-            color: var(--rose-950);
-            font-size: 15px;
-            font-weight: 1000;
-        }
-
-        .release-notes {
-            margin: 12px 0 90px;
-            padding: 54px;
-            border: 1px solid rgba(253, 164, 175, .72);
-            border-radius: 42px;
-            background:
-                radial-gradient(circle at 88% 8%, rgba(251, 113, 133, .16), transparent 30%),
-                linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,241,242,.86));
-            box-shadow: var(--shadow-lg);
-        }
-
-        .release-notes-head {
-            display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
-            margin-bottom: 32px;
-        }
-        .release-kicker { color: var(--rose-600); font-size: 12px; font-weight: 1000; letter-spacing: .12em; text-transform: uppercase; }
-        .release-notes h2 { margin-top: 7px; font-size: clamp(2rem, 4.4vw, 3.3rem); line-height: 1.12; letter-spacing: -.035em; }
-        .release-date-chip {
-            flex: 0 0 auto; padding: 10px 16px; border: 1px solid var(--rose-200); border-radius: 999px;
-            background: rgba(255,255,255,.86); color: var(--rose-700); font-size: 13px; font-weight: 1000;
-        }
-
-        .fix-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-        .fix-card {
-            min-width: 0; padding: 22px; border: 1px solid var(--rose-100); border-radius: 22px;
-            background: rgba(255,255,255,.9); box-shadow: var(--shadow-sm);
-        }
-        .fix-card span { display: block; margin-bottom: 10px; color: var(--rose-500); font-size: 11px; font-weight: 1000; letter-spacing: .08em; text-transform: uppercase; }
-        .fix-card strong { display: block; margin-bottom: 8px; color: var(--rose-950); font-size: 1.05rem; }
-        .fix-card p { color: var(--rose-800); font-size: .9rem; line-height: 1.65; opacity: .86; }
-        .plugin-section .fix-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .plugin-section .fix-card { display: flex; flex-direction: column; }
-        .plugin-section .fix-card p { flex: 1; }
-        .plugin-section code { overflow-wrap: anywhere; }
-        .plugin-download { width: 100%; margin-top: 18px; padding: 12px 18px; border-radius: 14px; font-size: .9rem; }
-
-        .checksum-panel {
-            display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px;
-            margin-top: 22px; padding: 20px 22px; border: 1px dashed var(--rose-300); border-radius: 22px;
-            background: rgba(255,255,255,.78);
-        }
-        .checksum-panel p { margin-bottom: 7px; color: var(--rose-700); font-size: 12px; font-weight: 1000; }
-        .checksum-panel code { display: block; color: var(--rose-950); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; overflow-wrap: anywhere; }
-        .checksum-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 9px; color: var(--rose-700); font-size: 12px; font-weight: 800; }
-        .build-notice {
-            margin-top: 18px; padding: 14px 17px; border: 1px solid rgba(244, 63, 94, .18); border-radius: 16px;
-            background: rgba(255,255,255,.68); color: var(--rose-800); font-size: 13px; font-weight: 750; line-height: 1.75;
-        }
-        .copy-mini {
-            min-width: 110px; padding: 11px 15px; border: 1px solid var(--rose-300); border-radius: 14px;
-            background: #fff; color: var(--rose-700); font: inherit; font-size: 13px; font-weight: 1000;
-            cursor: pointer; transition: border-color .22s var(--ease), transform .22s var(--ease), box-shadow .22s var(--ease);
-        }
-        .copy-mini:hover { border-color: var(--rose-500); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-
-        /* 
-         * ============================================================
-         * 4. 保姆级教程区 (Tutorial Pipeline)
-         * ============================================================
-         */
-        .guide-container {
-            background: white; border-radius: 60px; padding: 100px 80px;
-            border: 1px solid var(--rose-100); box-shadow: var(--shadow-lg); margin: 80px 0;
-        }
-
-        .guide-header { text-align: center; margin-bottom: 80px; }
-        .guide-header h2 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 1000; letter-spacing: -1px; line-height: 1.2;}
-
-        .step-list { display: flex; flex-direction: column; gap: 60px; position: relative;}
-        
-        .step-list::before {
-            content: ""; position: absolute; left: 39px; top: 0; bottom: 0; width: 2px;
-            background: linear-gradient(to bottom, var(--rose-200) 80%, transparent); z-index: 0;
-        }
-
-        .step-item { display: grid; grid-template-columns: 80px 1fr; gap: 40px; position: relative; z-index: 1; }
-
-        .step-index {
-            width: 80px; height: 80px; background: var(--rose-700); color: white;
-            border-radius: 28px; display: flex; align-items: center; justify-content: center;
-            font-size: 2rem; font-weight: 1000; box-shadow: 0 15px 30px rgba(190, 24, 93, 0.2);
-            position: relative;
-        }
-
-        .step-content { align-self: center; }
-        .step-content h3 { font-size: 1.8rem; font-weight: 900; margin-bottom: 12px; color: var(--rose-950); }
-        .step-content p { font-size: 1.1rem; color: var(--rose-800); opacity: 0.85; margin-bottom: 24px; font-weight: 500;}
-
-        .data-card {
-            background: var(--rose-50); padding: 24px 30px; border-radius: 24px;
-            border: 1px solid var(--rose-100); display: block; width: 100%;
-            word-break: break-all; overflow-wrap: break-word;
-        }
-        .data-card a.btn-outline { margin-top: 10px; padding: 12px 24px; font-size: 14px; border-radius: 14px; }
-        .ssh-guide-steps {
-            margin: 18px 0 22px 24px; display: grid; gap: 10px;
-            color: var(--rose-950); font-size: 15px; font-weight: 750;
-            line-height: 1.7; text-align: left; word-break: normal;
-        }
-        .ssh-guide-figure {
-            margin: 24px 0 4px; overflow: hidden; border-radius: 22px;
-            border: 1px solid var(--rose-200); background: #fff;
-            box-shadow: 0 16px 36px rgba(136, 19, 55, 0.12);
-        }
-        .ssh-guide-figure img { display: block; width: 100%; height: auto; }
-        .ssh-guide-figure figcaption {
-            padding: 14px 18px; color: var(--rose-800); font-size: 13px;
-            font-weight: 750; line-height: 1.6; text-align: left; word-break: normal;
-        }
-
+        .step h3 { font-size:1.32rem; line-height:1.7; }
+        .step p { margin:8px 0 18px; font-size:15px; }
+        .step > :last-child { margin-bottom:0; }
+        .step summary,.release-archive summary { padding:15px 0; font-size:15px; }
+        .step details:last-child:not([open]) { margin-bottom:-12px; }
+        .step p code,.params code,kbd { background:var(--inset); padding:2px 5px; border-radius:5px; }
+        .step p a { color:var(--accent); padding-inline:3px; font-weight:600; }
+        .guide-image { max-width:100%; width:auto; height:auto; display:block; border-radius:15px; border:1px solid var(--line); margin:18px 0; }
+        .params { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px 28px; padding:18px 22px; color:var(--text); background:var(--inset); border-radius:18px; font-size:14px; }
+        .params dt { color:var(--accent); font-weight:620; margin-bottom:3px; }
+        .params + p { margin-top:18px; }
         .code-well {
-            margin-top: 30px; background: var(--rose-50);
-            padding: 24px 24px 38px 24px; border-radius: 20px; 
-            border: 2px dashed var(--rose-200);
-            position: relative; cursor: pointer; transition: all 0.3s var(--ease);
-            box-shadow: inset 0 0 15px rgba(255,255,255,0.5);
-            display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+            display:flex; width:100%; gap:18px; align-items:center; justify-content:space-between; text-align:left;
+            margin:13px 0 20px; padding:16px 19px; font-size:15px; background:var(--inset);
+            box-shadow:inset 0 1px 2px rgba(var(--shade),.09); border-radius:17px; border:1px solid var(--line);
         }
-        .code-well:hover { background: white; border-color: var(--rose-400); box-shadow: var(--shadow-md); }
-        .code-well:active { transform: translateY(1px); }
-        .code-well code { color: var(--rose-700); font-weight: 700; font-size: 14px; font-family: monospace; overflow-wrap: anywhere; word-break: break-all; white-space: pre-wrap; display: block;}
-
-        .copy-info {
-            position: absolute; right: 20px; bottom: 12px;
-            font-size: 11px; color: var(--rose-400); font-weight: 800;
-            text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s ease;
+        .code-well code { min-width:0; user-select:all; }
+        .copy-info { color:var(--accent); flex:none; font-size:13px; font-weight:620; }
+        .device-list ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; gap:25px 30px; }
+        .device-list li { display:flex; align-items:center; gap:15px; }
+        .device-list .icon { width:28px; height:28px; color:var(--accent); stroke-width:1.65; }
+        .device-list strong { font-size:16px; }
+        .device-list > p { margin:27px 0 20px; color:var(--text); background:var(--inset); padding:14px 18px; border-radius:16px; }
+        .release-archive p { margin-bottom:10px; }
+        .release-archive:last-child { margin-bottom:-10px; }
+        .fix-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 42px; padding:10px 0; }
+        .fix-card span { display:block; color:var(--accent); font-size:13px; margin-bottom:3px; font-weight:600; }
+        .fix-card p { margin-top:5px; }
+        .history-grid { overflow:hidden; }
+        .v-card { display:grid; align-items:baseline; grid-template-columns:90px 210px 1fr; gap:13px; padding:20px 32px; }
+        .v-card + .v-card { border-top:1px solid var(--line); }
+        .v-card.is-latest { background:linear-gradient(110deg,var(--accent-soft),transparent); }
+        .v-card h3 { font-size:15px; line-height:1.5; font-weight:630; font-variant-numeric:tabular-nums; }
+        .v-card h3:first-child { grid-column:1/3; }
+        .v-badge { justify-self:start; color:var(--accent); background:var(--accent-soft); font-size:12px; font-weight:650; border-radius:20px; padding:4px 10px; }
+        .is-latest .v-badge { color:white; background:#0769dc; }
+        .history-grid.is-collapsed .v-card:nth-child(n+9) { display:none; }
+        .history-toggle { display:flex; margin:24px auto 0; min-height:46px; font-size:15px; color:var(--accent); }
+        .support { display:flex; align-items:center; justify-content:space-between; gap:30px; padding-inline:clamp(30px,6vw,78px); }
+        .support h2 { margin:18px 0 12px; }
+        .support p { margin-top:6px; font-size:15px; }
+        .support figure { text-align:center; flex:none; }
+        .qr-frame { width:166px; height:166px; background:white; border-radius:22px; padding:9px; box-shadow:var(--depth); }
+        .qr-frame img { display:block; width:100%; height:100%; object-fit:contain; border-radius:14px; }
+        #donateQrFallback { display:none; align-items:center; justify-content:center; color:#7c2345; height:100%; font-size:14px; }
+        .support figcaption { color:var(--quiet); font-size:12px; margin-top:10px; }
+        .back-top { position:fixed; right:22px; bottom:24px; z-index:5; width:46px; height:46px; display:grid; place-items:center; color:var(--accent); visibility:hidden; opacity:0; transition:opacity .25s,visibility .25s; }
+        .back-top .icon { transform:rotate(-90deg); }
+        .back-top.is-visible { opacity:1; visibility:visible; }
+        footer { display:flex; justify-content:space-between; gap:14px; padding:33px 4px 50px; font-size:12px; color:var(--quiet); }
+        @media (hover:hover) {
+            .nav-link:not(.active):hover,.get:hover,.subtle:hover { background-color:var(--lift); color:var(--accent); }
+            .btn:hover,.repo:hover,.get:hover { transform:translateY(-2px); }
+            .prominent:hover { filter:brightness(1.06); }
+            .heading a:hover,.hero-specs a:hover,summary:hover { color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+            .code-well:hover { border-color:var(--accent); }
         }
-
-        .danger-card {
-            background: #fff1f2; padding: 40px; border-radius: 40px;
-            border: 2px solid #fecdd3; margin-top: 80px;
+        .btn:active,.get:active,.repo:active,.nav-link:active,.back-top:active { transform:scale(.96); }
+        @media (max-width:1050px) {
+            .nav-link { padding:0 11px; }
+            .hero-content { padding-left:0; }
+            .hero-btns .btn { padding:12px 17px; font-size:15px; min-height:50px; }
+            .features { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:26px; }
+            .features article:nth-child(odd) { padding-left:0; border-left:0; }
+            .features article:nth-child(even) { padding-right:0; }
+            .features h3 { margin-top:10px; }
+            .device-list ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .downloads { grid-template-columns:1fr; }
+            .package + .package { border-top:1px solid var(--line); }
+            .v-card { grid-template-columns:84px 172px 1fr; }
         }
-        .danger-card h4 { color: var(--rose-700); font-size: 1.5rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-        .danger-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; list-style: none; }
-        .danger-grid li { position: relative; padding-left: 28px; font-weight: 700; color: var(--rose-950); font-size: 15px;}
-        .danger-grid li::before { content: "✕"; position: absolute; left: 0; color: var(--rose-600); font-size: 1.3rem; line-height: 1.4;}
-
-        /* 
-         * ============================================================
-         * 5. 适配列表 (Device Grid)
-         * ============================================================
-         */
-        .device-section { 
-            padding: 120px 0; background: var(--slate-950); 
-            border-radius: 70px; color: white; margin: 40px 0; box-shadow: var(--shadow-xl);
+        @media (max-width:865px) {
+            .nav-link .icon { display:none; }
+            .hero-btns { gap:8px; }
+            .hero-btns .btn { font-size:14px; padding-inline:13px; gap:6px; }
+            .hero-btns .btn.glass .icon { display:none; }
+            .block > .heading { display:block; }
+            .heading p { margin-top:9px; }
+            .v-card { grid-template-columns:auto 1fr; gap:7px 12px; }
+            .v-card p { grid-column:1/-1; }
         }
-        .device-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 60px; }
-
-        .device-card {
-            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
-            padding: 45px 30px; border-radius: 32px; text-align: center;
-            transition: all 0.4s var(--ease); position: relative; overflow: hidden; backdrop-filter: blur(10px);
-        }
-        .device-card:hover {
-            border-color: rgba(251, 113, 133, 0.5); background: rgba(255,255,255,0.06);
-            transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(225, 29, 72, 0.2);
-        }
-        .device-card strong { font-size: 1.8rem; font-weight: 1000; display: block; margin-bottom: 12px; color: #fff; position: relative; z-index: 5; }
-        .device-card span { font-size: 13px; color: var(--rose-300); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; position: relative; z-index: 5; }
-
-        .device-card.is-coming {
-            border-style: dashed;
-            border-color: rgba(251, 191, 36, 0.55);
-            background: linear-gradient(145deg, rgba(251, 191, 36, 0.09), rgba(255,255,255,0.03));
-        }
-        .device-card.is-coming:hover {
-            border-color: rgba(251, 191, 36, 0.85);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 24px rgba(251, 191, 36, 0.18);
-        }
-        .device-card.is-coming span { color: #fcd34d; }
-
-        .device-footer-text {
-            color: rgba(255,255,255,0.5); margin-top: 40px; font-weight: 700;
-            text-align: center; font-size: 15px; letter-spacing: 1px;
-        }
-
-        /* 
-         * ============================================================
-         * 6. 版本墙 (History Archive)
-         * ============================================================
-         */
-        .history-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
-            gap: 20px; 
-            margin-top: 60px; 
-        }
-
-        .history-grid.is-collapsed .v-card:nth-child(n + 9) { display: none; }
-
-        .v-card {
-            background: white; padding: 24px 20px; border-radius: 24px;
-            border: 1px solid var(--rose-100); transition: 0.3s var(--ease); display: flex; flex-direction: column;
-        }
-
-        .v-card.is-latest {
-            grid-column: span 2;
-            padding: 34px;
-            border-color: var(--rose-300);
-            background:
-                radial-gradient(circle at top right, rgba(251, 113, 133, .18), transparent 42%),
-                linear-gradient(145deg, #fff, #fff1f2);
-            box-shadow: var(--shadow-lg);
-        }
-        .v-card:hover { 
-            transform: translateY(-4px); 
-            box-shadow: var(--shadow-md); 
-            border-color: var(--rose-300); 
-        }
-
-        .v-badge {
-            display: inline-block; padding: 4px 12px; background: var(--rose-700);
-            color: white; border-radius: 8px; font-weight: 900; font-size: 11px;
-            margin-bottom: 15px; letter-spacing: 1px; width: max-content;
-        }
-
-        .v-card h5 { font-size: 1.2rem; font-weight: 900; margin-bottom: 10px; color: var(--rose-950); }
-        .v-card p { 
-            font-size: 0.9rem; color: var(--rose-800); opacity: 0.85; font-weight: 500;
-            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
-            overflow: hidden; text-overflow: ellipsis; line-height: 1.5;
-        }
-
-        .v-card.is-latest p {
-            display: block;
-            overflow: visible;
-            font-size: 1rem;
-            line-height: 1.75;
-            opacity: .92;
-        }
-
-        .history-toggle {
-            display: block;
-            min-width: 220px;
-            margin: 32px auto 0;
-            padding: 14px 24px;
-            border: 1px solid var(--rose-200);
-            border-radius: 16px;
-            background: rgba(255,255,255,.82);
-            color: var(--rose-700);
-            box-shadow: var(--shadow-sm);
-            font: inherit;
-            font-weight: 900;
-            cursor: pointer;
-            transition: all .25s var(--ease);
-        }
-
-        .history-toggle:hover {
-            border-color: var(--rose-400);
-            background: #fff;
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
-
-        /* 
-         * ============================================================
-         * 7. 赞赏打赏 (Donation Gift)
-         * ============================================================
-         */
-        .donate-section { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; margin: 100px 0; }
-        .donate-gift {
-            background: linear-gradient(135deg, var(--rose-700), var(--rose-950));
-            padding: 60px 40px; border-radius: 48px; color: white; text-align: center; box-shadow: var(--shadow-xl);
-        }
-        .donate-gift h2 { font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 1000; letter-spacing: -2px; line-height: 1.1; }
-
-        .qr-frame {
-            background: white; padding: 20px; border-radius: 32px; display: inline-block;
-            margin-top: 35px; box-shadow: 0 30px 60px rgba(0,0,0,0.4); transition: 0.5s var(--spring);
-        }
-        .qr-frame:hover { transform: scale(1.05) rotate(2deg); }
-        .qr-frame img { width: 220px; height: auto; display: block; border-radius: 16px; }
-        .qr-fallback {
-            display: none; width: 220px; min-height: 180px; align-items: center; justify-content: center;
-            padding: 22px; border-radius: 16px; background: var(--rose-50); color: var(--rose-900);
-            font-size: 14px; font-weight: 900; line-height: 1.7;
-        }
-
-        .owner-txt { margin-top: 24px; font-size: 1.5rem; font-weight: 900; opacity: 0.9;}
-
-        .letter-content h2 { font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 900; margin-bottom: 20px; color: var(--rose-950);}
-        .letter-content p { font-size: 1.1rem; color: var(--rose-800); margin-bottom: 20px; font-weight: 500;}
-
-        /* 页脚 */
-        footer { padding: 80px 24px; text-align: center; border-top: 1px solid var(--rose-100); background: #fff; }
-        .footer-logo { font-size: 1.8rem; font-weight: 1000; color: var(--rose-900); margin-bottom: 10px; display: block; }
-        .footer-pause { max-width: 760px; margin: 0 auto 22px; padding: 18px 22px; border: 1px solid rgba(244, 63, 94, .18); border-radius: 18px; background: rgba(255, 241, 242, .62); color: var(--rose-700); font-size: 14px; font-weight: 900; line-height: 1.8; }
-        .footer-copy { color: var(--rose-700); font-size: 13px; font-weight: 700; }
-
-        .back-top {
-            position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 1900;
-            width: 48px; height: 48px; border: 1px solid rgba(244, 63, 94, .25); border-radius: 16px;
-            background: rgba(255,255,255,.92); color: var(--rose-800); box-shadow: var(--shadow-lg);
-            font: inherit; font-size: 20px; font-weight: 1000; cursor: pointer; opacity: 0; pointer-events: none;
-            transform: translateY(12px); transition: opacity .2s var(--ease), transform .2s var(--ease), border-color .2s var(--ease);
-            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-        }
-        .back-top:hover { border-color: var(--rose-500); }
-        .back-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
-
-        /* ==================== 响应式断点 (Responsive) ==================== */
-        @media (max-width: 1100px) {
-            .hero-section { padding-top: 160px; padding-bottom: 80px; }
-            .guide-container { padding: 60px 40px; border-radius: 40px;}
-            .donate-section { grid-template-columns: 1fr; text-align: center; }
-            .letter-content { padding: 0 20px;}
-            .fix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-
-        @media (max-width: 768px) {
-            .nav-anchor {
-                top: max(10px, env(safe-area-inset-top));
-                left: 12px;
-                width: calc(100% - 24px);
-                max-width: none;
-                transform: none;
-            }
-            .nav-pill { width: 100%; }
-            .release-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .step-list::before { display: none; }
-            .step-item { grid-template-columns: 1fr; text-align: center; justify-items: center; gap: 20px;}
-            .device-section { padding: 80px 20px; border-radius: 40px;}
-            .history-grid { grid-template-columns: 1fr; }
-            .v-card.is-latest { grid-column: span 1; padding: 28px 24px; }
-            .danger-card { padding: 30px 20px; border-radius: 24px;}
-            .danger-grid li { text-align: left; }
-            .release-notes { padding: 36px 28px; border-radius: 32px; }
-            .release-notes-head { align-items: flex-start; flex-direction: column; }
-            .plugin-section .fix-grid { grid-template-columns: 1fr; }
-        }
-
-        @media (max-width: 480px) {
-            .container { padding-left: 16px; padding-right: 16px; }
-            .nav-anchor {
-                top: max(8px, env(safe-area-inset-top));
-                left: 10px;
-                width: calc(100% - 20px);
-            }
+        @media (max-width:720px) {
+            :root { --gutter:18px; }
+            html { scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom)); }
+            section[id],#historyGrid { scroll-margin-top:20px; }
+            .sitebar { top:calc(14px + env(safe-area-inset-top)); }
+            .brand { font-size:20px; gap:7px; }
+            .brand-mark { width:31px; border-radius:10px; }
+            .repo { font-size:13px; padding:7px 12px; gap:6px; }
             .nav-pill {
-                display: grid;
-                grid-template-columns: repeat(6, minmax(0, 1fr));
-                gap: 2px;
-                padding: 5px;
-                overflow: hidden;
-                scroll-snap-type: none;
+                inset:auto auto calc(10px + env(safe-area-inset-bottom)) 50%;
+                width:min(94vw,480px); border-radius:34px; padding:5px; gap:0;
             }
-            .nav-link {
-                min-width: 0;
-                padding: 9px 2px;
-                font-size: 11px;
-                line-height: 1.2;
-                text-align: center;
-                letter-spacing: -.03em;
-            }
-            .nav-v-info { display: none; }
-            .hero-section {
-                min-height: auto;
-                padding-top: 88px;
-                padding-bottom: 52px;
-            }
-            .hero-title {
-                font-size: clamp(2.55rem, 11.6vw, 3.15rem);
-                line-height: 1.02;
-                margin-bottom: 18px;
-            }
-            .hero-subtitle {
-                font-size: .96rem;
-                line-height: 1.65;
-                margin-bottom: 24px;
-            }
-            .hero-btns {
-                width: 100%;
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 10px;
-                margin-bottom: 24px;
-            }
-            .btn { width: 100%; padding: 16px; font-size: 1rem;}
-            .hero-btns .btn {
-                min-width: 0;
-                padding: 13px 8px;
-                border-radius: 16px;
-                font-size: .92rem;
-            }
-            .hero-btns .btn:first-child { grid-column: 1 / -1; }
-            .hero-content > .badge-list {
-                width: 100%;
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-                margin-top: 0;
-            }
-            .hero-content > .badge-list .badge-item {
-                min-width: 0;
-                padding: 7px 5px;
-                font-size: 11px;
-                line-height: 1.4;
-                overflow-wrap: anywhere;
-            }
-            .qr-frame img { width: 180px; }
-            .qr-fallback { width: 180px; min-height: 150px; }
-            .donate-gift { padding: 40px 20px; border-radius: 32px;}
-            .data-card { padding: 20px; border-radius: 16px; }
-            .ssh-guide-steps { margin-left: 20px; }
-            .ssh-guide-figure { border-radius: 14px; }
-            .ssh-guide-figure figcaption { padding: 12px 14px; }
-            .code-well { padding: 16px 16px 36px 16px; }
-            .release-panel {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-                margin-top: 22px;
-                padding: 8px;
-                border-radius: 20px;
-            }
-            .release-stat { padding: 11px 10px; border-radius: 14px; }
-            .release-stat span { margin-bottom: 2px; font-size: 9px; }
-            .release-stat strong { font-size: 13px; }
-            .release-stat { text-align: center; }
-            .release-notes { margin-bottom: 58px; padding: 28px 18px; border-radius: 26px; }
-            .release-notes-head { margin-bottom: 22px; }
-            .fix-grid { grid-template-columns: 1fr; gap: 10px; }
-            .fix-card { padding: 18px; border-radius: 18px; }
-            .checksum-panel { grid-template-columns: 1fr; padding: 18px; }
-            .copy-mini { width: 100%; }
+            .nav-pill.glass { background-color:var(--pane); }
+            .nav-link { flex:1; min-width:0; flex-direction:column; padding:5px 0; gap:2px; font-size:11px; min-height:51px; }
+            .nav-link .icon { display:block; width:21px; height:21px; }
+            .wallpaper svg { height:720px; width:158%; left:-52%; opacity:.52; }
+            .hero { display:flex; flex-direction:column; padding:calc(64px + env(safe-area-inset-top)) 0 34px; text-align:center; }
+            .radio-art { order:-1; width:min(64vw,255px); margin-bottom:8px; }
+            .hero-content { width:100%; }
+            .hero-meta,.hero-specs { font-size:13px; }
+            h1 { margin:12px 0; font-size:clamp(31px,8vw,43px); letter-spacing:-.045em; }
+            h1 span { margin:0 auto 4px; font-size:1.45em; }
+            .hero-content > p { margin:auto; max-width:21em; font-size:15px; }
+            .hero-btns { justify-content:center; margin:20px 0 15px; gap:10px; }
+            .hero-btns .btn { padding:12px 17px; min-height:48px; }
+            .block,.support { margin-top:46px; }
+            .release,.device-list,.support { padding:22px; }
+            .heading,.release .heading { margin:0 0 17px; gap:12px; }
+            .heading a { font-size:14px; }
+            .features { grid-template-columns:1fr; row-gap:0; }
+            .features article,.features article:nth-child(even) { padding:16px 0; border-left:0; display:grid; grid-template-columns:40px 1fr; gap:4px 13px; }
+            .features article:first-child { padding-top:4px; }
+            .features article + article { border-top:1px solid var(--line); }
+            .features article:last-child { padding-bottom:0; }
+            .features .tile { grid-row:1/3; width:40px; }
+            .features h3 { margin:1px 0 0; font-size:16px; }
+            .downloads,.steps { padding:0 20px; }
+            .package { gap:12px; padding:20px 0; grid-template-columns:42px minmax(0,1fr) auto; }
+            .package .tile { width:42px; border-radius:13px; }
+            .package h3 { font-size:16px; }
+            .package small { display:block; margin:3px 0 0; }
+            .get { padding:8px 12px; min-width:0; font-size:13px; }
+            .step { padding:24px 0; }
+            .step h3 { padding-left:45px; min-height:34px; line-height:34px; font-size:18px; }
+            .step::before { top:24px; width:34px; height:34px; font-size:13px; }
+            .params,.fix-grid { grid-template-columns:1fr; }
+            .params { padding:15px; gap:10px; }
+            .params div { display:grid; grid-template-columns:54px 1fr; gap:9px; }
+            .code-well { flex-direction:column; align-items:stretch; gap:9px; font-size:14px; padding:14px; }
+            .copy-info { align-self:flex-end; }
+            .device-list ul { row-gap:16px; }
+            .v-card { padding:18px 22px; }
+            .support { flex-direction:column; text-align:center; gap:20px; }
+            .support .tile { margin:auto; }
+            footer { padding:26px 12px calc(106px + env(safe-area-inset-bottom)); flex-direction:column; gap:4px; text-align:center; }
+            .back-top { bottom:calc(84px + env(safe-area-inset-bottom)); right:12px; width:40px; height:40px; }
         }
-
-        @media (max-width: 350px) {
-            .nav-link { font-size: 10px; }
-            .hero-title { font-size: 2.35rem; }
-            .hero-content > .badge-list .badge-item { font-size: 10px; }
+        @media (max-width:520px) {
+            .device-list ul { grid-template-columns:1fr; }
+            .package { grid-template-columns:minmax(0,1fr) auto; gap:9px; }
+            .package .tile { display:none; }
+            .hero-btns .btn { padding-inline:13px; }
         }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
+        @media (max-width:370px) {
+            .hero-btns { flex-direction:column; }
+            .hero-btns .btn { width:100%; }
+            .hero-specs { gap:8px; font-size:12px; }
+            .hero-specs span { padding-left:8px; }
         }
-
-        @media (forced-colors: active) {
-            .hero-title { background: none; -webkit-text-fill-color: CanvasText; color: CanvasText; }
-            .nav-pill, .release-panel, .release-notes, .guide-container, .v-card { border: 1px solid CanvasText; }
+        @media (prefers-reduced-motion:reduce) {
+            html { scroll-behavior:auto; }
+            *,*::before,*::after { transition:none !important; }
+        }
+        @media (prefers-reduced-transparency:reduce) {
+            .wallpaper { display:none; }
+            body .glass[class] { background:var(--page); backdrop-filter:none; -webkit-backdrop-filter:none; }
+        }
+        @media (forced-colors:active) {
+            h1 span { -webkit-text-fill-color:CanvasText; }
+            .wallpaper { display:none; }
+            .glass,.btn,.get,.nav-link.active { border:1px solid CanvasText; }
         }
     </style>
     <script>
@@ -702,413 +388,454 @@
 <body>
 
     <a class="skip-link" href="#main-content">跳到主要内容</a>
-    <noscript><p style="margin:12px; padding:12px 16px; border-radius:12px; background:#fff; color:#881337; font-weight:800;">页面主体可正常阅读；复制按钮和滚动导航需要启用 JavaScript。</p></noscript>
-
-    <div class="progress-wrap" id="pBar" role="progressbar" aria-label="页面阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-
-    <div class="nav-anchor">
-        <nav class="nav-pill" aria-label="页面章节导航">
-            <a href="#home" class="nav-link active" aria-current="page">首页</a>
-            <a href="#plugins" class="nav-link">插件介绍</a>
-            <a href="#tutorial" class="nav-link">安装教程</a>
-            <a href="#compatibility" class="nav-link">适配列表</a>
-            <a href="#history" class="nav-link">更新记录</a>
-            <a href="#donate" class="nav-link">打赏支持</a>
-            <div class="nav-v-info" aria-label="当前版本说明">V3.3.5</div>
-        </nav>
+    <noscript><p>复制命令和滚动导航需要 JavaScript。</p></noscript>
+    <svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8a15.8 15.8 0 0 1 20 0M5.5 12a10.3 10.3 0 0 1 13 0M9 16a4.8 4.8 0 0 1 6 0" stroke-width="2.5"/><circle cx="12" cy="19.5" r="1.55" fill="currentColor" stroke="none"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="m2.5 10 8-7a2.4 2.4 0 0 1 3 0l8 7M5 8v11a2 2 0 0 0 2 2h3v-7h4v7h3a2 2 0 0 0 2-2V8"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2.2"/><rect x="14" y="3" width="7" height="7" rx="2.2"/><rect x="3" y="14" width="7" height="7" rx="2.2"/><rect x="14" y="14" width="7" height="7" rx="2.2"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2.7-10-1.7v14.3c3.6-.9 7.3-.3 10 1.7 2.7-2 6.4-2.6 10-1.7V4.3C18 3.3 15 4 12 6Zm0 0v14"/></symbol>
+        <symbol id="i-device" viewBox="0 0 24 24"><rect x="2" y="12" width="20" height="8.5" rx="2.8"/><path d="M6 12V4m12 8V4M6 16.3h.1m3.5 0h.1m5.7 0h2.5"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 9a9 9 0 1 1 .6 7M12 7v5l3 2"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.8 13C-2.6 6 6.3-.7 12 6.2 17.7-.7 26.6 6 20.2 13Z"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+        <symbol id="i-box" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8.3" ry="3.2"/><path d="M3.7 6v11.8c0 4.3 16.6 4.3 16.6 0V6M3.7 12c0 4.3 16.6 4.3 16.6 0"/></symbol>
+        <symbol id="i-route" viewBox="0 0 24 24"><path d="M3 6h3c6.5 0 5 12 12 12h3m-4-4 4 4-4 4M3 18h3c2.3 0 3.5-1.3 4.4-3.1m3.3-5.8C14.8 7 16 6 18 6h3m-4-4 4 4-4 4"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.8 5v6c0 5.2 4 9 8.2 11 4.2-2 8.2-5.8 8.2-11V5L12 2Z"/><path d="m8.5 11.7 2.5 2.5 4.8-5"/></symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m6.5 9 3.1 3-3.1 3M13 15h4.5"/></symbol>
+        <symbol id="i-mesh" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10.5 7.7-4 7.6m7-7.6 4 7.6M8 18h8"/></symbol>
+        <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4.3 18a10 10 0 1 1 15.4 0H4.3ZM12 14l5-6M7 10l-1-1m6-3v1"/><circle cx="12" cy="14" r="1"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24"><path d="M11.7 8.8a5.5 5.5 0 1 1 3.5 3.5L12 15.5H9.5V18H7v3H3v-4Z"/><circle cx="17.5" cy="6.5" r=".65"/></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.05-.72.08-.7.08-.7 1.16.09 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.25.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.05 0 0 .97-.32 3.17 1.18 1.84-.51 3.81-.51 5.75 0 2.2-1.5 3.16-1.18 3.16-1.18.64 1.58.24 2.76.12 3.05.74.81 1.18 1.85 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.42.36.78 1.05.78 2.14v3.14c0 .3.21.67.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+    </svg>
+    <div class="wallpaper" aria-hidden="true">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="tide" x1=".12" y1=".65" x2="1" y2=".25">
+                    <stop stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#a6ecff" stop-opacity=".5"/>
+                    <stop offset=".78" stop-color="#439cff"/><stop offset="1" stop-color="#6563ed"/>
+                </linearGradient>
+                <linearGradient id="crest" x1=".4" y1=".2" x2=".63" y2=".8">
+                    <stop stop-color="#3f74ff"/><stop offset=".44" stop-color="#8ec7ff"/><stop offset=".67" stop-color="#a4fdff"/>
+                    <stop offset=".83" stop-color="#f3fbff"/><stop offset="1" stop-color="#b9aaff"/>
+                </linearGradient>
+                <linearGradient id="veil" x2=".1" y2="1">
+                    <stop stop-color="#fff" stop-opacity=".96"/><stop offset=".24" stop-color="#d1e3ff" stop-opacity=".15"/>
+                    <stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <path fill="url(#tide)" d="M0 490C440 910 918 372 1190 163S1520 12 1600 26V1000H0Z"/>
+            <path fill="url(#crest)" opacity=".8" d="M0 574C480 960 893 224 1260 310Q1487 352 1600 67V1000H0Z"/>
+            <path fill="url(#veil)" stroke="#fff" stroke-opacity=".35" stroke-width="2" d="M-5 395C366 939 897 312 1221 372Q1505 430 1605 182V1010H-5Z"/>
+            <path fill="url(#veil)" opacity=".88" d="M-5 436C510 151 919 988 1605 447V1010H-5Z"/>
+        </svg>
     </div>
+    <div class="progress-wrap" id="pBar" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <header class="sitebar">
+        <div class="bar-content">
+            <a class="brand" href="#home"><span class="brand-mark"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-wifi"/></svg></span>NRadio</a>
+            <nav class="nav-pill glass" aria-label="页面导航">
+                <a href="#home" class="nav-link active" aria-current="page"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-home"/></svg>首页</a>
+                <a href="#plugins" class="nav-link"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-grid"/></svg>插件</a>
+                <a href="#tutorial" class="nav-link"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-book"/></svg>教程</a>
+                <a href="#compatibility" class="nav-link"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg>机型</a>
+                <a href="#history" class="nav-link"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-clock"/></svg>日志</a>
+                <a href="#donate" class="nav-link"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-heart"/></svg>支持</a>
+            </nav>
+            <a href="https://github.com/561410590/ssh-nradio-plugin-installer" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="repo glass"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-github"/></svg>GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
 
     <main class="container" id="main-content" tabindex="-1">
-        <section class="hero-section" id="home">
+        <section class="hero" id="home" aria-labelledby="hero-title">
             <div class="hero-content">
-                <h1 class="hero-title">NRadio<br>插件安装脚本</h1>
-                <p class="hero-subtitle">
-                    用于 NROS 的插件安装、卸载与设备维护。
-                </p>
+                <div class="hero-meta"><a href="#release">V3.3.7 <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a><time datetime="2026-12-26">2026.12.26</time></div>
+                <h1 id="hero-title"><span>NRadio</span>插件安装助手</h1>
+                <p>适用于原厂 NROS，通过 SSH 安装插件、管理应用和配置多线分流。</p>
                 <div class="hero-btns">
-                    <a href="#tutorial" class="btn btn-solid">安装教程</a>
-                    <a href="https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/00-current/ssh-nradio-plugin-installer.sh" download class="btn btn-outline">代理下载公开脚本</a>
-                    <a href="https://github.com/561410590/ssh-nradio-plugin-installer" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn btn-outline">GitHub 开源</a>
+                    <a id="installer-download" href="https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/00-current/ssh-nradio-plugin-installer.sh" download="ssh-nradio-plugin-installer.sh" class="btn prominent">下载脚本 · GitHub main</a>
+                    <a href="#tutorial" class="btn glass"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-book"/></svg>安装教程</a>
                 </div>
-                <div class="badge-list">
-                    <div class="badge-item">V3.3.5 / 2026-11-24</div>
-                    <div class="badge-item">C5800-688 · NROS 2.4.1</div>
-                    <div class="badge-item">MAX / Ultra 新旧 SD 挂载</div>
-                    <div class="badge-item">iStore 扩展盘安装</div>
-                    <div class="badge-item">Argon 8080 加载优化</div>
-                    <div class="badge-item">Bootstrap 8080 设置补齐</div>
-                    <div class="badge-item">应用商店双入口 · 大屏四列</div>
-                    <div class="badge-item">OpenClash + AdGuard 联合设置</div>
-                    <div class="badge-item">IPv4 / IPv6 多线分流</div>
-                    <div class="badge-item">Mesh 1.20.1-4</div>
-                    <div class="badge-item">GitHub 下载加速</div>
-                    <div class="badge-item">MT5700 WebUI · 显示安装版本</div>
-                    <div class="badge-item">5G 连接监听</div>
-                    <div class="badge-item">基站时段监听 V10</div>
-                    <div class="badge-item">C8-788 小存储版</div>
-                    <div class="badge-item">AK68-798 透传管理</div>
-                    <div class="badge-item">C2000Ultra · SD 卡 / Swap</div>
-                </div>
-                <div class="release-panel" aria-label="当前版本说明">
-                    <div class="release-stat"><span>版本说明</span><strong>V3.3.5</strong></div>
-                    <div class="release-stat"><span>版本日期</span><strong>2026-11-24</strong></div>
-                    <div class="release-stat"><span>运行方式</span><strong>SSH 终端</strong></div>
-                    <div class="release-stat"><span>机型识别</span><strong>11 款 NRadio 机型</strong></div>
-                </div>
+                <div class="hero-specs"><a href="#compatibility">11 款适配机型 <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a><span>自动识别 IPK / APK</span></div>
             </div>
+            <svg class="radio-art" aria-hidden="true" viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="rim" x1=".12" y1=".03" x2=".84" y2="1">
+                        <stop stop-color="white"/><stop offset=".16" stop-color="#d6fcff"/>
+                        <stop offset=".36" stop-color="#64b2ff"/><stop offset=".51" stop-color="#e9fbff"/>
+                        <stop offset=".68" stop-color="#a6adff"/><stop offset=".88" stop-color="#effbff"/>
+                        <stop offset="1" stop-color="#5d8dec"/>
+                    </linearGradient>
+                    <linearGradient id="edge" x1=".05" y1=".85" x2=".9" y2=".05">
+                        <stop stop-color="#588cf5"/><stop offset=".13" stop-color="#c1faff"/><stop offset=".29" stop-color="#3981fb"/>
+                        <stop offset=".6" stop-color="#2947d8"/><stop offset=".86" stop-color="#96dbff"/><stop offset="1" stop-color="#e9fdff"/>
+                    </linearGradient>
+                    <linearGradient id="face" x1=".16" y1=".04" x2=".76" y2="1">
+                        <stop stop-color="#74eaff"/><stop offset=".25" stop-color="#2eb4ff"/><stop offset=".56" stop-color="#0872fc"/>
+                        <stop offset=".78" stop-color="#184bec"/><stop offset="1" stop-color="#563ee7"/>
+                    </linearGradient>
+                    <radialGradient id="caustic" cx=".12" cy="1.08" r=".92">
+                        <stop stop-color="#ecffff"/><stop offset=".18" stop-color="#38f6ff"/><stop offset=".48" stop-color="#0da2ff" stop-opacity=".6"/>
+                        <stop offset="1" stop-color="#3475ff" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="sheen" x1=".34" y1=".02" x2=".76" y2=".93">
+                        <stop stop-color="white" stop-opacity=".65"/><stop offset=".2" stop-color="#defcff" stop-opacity=".2"/>
+                        <stop offset=".6" stop-color="white" stop-opacity="0"/><stop offset=".9" stop-color="#a2dfff" stop-opacity=".54"/>
+                        <stop offset="1" stop-color="white" stop-opacity=".83"/>
+                    </linearGradient>
+                    <linearGradient id="milk" x2=".16" y2="1">
+                        <stop stop-color="white"/><stop offset=".68" stop-color="#f7fdff"/><stop offset="1" stop-color="#c6eaff"/>
+                    </linearGradient>
+                    <radialGradient id="pearl" cx=".39" cy=".36" r=".64">
+                        <stop stop-color="#fafcff" stop-opacity=".12"/><stop offset=".57" stop-color="#96ccff" stop-opacity=".2"/>
+                        <stop offset=".81" stop-color="#226cef" stop-opacity=".38"/><stop offset=".94" stop-color="#ccf7ff" stop-opacity=".94"/>
+                        <stop offset="1" stop-color="white" stop-opacity=".76"/>
+                    </radialGradient>
+                    <filter id="penumbra" x="-.6" y="-.9" width="2.2" height="2.8"><feGaussianBlur stdDeviation="18"/></filter>
+                    <filter id="relief" x="-.3" y="-.3" width="1.6" height="1.7">
+                        <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#072bb6" flood-opacity=".46"/>
+                    </filter>
+                    <path id="squircle" d="M0-154C76-154 105-154 130-130S154-76 154 0 154 105 130 130 76 154 0 154-105 154-130 130-154 76-154 0-154-105-130-130-76-154 0-154Z"/>
+                    <g id="signal">
+                        <path d="M-96-49Q0-129 96-49M-64-11Q0-65 64-11M-32 27Q0 0 32 27" stroke-width="26" stroke-linecap="round" fill="none"/>
+                        <circle cy="69" r="17" stroke="none"/>
+                    </g>
+                    <g id="bubble">
+                        <circle r="32" fill="url(#pearl)" stroke="url(#rim)" stroke-width="1.3"/>
+                        <path d="M-25-12Q-18-29-2-28M10 26Q23 22 27 8" stroke="white" stroke-width="2.5" opacity=".9" stroke-linecap="round" fill="none"/>
+                        <ellipse cx="-12" cy="-19" rx="7" ry="3" fill="white" opacity=".85" transform="rotate(-30 -12 -19)"/>
+                    </g>
+                </defs>
+                <ellipse cx="304" cy="431" rx="160" ry="23" fill="#194bce" opacity=".32" filter="url(#penumbra)"/>
+                <g fill="none" stroke="#fff" transform="rotate(-24 282 235)">
+                    <ellipse cx="282" cy="235" rx="286" ry="110" opacity=".65" stroke-width="1.5"/>
+                    <ellipse cx="282" cy="235" rx="308" ry="140" opacity=".33"/>
+                </g>
+                <use href="#bubble" transform="translate(482 88) scale(.89)"/>
+                <use href="#bubble" transform="translate(65 204) scale(.48)"/>
+                <g class="app-art" transform="translate(276 221) rotate(-12) skewY(2)">
+                    <use href="#squircle" transform="translate(9 26) scale(1.08)" fill="#1750d7" opacity=".34" filter="url(#penumbra)"/>
+                    <use href="#squircle" transform="translate(5 14) scale(1.09)" fill="url(#edge)" stroke="url(#rim)" stroke-width="5"/>
+                    <use href="#squircle" transform="scale(1.1)" fill="url(#rim)" fill-opacity=".76" stroke="url(#rim)" stroke-width="4"/>
+                    <use href="#squircle" transform="scale(1.066)" fill="#a3eaff" stroke="white" stroke-opacity=".92" stroke-width="2"/>
+                    <use href="#squircle" transform="scale(1.035)" fill="url(#edge)"/>
+                    <use href="#squircle" fill="url(#face)" stroke="url(#sheen)" stroke-width="3"/>
+                    <use href="#squircle" fill="url(#caustic)"/>
+                    <use href="#squircle" transform="scale(.978)" stroke="url(#sheen)" stroke-width="2.5" fill="none"/>
+                    <path d="M-148 42C-145-124-143-149-15-149Q109-155 129-125C36-126-48 62-148 42Z" fill="url(#sheen)" opacity=".64"/>
+                    <path d="M-120 130C-11 133 46 98 147-37Q157 117 97 139Q57 159-85 145Q-105 143-120 130Z" fill="url(#sheen)" opacity=".62"/>
+                    <g filter="url(#relief)" transform="translate(0 10)">
+                        <use href="#signal" transform="translate(0 4)" fill="#82bfff" stroke="#82bfff"/>
+                        <use href="#signal" fill="url(#milk)" stroke="white"/>
+                    </g>
+                    <path d="M-150-91Q-144-155-51-155M70 152Q131 151 146 104" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".86"/>
+                </g>
+                <use href="#bubble" transform="translate(103 361) scale(1.2)"/>
+                <use href="#bubble" transform="translate(492 306) scale(.54)"/>
+            </svg>
         </section>
 
-        <section class="release-notes" id="release" aria-labelledby="release-title">
-            <div class="release-notes-head">
-                <div>
-                    <p class="release-kicker">V3.3.5 · 2026-11-24</p>
-                    <h2 id="release-title">C5800-688 固件与插件适配</h2>
-                </div>
-                <div class="release-date-chip">NROS 2.4.1</div>
+        <section class="release glass" id="release" aria-labelledby="release-title">
+            <div class="heading">
+                <h2 id="release-title">本版更新</h2>
+                <a href="#history">全部版本 <svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
             </div>
-            <div class="fix-grid">
-                <article class="fix-card"><span>4 → 1 · 应用商店</span><strong>保留 NROS 2.4.1 原厂存储字段</strong><p>美化后继续读取扩展生效状态 <code>ext_effect</code> 和存储设置入口 <code>config_page</code>。已在 C5800-688 核实商店页面、应用列表、系统状态和存储空间均能读取。</p></article>
-                <article class="fix-card"><span>1 → 10 · Open-Box</span><strong>适配 0.1.480 原生面板</strong><p>更新面板启动方式，应用商店入口跟随面板配置的端口。</p></article>
-                <article class="fix-card"><span>2 → 2 · EasyTier</span><strong>适配 2.6.4 状态与日志页</strong><p>使用新版自带的状态和日志入口，升级时迁移旧版 Web 设置。</p></article>
-                <article class="fix-card"><span>1 → 7 · DDNS-GO</span><strong>更新核心与商店登记</strong><p>接入核心 6.17.1-r1、LuCI 1.6.8 和简体中文语言包。</p></article>
-                <article class="fix-card"><span>插件版本显示</span><strong>显示实际安装版本</strong><p>OpenList 和 MT5700 显示实际安装版本，AdGuardHome 分别显示 LuCI 与核心版本。</p></article>
-                <article class="fix-card"><span>首次设密</span><strong>安装时无需更改系统挂载</strong><p>OpenList 和 DDNS-GO 使用各自的初始化方式设置密码，避免将密码放入命令参数。</p></article>
-                <article class="fix-card"><span>2 → 3 · OpenVPN</span><strong>TUN 补装匹配固件内核</strong><p>C5800-688 自带 TUN 时直接复用。需要补装时由 opkg 按当前固件的内核依赖匹配驱动。</p></article>
-            </div>
-            <div class="release-notes-head">
-                <h3>此前版本的功能与适配</h3>
-            </div>
-            <div class="fix-grid">
-                <article class="fix-card"><span>MAX / Ultra · SD 存储</span><strong>兼容 NROS 2.3.5 新挂载方式</strong><p>识别新旧固件的 SD 卡挂载方式，并核对实际 SD 分区。C2000MAX 已在 NROS 2.3.5.n0.c1 确认存储识别，Ultra 共用识别规则。</p></article>
-                <article class="fix-card"><span>MAX / Ultra · 存储检查</span><strong>按实际下载安装动作检查 SD 卡</strong><p>将存储卡检查与通用机型、固件检查分开。状态查看、配置与维护按原有功能条件开放；插件、核心和数据下载仍在执行前检查 SD 卡。新挂载识别不涉及重新分区或格式化。</p></article>
-                <article class="fix-card"><span>1 → 11 · 联合设置</span><strong>保留用户配置，接入现有多线策略</strong><p>读取当前选中的 YAML，仅调整本地 DNS 链路，保留用户节点、规则、代理组和上游设置。解析与后台认证检查完成后切换 DNS；多线联动沿用原厂模式、在线出口、权重和连接标记。</p></article>
-                <article class="fix-card"><span>1 → 4 · AdGuardHome</span><strong>完整安装与核心补装分开</strong><p>子菜单 1 完整安装，2 为已有插件补装核心，0 返回。候选安装包和核心下载地址按实际 HTTP 响应耗时排序，失败时依次回退，避免将 Fake-IP 的 ping 响应当作真实下载源延迟。</p></article>
-                <article class="fix-card"><span>OpenClash · 页面操作</span><strong>面板入口与快捷按钮响应优化</strong><p>调整五种仪表盘入口及关闭链接、重置防火墙、清理 DNS 缓存和检查更新的点击区域，修正按钮嵌套与两侧点击无响应。AdGuard 商店弹窗同步完善同标签切换、端口展示和认证读取。</p></article>
-                <article class="fix-card"><span>5G 连接监听 · V10</span><strong>记录实际退频、低频滞留与恢复时间</strong><p>现为独立的基站时段监听：每 10 秒采样，关闭页面后继续记录；按日期与线路查看退频、恢复和事件记录，采样中断会标记时间不确定。高频连续保持 60 秒后才计为恢复，退频记录不直接等同于基站断电。</p></article>
-                <article class="fix-card"><span>8080 · iStore 存储</span><strong>插件与依赖安装到扩展盘</strong><p>C8-688、C5800-650、C5800-688、NBCPE 开启存储扩展且挂载正常时，插件、新增依赖及下载缓存直接放入 rootfs_2nd。未开启扩展时使用 overlay；MAX、Ultra 等其他机型沿用 overlay。</p></article>
-                <article class="fix-card"><span>8080 · iStore 安装</span><strong>目录链接与依赖兼容修复</strong><p>修复命令转义、递归目录链接重复创建及 LuCI、Argon 依赖识别，复用固件已有组件。C5800-688 已完成百度网盘插件的扩展盘安装。</p></article>
-                <article class="fix-card"><span>4 → 4 · Argon 8080</span><strong>减少页面重复请求</strong><p>菜单随当前页面更新，减少额外菜单读取；深色样式独立加载并使用缓存，省去重复探测和无用查询，降低每页加载数据量。</p></article>
-                <article class="fix-card"><span>8080 · 连接与访问</span><strong>实时连接与 LAN 地址跟随</strong><p>修复实时连接统计数据解析，首次采样显示当前连接数；LAN 地址变化后，8080 监听跟随已生效的 LAN 地址更新。</p></article>
-                <article class="fix-card"><span>Argon · 登录背景</span><strong>JPEG 与必应壁纸支持</strong><p>补齐 JPEG 和大写扩展名识别，支持 JPG、JPEG、PNG、GIF、MP4、WebM。选择必应来源时使用必应壁纸，选择本地来源时使用上传文件。</p></article>
-                <article class="fix-card"><span>4 → 3 · Bootstrap 8080</span><strong>系统与网络设置补齐</strong><p>补齐管理权、挂载点、Swap、防火墙四页和网络诊断；DHCP / DNS 表单加入 DNS 缓存条目数、同时查询全部上游 DNS 和静态租约 DUID。</p></article>
-                <article class="fix-card"><span>3 → 2 → 1 · 雷神加速器</span><strong>安装依赖与模块兼容修复</strong><p>修复旧模块名误报和依赖包别名兼容，保留安装错误详情；C5800-688 已完成安装并接入应用商店。固件缺少 NETEM 时允许继续安装，部分延迟/NAT 检测能力可能受限。</p></article>
-                <article class="fix-card"><span>4 → 4 · Argon 8080</span><strong>防火墙页面与网络诊断</strong><p>补齐基本设置、端口转发、通信规则、自定义规则四个防火墙页面；修正网络诊断页面缺少模型的报错。C5800-688 已确认防火墙菜单和基本设置页面显示。</p></article>
-                <article class="fix-card"><span>8080 · 登录与页面加载</span><strong>修复会话与资源加载</strong><p>补齐表单资源，修复 RPC 请求、登录会话与页面加载异常；恢复网络菜单图标和颜色，保留中文标题及现有插件入口。</p></article>
-                <article class="fix-card"><span>8080 · OpenClash</span><strong>中文标签与页面资源</strong><p>恢复运行状态、插件设置、覆写设置、配置订阅、配置管理和运行日志六个标签，补齐样式、脚本与图标。</p></article>
-                <article class="fix-card"><span>2 → 3 · OpenVPN 商店弹窗</span><strong>导航、实例与配置管理</strong><p>统一概览、配置管理、路由与映射、日志四页；实例列表置前，创建与上传区域全宽显示。状态区分配置、账号及证书缺失，启停操作对应所选实例。</p></article>
-                <article class="fix-card"><span>8080 · iStore</span><strong>商店安装与插件菜单接入</strong><p>缺少 iStore 时自动安装。商店安装插件后，8080 刷新插件路由、所属菜单和静态资源，修复“未注册页面”问题。</p></article>
-                <article class="fix-card"><span>8080 · 状态概况</span><strong>动态数据与 WAN 信息</strong><p>恢复时间、内存、连接数和租约显示，型号保留 NRadio_ 前缀；5800 按实际线路显示单或双 WAN，其他机型显示单 WAN。Swap 分别显示总容量、已用与空闲。</p></article>
-                <article class="fix-card"><span>1 → 4 · AdGuardHome</span><strong>安装密码设置修复</strong><p>引导中输入一次密码，由 AdGuardHome 核心生成并应用密码，后台账号同步保存；等待服务就绪后确认登录，设置失败时报告错误。</p></article>
-                <article class="fix-card"><span>AdGuardHome · 商店弹窗</span><strong>统计、设置与日志显示</strong><p>对齐统计卡片，区分运行状态，补充趋势刻度与读数；设置分组并折叠高级选项，统一四页宽度、留白与编辑区配色，日志按类型分色。</p></article>
-                <article class="fix-card"><span>Mesh 1.20.1-4</span><strong>级联组网与断线恢复</strong><p>完善 Q6000 级联组网、节点拓扑，以及无线重载、换信道后的重连。</p></article>
-                <article class="fix-card"><span>下载源与回退</span><strong>镜像加速与官方地址回退</strong><p>GitHub 资源保留镜像优先与官方地址回退；AdGuard 安装包和核心使用 HTTP 响应排序，实际下载沿用测得的顺序。</p></article>
-                <article class="fix-card"><span>1 → 8 · Docker</span><strong>C2000Ultra SD 卡存储</strong><p>C2000Ultra 支持将 Docker 程序、缓存和数据存放在已挂载 SD 卡中；调整总览卡片与移动端列表，补充操作反馈和日志错误提示。保留 SD 卡检测与 Swap 管理。</p></article>
-                <article class="fix-card"><span>5 → 5 → 2 · 多线分流</span><strong>沿用原厂当前权重，保留固定出口</strong><p>满足所选在线出口条件时，默认流量沿用原厂当前分配策略，避免旧保存权重覆盖新权重；固定 IP、网段和端口出口规则优先。多个连接可使用多条线路，单个连接保持同一出口，不等同于单连接速率叠加。</p></article>
-                <article class="fix-card"><span>8080 · 安装更新</span><strong>缓存安装包与自动同步</strong><p>重复安装复用已有安装包，资源准备完成后更新页面；持续检测插件文件变化，自动同步 8080 页面和资源，覆盖 OpenVPN、AdGuardHome 模板及中文翻译更新。</p></article>
-                <article class="fix-card"><span>MT5700 WebUI</span><strong>5800 双线路页面</strong><p>C5800-650 / C5800-688 检测到双线路时并列展示信号，详情可切换线路，AT 连接与计划独立管理；插件安装登记仅更新自身条目。</p></article>
-                <article class="fix-card"><span>4 → 1 · 应用商店</span><strong>双入口布局、四列卡片与统一弹窗</strong><p>MAX / Ultra 顶部和“更多”入口共用布局；大屏四列、窄屏自动调整，分类、卡片和状态区重新排版，移除搜索框。检测更新、手动安装及安装进度等操作窗统一样式，仅保留右上角关闭和必要操作按钮。5800 桌面页面已确认；本轮商店重装保留 infocd 运行，减少状态采集被中断。</p></article>
-                <article class="fix-card"><span>SSH 终端菜单</span><strong>统一编号与返回入口</strong><p>统一标题、分隔线和输入提示，长机型说明单独显示；维护菜单与 5G 连接监听使用 0 返回，硬件加速管理固定为 5 → 11。MAX / Ultra 保留 SD 卡容量与挂载状态显示。</p></article>
-                <article class="fix-card"><span>首页温度</span><strong>CPU / 5G 温度切换</strong><p>支持机型可切换 CPU 与 5G 温度，4G 线路显示 4G；即时刷新温度数值，并记住所选温源。</p></article>
-                <article class="fix-card"><span>基站时段 · 白天低频滞留</span><strong>按插件参数尝试自动搜网</strong><p>指定白天检查时段和低频等待时间；需有本线路高频记录、原厂允许自动选网且模组空闲，才尝试自动搜网，每条线路每天最多 2 次、间隔至少 6 小时。夜间只记录，保留原厂设置与频段列表；旧智能频段任务已退役。</p></article>
-            </div>
-        </section>
-
-        <section class="release-notes plugin-section" id="plugins" aria-labelledby="plugins-title">
-            <div class="release-notes-head">
-                <div>
-                    <h2 id="plugins-title">NROS上开发的插件</h2>
-                </div>
-            </div>
-            <div class="fix-grid">
-                <article class="fix-card">
-                    <span>V1.0.1-1 · SSH</span>
-                    <strong>SSH开启插件</strong>
-                    <p>在 NROS 应用商店本地安装，用于开启或关闭局域网 SSH。<br><code>nradio-ssh-manager.ipk</code></p>
-                    <a href="https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/40-server-web/mayebano-support/nradio-ssh-manager.ipk" download class="btn btn-solid plugin-download">下载 SSH 开启插件</a>
+            <div class="features">
+                <article>
+                    <span class="tile blue"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-grid"/></svg></span>
+                    <h3>应用商店</h3>
+                    <p>宽屏四列，手机单列。长版本号可换行，绿点表示应用页面已打开。</p>
                 </article>
-                <article class="fix-card">
-                    <span>V1.20.1-4 · MESH</span>
-                    <strong>Mesh组网插件</strong>
-                    <p>提供有线、无线组网、Q6000 级联、节点拓扑和断线重连。Q6000 无线互联按机型和驱动适配。<br><code>luci-app-nradio-roaming_1.20.1-4_all.ipk</code></p>
-                    <a href="./nradio-mesh.ipk" download="luci-app-nradio-roaming_1.20.1-4_all.ipk" class="btn btn-solid plugin-download">下载 Mesh 1.20.1-4</a>
+                <article>
+                    <span class="tile violet"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-box"/></svg></span>
+                    <h3>存储提醒</h3>
+                    <p>系统盘和扩展盘分别显示用量。达到 80% 时变橙，90% 时变红。</p>
                 </article>
-                <article class="fix-card">
-                    <span>V1.0.24-1 · QOS</span>
-                    <strong>QoS限速插件</strong>
-                    <p>按终端设置上传和下载限速，支持优先级、定时策略和在线终端查看。新增 VPN 双线路联动、C8-788 分类适配及页面可靠性优化。<br><code>luci-app-nradio-qos-pro_1.0.24-1_all.ipk</code></p>
-                    <a href="https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/40-server-web/mayebano-support/nradio-qos-pro.ipk" download class="btn btn-solid plugin-download">下载 QoS 限速插件</a>
+                <article>
+                    <span class="tile teal"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-route"/></svg></span>
+                    <h3>多线分流</h3>
+                    <p>C5800-688 适配 NROS 2.4.3。沿用原厂权重，DNS 跳过已离线的线路。</p>
                 </article>
-                <article class="fix-card">
-                    <span>V1.2.0-5 · AK68-798</span>
-                    <strong>AK68-798 透传插件</strong>
-                    <p>安装在 C5800（NROS 2.2.15），管理连接的 AK68-798。提供启用透传、恢复路由与状态查看，通过 NROS 应用商店本地安装。<br><code>luci-app-nradio-ak798-bridge_1.2.0-5_all.ipk</code></p>
-                    <a href="./luci-app-nradio-ak798-bridge_1.2.0-5_all.ipk" download="luci-app-nradio-ak798-bridge_1.2.0-5_all.ipk" class="btn btn-solid plugin-download">下载 AK68-798 透传插件</a>
-                </article>
-                <article class="fix-card">
-                    <span>AK68-798 · SSH 2222</span>
-                    <strong>SSH 恢复配置包</strong>
-                    <p>用于 NRadio_AK68-798（HC-WT9194 / HCMT7987-S256），通过恢复配置开启局域网 SSH，端口 2222。<br><code>AK68-798-SSH-2222.nr</code></p>
-                    <a href="https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/40-server-web/mayebano-support/AK68-798-SSH-2222.nr" download="AK68-798-SSH-2222.nr" class="btn btn-solid plugin-download">下载 AK68-798 SSH 配置包</a>
-                    <p style="margin-top:14px; font-size:12px; word-break:break-all;"><strong>SHA-256：</strong><code>970ee082b03762421d585b6538806b184bdce9d7a7ce6e8379915a3b32c727a1</code></p>
+                <article>
+                    <span class="tile orange"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-shield"/></svg></span>
+                    <h3>DNS 联合设置</h3>
+                    <p>修复 OpenClash 重启后节点 DNS 设置可能失效的问题。AdGuardHome 保留手动订阅和自定义规则。</p>
                 </article>
             </div>
         </section>
 
-        <section id="tutorial">
-            <div class="guide-container">
-                <div class="guide-header">
-                    <h2>安装步骤</h2>
-                </div>
-
-                <div class="step-list">
-                    <div class="step-item">
-                        <div class="step-index">01</div>
-                        <div class="step-content">
-                            <h3>激活后台 SSH</h3>
-                            <p>C8-788 安装 SSH 管理 IPK；AK68-798 恢复 SSH 配置包；其他支持机型通过后台隐藏页面开启 SSH。</p>
-                            <div class="data-card" style="background:#fff7ed; border-color:#fb923c;">
-                                <p style="font-weight:1000; color:#9a3412; margin-bottom:10px;">NRadio_C8-788</p>
-                                <ol class="ssh-guide-steps">
-                                    <li>下载下方 C8-788 SSH 管理 IPK（插件版本 <code>1.0.1-1</code>）。</li>
-                                    <li>进入 NRadio 应用商店，选择本地安装并上传该 IPK。</li>
-                                    <li>安装完成后确认应用商店出现“SSH 管理”卡片，状态显示“已安装”。</li>
-                                    <li>点击“打开”，进入插件页面启用 SSH 并保存。</li>
-                                </ol>
-                                <a href="https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/40-server-web/mayebano-support/nradio-ssh-manager.ipk" download class="btn btn-solid">下载 C8-788 SSH 管理 IPK</a>
-                                <figure class="ssh-guide-figure">
-                                    <img src="./c8-788-ssh-manager-plugin.png" alt="C8-788 应用商店中已安装的 SSH 管理插件卡片" width="448" height="285" loading="lazy" decoding="async">
-                                    <figcaption><strong>插件图示：</strong>看到“SSH 管理 1.0.1-1”和“已安装”后，点击“打开”进入 SSH 设置。</figcaption>
-                                </figure>
-                            </div>
-                            <div class="data-card" style="background:#fff7ed; border-color:#fb923c;">
-                                <p style="font-weight:1000; color:#9a3412; margin-bottom:10px;">NRadio_AK68-798 · TCP 2222</p>
-                                <p>适用识别码：<code>HC-WT9194 / HCMT7987-S256</code>。</p>
-                                <ol class="ssh-guide-steps">
-                                    <li>进入“更多”，点击“备份/升级”。</li>
-                                    <li>下载 <code>AK68-798-SSH-2222.nr</code>。</li>
-                                    <li>在“恢复配置”处选择下载的 <code>.nr</code> 文件，点击“上传”。</li>
-                                    <li>恢复完成后重启路由器，使用 LAN 地址连接，端口 <code>2222</code>。</li>
-                                </ol>
-                                <a href="https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/40-server-web/mayebano-support/AK68-798-SSH-2222.nr" download="AK68-798-SSH-2222.nr" class="btn btn-solid">下载 AK68-798 SSH 配置包</a>
-                                <figure class="ssh-guide-figure">
-                                    <img src="./ak68-798-backup-upgrade-menu.png" alt="AK68-798 更多页面中的备份升级入口" width="1920" height="1008" loading="lazy" decoding="async">
-                                    <figcaption><strong>第 1 步：</strong>进入“更多”，点击系统区域的“备份/升级”。</figcaption>
-                                </figure>
-                                <figure class="ssh-guide-figure">
-                                    <img src="./ak68-798-backup-restore-page.png" alt="AK68-798 备份恢复页面中的恢复配置上传区域" width="1210" height="203" loading="lazy" decoding="async">
-                                    <figcaption><strong>第 2 步：</strong>在“恢复配置”处选择 <code>AK68-798-SSH-2222.nr</code> 并点击“上传”。</figcaption>
-                                </figure>
-                                <p style="margin-top:16px; font-size:13px; font-weight:800; color:#9a3412;">SSH 登录使用设备现有密码。</p>
-                            </div>
-                            <div class="data-card">
-                                <p style="font-weight:1000; margin-bottom:10px;">其他支持机型 · SSH 隐藏页面</p>
-                                <ol class="ssh-guide-steps">
-                                    <li>先正常登录 NRadio 后台。</li>
-                                    <li>点击下方按钮，或把隐藏页面地址粘贴到当前浏览器地址栏打开。</li>
-                                    <li>“开启SSH”选择“启用”，点击“保存&amp;应用”，等待设置完成后再连接 SSH。</li>
-                                </ol>
-                                <div style="font-family:monospace; color:var(--rose-700); font-weight:900; margin-bottom:20px;">
-                                    http://192.168.66.1/cgi-bin/luci/admin/system/security
-                                </div>
-                                <a href="http://192.168.66.1/cgi-bin/luci/admin/system/security" target="_blank" rel="noopener" class="btn btn-outline">打开 SSH 隐藏页面</a>
-                                <figure class="ssh-guide-figure">
-                                    <img src="./nros-ssh-security-enable.png" alt="NRadio SSH 隐藏页面中将开启SSH设为启用并点击保存和应用" width="1465" height="687" loading="lazy" decoding="async">
-                                    <figcaption><strong>隐藏页图示：</strong>“开启SSH”选择“启用”，再点击下方“保存&amp;应用”。</figcaption>
-                                </figure>
-                            </div>
-                        </div>
+        <section class="block" id="plugins" aria-labelledby="plugins-title">
+            <div class="heading">
+                <h2 id="plugins-title">插件下载</h2>
+                <p>IPK 适用于 OpenWrt 21.02。25.12 请用脚本安装 APK。</p>
+            </div>
+            <div class="downloads glass">
+                <article class="package">
+                    <span class="tile ink"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-terminal"/></svg></span>
+                    <div>
+                        <h3>C8-788 SSH 管理 <small>1.0.1-1</small></h3>
+                        <p>在应用商店本地安装，开关局域网 SSH。</p>
                     </div>
-
-                    <div class="step-item">
-                        <div class="step-index">02</div>
-                        <div class="step-content">
-                            <h3>准备 SSH 工具</h3>
-                            <p>使用 SSH 客户端连接路由器。</p>
-                            <div class="badge-list">
-                                <div class="badge-item">MobaXterm</div>
-                                <div class="badge-item">FinalShell</div>
-                                <div class="badge-item">PuTTY / Xshell</div>
-                            </div>
-                            <div class="data-card" style="background:white; border-style:dashed; margin-top:20px;">
-                                <p style="font-weight:900; margin-bottom:10px;">登录参数：</p>
-                                <ul style="list-style:none; font-size:15px; display:grid; gap:8px;">
-                                    <li>• 主机: 路由器 LAN 地址，默认 <code>192.168.66.1</code></li>
-                                    <li>• 端口: 普通机型 <code>22</code>；AK68-798 <code>2222</code></li>
-                                    <li>• 用户: <code>root</code></li>
-                                    <li>• 密码: 路由器 Web 登录密码</li>
-                                </ul>
-                            </div>
-                        </div>
+                    <a href="./nradio-ssh-manager.ipk" download class="get" aria-label="下载 C8-788 SSH 管理 IPK"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-download"/></svg>IPK</a>
+                </article>
+                <article class="package">
+                    <span class="tile blue"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-mesh"/></svg></span>
+                    <div>
+                        <h3>Mesh 组网 <small>1.20.1-4</small></h3>
+                        <p>支持有线和无线组网、Q6000 级联及断线重连。无线互联取决于机型和驱动。</p>
                     </div>
-
-                    <div class="step-item">
-                        <div class="step-index">03</div>
-                        <div class="step-content">
-                            <h3>通过 SSH 下载公开脚本</h3>
-                            <p>复制下面命令，在 SSH 终端粘贴并回车。</p>
-                            <button class="code-well" type="button" onclick="copyShell(this)" aria-label="复制路由器安装命令">
-                                <code>cd /tmp && wget -O ssh-nradio-plugin-installer.sh https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/00-current/ssh-nradio-plugin-installer.sh && sh ssh-nradio-plugin-installer.sh</code>
-                                <span class="copy-info" aria-live="polite">点击复制代码</span>
-                            </button>
-                        </div>
+                    <a href="./nradio-mesh.ipk" download="luci-app-nradio-roaming_1.20.1-4_all.ipk" class="get" aria-label="下载 Mesh 组网 IPK"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-download"/></svg>IPK</a>
+                </article>
+                <article class="package">
+                    <span class="tile orange"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-speed"/></svg></span>
+                    <div>
+                        <h3>QoS 限速 <small>1.0.24-1</small></h3>
+                        <p>按终端设置上下行限速、优先级和生效时段，支持 VPN 双线联动。</p>
                     </div>
-
-                    <div class="step-item">
-                        <div class="step-index">04</div>
-                        <div class="step-content">
-                            <h3>配置双栈多线分流</h3>
-                            <p>在脚本进入 <code>5 → 5 → 2</code>。先在 NROS 配好可用 WAN，再选择 IPv4、IPv6 出口及各自权重。</p>
-                            <div class="data-card" style="background:white; border-style:dashed; margin-top:20px;">
-                                <ul style="list-style:none; font-size:15px; display:grid; gap:8px;">
-                                    <li>• <strong>1</strong>：配置并启用线路与权重</li>
-                                    <li>• <strong>2 / 3</strong>：添加 / 删除 IP、网段与端口固定出口规则</li>
-                                    <li>• <strong>4</strong>：查看线路状态、双栈连接数与线路速率</li>
-                                    <li>• <strong>5</strong>：停用多线增强，恢复系统原有分流策略</li>
-                                </ul>
-                            </div>
-                            <p>IPv6 通过所选线路进行 NAT66 地址转换。带宽叠加依靠多个连接使用多条线路，单个连接仍固定出口；线路断开后，已有连接可能需要重新建立。</p>
-                        </div>
+                    <a href="./nradio-qos-pro.ipk" download class="get" aria-label="下载 QoS 限速 IPK"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-download"/></svg>IPK</a>
+                </article>
+                <article class="package">
+                    <span class="tile violet"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-route"/></svg></span>
+                    <div>
+                        <h3>AK68-798 透传 <small>1.2.0-5</small></h3>
+                        <p>安装在 C5800（NROS 2.2.15）上，切换 AK68-798 的透传和路由模式。</p>
                     </div>
-
-                    <div class="step-item">
-                        <div class="step-index">05</div>
-                        <div class="step-content">
-                            <h3>安装 Argon 8080</h3>
-                            <p>在脚本选择 <code>4 → 4</code>。安装完成后，用浏览器打开 <code>http://路由器LAN地址:8080/</code>，例如 <code>http://192.168.66.1:8080/</code>。</p>
-                            <div class="data-card" style="background:white; border-style:dashed; margin-top:20px;">
-                                <ul style="list-style:none; font-size:15px; display:grid; gap:8px;">
-                                    <li>• 首次安装自动创建 Argon 8080 实例，缺少 iStore 时一并安装。</li>
-                                    <li>• 在 iStore 安装插件后，从商店“打开”或对应菜单进入。</li>
-                                    <li>• C8-688、C5800-650、C5800-688、NBCPE 开启存储扩展且挂载正常后，iStore 插件及新增依赖安装到 <code>rootfs_2nd</code>；未开启扩展时使用 <code>overlay</code>。</li>
-                                    <li>• MAX、Ultra 等其他机型的 iStore 插件沿用 <code>overlay</code>。</li>
-                                    <li>• 更新后若仍显示旧页面，按 <code>Ctrl + F5</code> 强制刷新。</li>
-                                </ul>
-                            </div>
-                        </div>
+                    <a href="./luci-app-nradio-ak798-bridge_1.2.0-5_all.ipk" download="luci-app-nradio-ak798-bridge_1.2.0-5_all.ipk" class="get" aria-label="下载 AK68-798 透传 IPK"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-download"/></svg>IPK</a>
+                </article>
+                <article class="package">
+                    <span class="tile teal"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-key"/></svg></span>
+                    <div>
+                        <h3>AK68-798 SSH 配置 <small>TCP 2222</small></h3>
+                        <p>仅适用于 HC-WT9194 / HCMT7987-S256，恢复配置后开启 SSH。</p>
+                        <details class="checksum"><summary>SHA-256</summary><code>970ee082b03762421d585b6538806b184bdce9d7a7ce6e8379915a3b32c727a1</code></details>
                     </div>
-
-                </div>
-
+                    <a href="https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/40-server-web/mayebano-support/AK68-798-SSH-2222.nr" download="AK68-798-SSH-2222.nr" class="get" aria-label="下载 AK68-798 SSH 配置 配置包"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-download"/></svg>NR</a>
+                </article>
             </div>
         </section>
 
-        <section class="device-section" id="compatibility">
-            <div class="container">
-                <div class="guide-header">
-                    <h2 style="color:white;">适配机型</h2>
-                    <p style="color:rgba(255,255,255,0.6); margin-top:15px; font-weight:800; font-size:1.1rem;">V3.3.5 可识别 11 款机型，功能按机型开放</p>
-                </div>
-                <div class="device-grid">
-                    <div class="device-card"><strong>NRadio_C8-688</strong><span>已适配</span></div>
-                    <div class="device-card"><strong>NRadio_C8-788</strong><span>128MB NAND · SSH 需安装 IPK</span></div>
-                    <div class="device-card"><strong>NRadio_C8-668</strong><span>已适配</span></div>
-                    <div class="device-card"><strong>NRadio_C5800-650</strong><span>已适配</span></div>
-                    <div class="device-card"><strong>NRadio_C5800-688</strong><span>NROS 2.4.1 · 应用商店已验证</span></div>
-                    <div class="device-card"><strong>NRadio_NBCPE</strong><span>已适配</span></div>
-                    <div class="device-card"><strong>NRadio_C2000MAX</strong><span>NROS 2.3.5 · 新旧 SD 挂载</span></div>
-                    <div class="device-card"><strong>NRadio_C2000Pro</strong><span>轻量有限兼容</span></div>
-                    <div class="device-card"><strong>NRadio_AK68-798</strong><span>16 MiB NOR · SSH 配置恢复 TCP 2222</span></div>
-                    <div class="device-card"><strong>NRadio_C2000Ultra</strong><span>HC-WT9500 · 新旧 SD 检测 / Swap</span></div>
-                    <div class="device-card"><strong>NRadio_N5000</strong><span>可识别 · 功能按固件开放</span></div>
-                </div>
-                <p class="device-footer-text">适用系统为上述机型的官方 NROS 2.x。C5800-650 另支持已验证的 NROS 1.9.x。C2000MAX 兼容 NROS 2.3.5 的 SD 挂载变化，MAX / Ultra 支持识别旧版固件的 SD 挂载。</p>
+        <section id="tutorial" class="block" aria-labelledby="guide-title">
+            <div class="heading"><h2 id="guide-title">安装教程</h2></div>
+            <div class="steps glass">
+                <article class="step">
+                    <h3>开启 SSH</h3>
+                    <p>按机型展开步骤。已开启 SSH 可直接登录。</p>
+                    <details>
+                        <summary>C8-788 · OpenWrt 21.02</summary>
+                        <p>下载 IPK，在“应用商店 → 本地安装”上传。打开“SSH 管理”，启用 SSH 并保存。</p>
+                        <a href="./nradio-ssh-manager.ipk" download class="btn subtle">下载 C8-788 SSH 管理 IPK</a>
+                        <img class="guide-image" src="./c8-788-ssh-manager-plugin.png" alt="C8-788 应用商店中已安装的 SSH 管理插件卡片" width="448" height="285" loading="lazy" decoding="async">
+                    </details>
+                    <details>
+                        <summary>AK68-798 · 端口 2222</summary>
+                        <p>仅适用于 <code>HC-WT9194 / HCMT7987-S256</code>。下载配置包，在“更多 → 备份/升级 → 恢复配置”上传 <code>AK68-798-SSH-2222.nr</code>。恢复后重启路由器。</p>
+                        <a href="https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/40-server-web/mayebano-support/AK68-798-SSH-2222.nr" download="AK68-798-SSH-2222.nr" class="btn subtle">下载 AK68-798 SSH 配置包</a>
+                        <img class="guide-image" src="./ak68-798-backup-upgrade-menu.png" alt="AK68-798 更多页面中的备份升级入口" width="1920" height="1008" loading="lazy" decoding="async">
+                        <img class="guide-image" src="./ak68-798-backup-restore-page.png" alt="AK68-798 备份恢复页面中的恢复配置上传区域" width="1210" height="203" loading="lazy" decoding="async">
+                    </details>
+                    <details>
+                        <summary>其他机型 · 原厂后台</summary>
+                        <p>登录后台，打开下方地址，将“开启SSH”设为“启用”，点击“保存&amp;应用”。如已修改 LAN 地址，请替换链接中的 IP。</p>
+                        <p><code>http://192.168.66.1/cgi-bin/luci/admin/system/security</code></p>
+                        <a href="http://192.168.66.1/cgi-bin/luci/admin/system/security" target="_blank" rel="noopener" class="btn subtle">打开 SSH 设置</a>
+                        <img class="guide-image" src="./nros-ssh-security-enable.png" alt="NRadio SSH 隐藏页面中将开启SSH设为启用并点击保存和应用" width="1465" height="687" loading="lazy" decoding="async">
+                    </details>
+                </article>
+                <article class="step">
+                    <h3>登录路由器</h3>
+                    <p>使用 MobaXterm、FinalShell、PuTTY 或 Xshell 连接。</p>
+                    <dl class="params">
+                        <div><dt>主机</dt><dd>路由器 LAN 地址，默认 <code>192.168.66.1</code></dd></div>
+                        <div><dt>端口</dt><dd>默认 <code>22</code>，AK68-798 用 <code>2222</code></dd></div>
+                        <div><dt>用户名</dt><dd><code>root</code></dd></div>
+                        <div><dt>密码</dt><dd>路由器后台登录密码</dd></div>
+                    </dl>
+                </article>
+                <article class="step">
+                    <h3>上传并运行脚本</h3>
+                    <p>从<a href="#home">页首下载脚本</a>，通过 SCP 将 <code>ssh-nradio-plugin-installer.sh</code> 上传至路由器的 <code>/root/</code>，在终端查看包格式。</p>
+                    <button class="code-well" type="button" onclick="copyShell(this)" aria-label="复制固件识别命令">
+                        <code>sh /root/ssh-nradio-plugin-installer.sh --package-platform</code>
+                        <span class="copy-info" aria-live="polite">复制</span>
+                    </button>
+                    <p>OpenWrt 21.02 显示 <code>format=ipk</code>，25.12 显示 <code>format=apk</code>。接着打开主菜单。</p>
+                    <button class="code-well" type="button" onclick="copyShell(this)" aria-label="复制打开主菜单命令">
+                        <code>sh /root/ssh-nradio-plugin-installer.sh</code>
+                        <span class="copy-info" aria-live="polite">复制</span>
+                    </button>
+                    <details>
+                        <summary>从 GitHub main 下载至 /tmp 并查看版本</summary>
+                                <button class="code-well" type="button" onclick="copyShell(this)" aria-label="复制公开脚本下载及版本查看命令">
+                                    <code>cd /tmp &amp;&amp; wget -O ssh-nradio-plugin-installer.sh https://ghproxy.vip/https://github.com/561410590/ssh-nradio-plugin-installer/raw/refs/heads/main/00-current/ssh-nradio-plugin-installer.sh &amp;&amp; head -n 7 ssh-nradio-plugin-installer.sh</code>
+                                    <span class="copy-info" aria-live="polite">复制</span>
+                                </button>
+                    </details>
+                </article>
+                <article class="step">
+                    <h3>配置多线分流 <small>可选</small></h3>
+                    <p>C8-688、C5800-650 和 C5800-688 先在 NROS 配好线路，再进入 <strong>5 → 5G 聚合修复检查 → 2 多线宽带叠加</strong>。</p>
+                    <dl class="params">
+                        <div><dt>1</dt><dd>启用线路或调整权重</dd></div>
+                        <div><dt>2 / 3</dt><dd>添加或删除 IP、网段、端口的固定出口规则</dd></div>
+                        <div><dt>4</dt><dd>查看双栈连接数与线路速率</dd></div>
+                        <div><dt>5</dt><dd>停用增强分流，恢复系统策略</dd></div>
+                    </dl>
+                    <p>多条连接可分摊到不同线路，单条连接仍走同一出口。线路中断时可能需要重连。</p>
+                </article>
+                <article class="step">
+                    <h3>安装 Argon 8080 <small>可选</small></h3>
+                    <p>在支持的机型上选择 <strong>4 → 4</strong>。安装后访问 <code>http://路由器LAN地址:8080/</code>，例如 <code>http://192.168.66.1:8080/</code>。</p>
+                    <details>
+                        <summary>iStore 存储位置与 QuickStart</summary>
+                        <p>缺少 iStore 时会自动安装。使用 opkg 的 C8-688、C5800-650、C5800-688 和 NBCPE 启用并挂载扩展盘后，插件及新增依赖存入 <code>rootfs_2nd</code>，其他情况使用 <code>overlay</code>。</p>
+                        <p>OpenWrt 25.12 装好 8080 后，可运行以下命令启用 QuickStart 首页。</p>
+                        <button class="code-well" type="button" onclick="copyShell(this)" aria-label="复制 QuickStart 安装命令">
+                            <code>sh /root/ssh-nradio-plugin-installer.sh --install-quickstart8080</code>
+                            <span class="copy-info" aria-live="polite">复制</span>
+                        </button>
+                        <p>仍显示旧页面时，按 <kbd>Ctrl + F5</kbd> 强制刷新。</p>
+                    </details>
+                </article>
             </div>
         </section>
 
-        <section class="history-wall" id="history">
-            <div class="guide-header">
-                <h2>更新记录</h2>
+        <section class="block" id="compatibility" aria-labelledby="device-title">
+            <div class="heading">
+                <h2 id="device-title">适配机型</h2>
+                <p>支持原厂 NROS 2.x，3.0 适配 C2000MAX、C2000Ultra 和 N5000。</p>
             </div>
-            <div class="history-grid" id="historyGrid">
-                <div class="v-card is-latest"><span class="v-badge">LATEST</span><h5>V3.3.5 · 2026-11-24</h5><p>适配 C5800-688 NROS 2.4.1，保留应用商店原厂存储字段并完成实机核查。更新 Open-Box、EasyTier 和 DDNS-GO，修正 OpenList、MT5700、AdGuardHome 版本显示、首次设密和 OpenVPN TUN 补装。</p></div>
-                <div class="v-card"><h5>V3.3.0 · 2026-10-19</h5><p>适配 C2000MAX NROS 2.3.5 的 SD 卡挂载，兼容 MAX / Ultra 新旧固件。完善 AdGuard 完整安装、核心补装和 HTTP 下载源排序，联合设置保留用户 YAML 并接入现有多线策略。10 月 20 日修订包含基站时段监听 V10、退频与恢复时间记录、应用商店双入口共用布局、大屏四列、移除搜索和统一操作弹窗；商店重装保留 infocd 运行，并修正多线旧权重覆盖。</p></div>
-                <div class="v-card"><h5>V3.2.6 · 2026-10-03</h5><p>iStore 在支持机型开启存储扩展后，将插件、新增依赖及缓存直接安装到 rootfs_2nd；修复命令转义、目录链接和 LuCI、Argon 依赖兼容。减少 Argon 重复菜单请求、独立加载深色样式并优化 RPC 探测；C5800-688 已完成百度网盘插件的扩展盘安装。</p></div>
-                <div class="v-card"><h5>V3.2.5 · 2026-09-30</h5><p>修复 Argon 实时连接统计，8080 监听跟随 LAN 地址变化；补齐 JPEG 背景识别和必应壁纸来源选择，扩展插件模板及翻译同步。Bootstrap 补齐管理权、挂载点、Swap、防火墙、网络诊断与 DHCP / DNS 设置。</p></div>
-                <div class="v-card"><h5>V3.2.4 · 2026-09-28</h5><p>修复雷神安装依赖与旧模块名兼容，C5800-688 已完成安装并接入应用商店；缺少 NETEM 时提示能力受限。补齐 Argon 8080 防火墙页面，修正网络诊断、资源加载和登录会话；优化 OpenVPN、AdGuardHome 弹窗与应用商店交互，Docker 支持 C2000Ultra SD 卡存储，统一 SSH 菜单。</p></div>
-                <div class="v-card"><h5>V3.2.3 · 2026-09-27</h5><p>完善 Argon 8080 登录、概况、中文标签和原生插件页面；修复 iStore 插件路由与资源同步。修复 AdGuardHome 安装密码设置，调整四标签弹窗；应用商店适配顶部与“更多”入口，增加工具栏吸顶、刷新重试和标签切换。</p></div>
-                <div class="v-card"><h5>V3.2.2 · 2026-09-25</h5><p>加入 4 → 4 Argon 8080 安装入口，支持直接创建独立实例；完善应用商店弹窗、卡片显示与轻量商店 IPK 上传。</p></div>
-                <div class="v-card"><h5>V3.2.1 · 2026-09-23</h5><p>加入 AdGuardHome 后台账号引导，修复应用商店弹窗数据读取与重复导航；完善 OpenClash 加密 DNS 设置和 Ultra MT5700 信号读取。</p></div>
-                <div class="v-card"><h5>V3.2.0 · 2026-09-14</h5><p>5 → 5 → 2 加入 IPv4/IPv6 多线加权分流、双栈 IP/端口固定出口、IPv6 NAT66，以及连接数与线路速率查看；跟踪线路上下线，C5800-688 双线路双栈访问已验证。</p></div>
-                <div class="v-card"><h5>V3.1.0 · 2026-09-12</h5><p>5 → 11 硬件加速管理，开启原厂 HNAT，关闭后保留软件卸载；核对运行开关、卸载规则与硬件绑定，提供配置备份及失败恢复。</p></div>
-                <div class="v-card"><h5>V3.0.9 · 2026-09-11</h5><p>分流助手加入域名加密 DNS 与订阅下载策略联动，修复重复规则跳过重载并增加生效核验；同步提供 Mesh 1.20.1-2。</p></div>
-                <div class="v-card"><span class="v-badge">V3.0.7</span><h5>2026-09-07 · 下载与存储适配</h5><p>GitHub 下载接入 gh-proxy 优先与官方回退；C2000Ultra 补齐 SD 卡检测、Swap 扩容与状态显示，同步优化 AdGuardHome 安装设置、MT5700 双线路页面及应用商店体验。</p></div>
-                <div class="v-card"><span class="v-badge">V3.0.6</span><h5>2026-09-03 · 5G 后台监听</h5><p>5G 连接监听改为后台常驻记录，修复 4G 频段误标；智能频段状态、预览、执行、日志及可逆启停统一并入 LuCI 监听页面。</p></div>
-                <div class="v-card"><span class="v-badge">V3.0.5</span><h5>2026-09-02 · 机型适配与修复</h5><p>新增 C2000 Ultra（HC-WT9500）机型适配，完善 AK68-798 轻量应用商店、首页 CPU 温度入口和 SSH 2222 配置恢复教程。</p></div>
-                <div class="v-card"><span class="v-badge">V2.9.9</span><h5>2026-08-20 · 卡名与状态显示</h5><p>兼容 NROS 2.2.12 官方运营商卡名，固件原生值优先、旧固件精确 ICCID 映射回退；修复 C2000MAX 系统状态默认折叠导致 Swap 指标不可见。</p></div>
-                <div class="v-card"><span class="v-badge">V2.9.8</span><h5>可靠性集中修复</h5><p>集中修复 OpenVPN DNS 清理、C2000Pro Web SSH、AdGuardHome 安全卸载、异步卸载陈旧状态与全局锁；Docker 加入系统文件清单和旧残留比对清理，同时增强 wget 后备、终端回显恢复与诊断凭据脱敏。</p></div>
-                <div class="v-card"><span class="v-badge">V2.9.5</span><h5>应用商店 V3 稳定版</h5><p>应用商店 V3 增加搜索、状态徽标、双存储显示与多机型兼容；修复共享接入，移除应用安装固定哈希检查和持久备份写入，并修复 NRadio 定制固件的 OpenClash 依赖安装。</p></div>
-                <div class="v-card"><span class="v-badge">V2.8.5</span><h5>智能频段单文件</h5><p>智能频段 v5 源码加入总脚本，新增 <code>5 &gt; 8</code> 中文管理入口、状态检查、只读模拟、立即执行、日志与卸载；移动/广电 N28/N41 改为联网健康优先。</p></div>
-                <div class="v-card"><span class="v-badge">V2.8.0</span><h5>安装流程修复</h5><p>状态文件加入格式标记并修复单引号转义；恢复 TLS 证书校验，软件源更新失败时停止对应安装。</p></div>
-                <div class="v-card"><span class="v-badge">V2.7.5</span><h5>新固件兼容更新</h5><p>FanControl 不再写入固件 ROM 文件并跳过 chmod；兼容 OpenClash v0.47.133 新 LuCI，C5800-688 智能频段 v3 完成现场验证。</p></div>
-                <div class="v-card"><span class="v-badge">V2.7.0</span><h5>FanControl ROM 保护</h5><p>适配 C2000MAX NROS 2.2.8 固件内置 controller、CBI 与温度模板，避免重复覆盖原厂 LuCI 文件。</p></div>
-                <div class="v-card"><span class="v-badge">V2.6.5</span><h5>阿里云源与调试日志</h5><p>OpenWrt feed 切换阿里云源；OpenClash Debug Logs 未生成时显示空状态提示，生成后自动更新。</p></div>
-                <div class="v-card"><span class="v-badge">V2.6.0</span><h5>C2000Pro 有限兼容</h5><p>新增 UDX710 / RG200U-CN 识别和基本应用商店兼容，隐藏不适用的扩展盘与硬件功能。</p></div>
-                <div class="v-card"><span class="v-badge">V2.5.0</span><h5>封版工具箱</h5><p>新增哈基米依赖检查修复、脱敏诊断报告、备份清单和写入动作日志。</p></div>
-                <div class="v-card"><span class="v-badge">V2.3.0</span><h5>龙虾扩展盘</h5><p>PicoClaw / 鲲鹏小龙虾接入 eMMC 扩展盘迁移与还原链，支持核心二进制和数据目录迁移。</p></div>
-                <div class="v-card"><span class="v-badge">V2.2.5</span><h5>OpenClash 兼容</h5><p>修复哈基米弹窗错位与 OEM 顶栏残留。</p></div>
-                <div class="v-card"><span class="v-badge">V2.2.0</span><h5>动态 Swap</h5><p>应用商店状态面板接入虚拟内存指标，支持监控 Swap 总量、用量及实时百分比。</p></div>
-                <div class="v-card"><span class="v-badge">V2.1.5</span><h5>系统识别</h5><p>增加 C5800-650 机型识别，检测到不支持的系统时停止执行。</p></div>
-                <div class="v-card"><span class="v-badge">V2.1.0</span><h5>Docker 存储迁移</h5><p>Docker 加入安装菜单，数据目录可迁移到 rootfs_2nd 分区，减少主闪存占用。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.80</span><h5>安装器安全检查</h5><p>修复命令替换污染和危险删除问题，增加安装前路径检查。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.70</span><h5>5G 负载调优</h5><p>负载均衡支持副 5G 权重微调，重构 mwan3 自动触发逻辑，解决界面显示白条。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.60</span><h5>eMMC 存储扩展</h5><p>新增 C8/C5800 存储扩展，支持应用双空间显示与应用迁移。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.55</span><h5>高频状态采样</h5><p>系统看板改为 2 秒采样；新增哈基米分流助手和设备检查功能。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.50</span><h5>DDNS-GO 集成</h5><p>增加 DDNS-GO 插件和内网穿透管理页面，并接入应用商店卸载功能。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.40</span><h5>卸载链清理</h5><p>优化 EasyTier 路由清理与 MosDNS 卸载；AdGuard Home 状态页美化回写总脚本。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.35</span><h5>MosDNS 集成</h5><p>新增 MosDNS 本地安装、DNS 分流配置与服务状态显示。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.30</span><h5>残留清理</h5><p>修复雷神加速器卸载残留，清理相关进程和路由配置。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.25</span><h5>商店还原</h5><p>支持将应用商店恢复为原厂模板。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.20</span><h5>视觉主题</h5><p>加入粉色 Web 主题，更新 OpenVPN 控制台界面与 CSS 样式。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.15</span><h5>奇游 & 雷神</h5><p>奇游联机宝与雷神加速器安装前复用哈基米软件源检查流程；风扇新增定时策略。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.10</span><h5>控温优化</h5><p>调整风扇控制逻辑与温度阈值。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.7</span><h5>应用标签</h5><p>奇游运行状态接入应用商店，修复应用标记显示。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.6</span><h5>机型扩容</h5><p>新增 NRadio_C8-668 机型支持。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.3</span><h5>风扇保护</h5><p>完善风扇检测与过热保护。</p></div>
-                <div class="v-card"><span class="v-badge">V2.0.0</span><h5>菜单重构</h5><p>改为多级分类菜单，增加独立的游戏加速器入口。</p></div>
-                <div class="v-card"><span class="v-badge">V1.60.5</span><h5>视觉微调</h5><p>修复应用商店美化页面的排版问题。</p></div>
-                <div class="v-card"><span class="v-badge">V1.60.0</span><h5>商店界面</h5><p>新增商店美化菜单与插件卡片布局。</p></div>
-                <div class="v-card"><span class="v-badge">V1.50.0</span><h5>免责声明确认</h5><p>首次运行增加免责声明确认，并调整应用商店图标缓存和 Web SSH 页面。</p></div>
-                <div class="v-card"><span class="v-badge">V1.30.0</span><h5>硬件调度接入</h5><p>增加 C8/C2000 系列 PWM 调速与定时温控。</p></div>
-                <div class="v-card"><span class="v-badge">V1.20.0</span><h5>状态页更新</h5><p>将 OpenVPN OEM 控制台更新纳入总脚本。</p></div>
-                <div class="v-card"><span class="v-badge">V1.10.0</span><h5>异地组网</h5><p>EasyTier 正式接入总脚本，采用 GitHub 包与重打包混合的 OEM 兼容安装路线。</p></div>
-                <div class="v-card"><span class="v-badge">V1.0.5</span><h5>哈基米功能完善</h5><p>修复核心代理显示和按钮冲突问题。</p></div>
-                <div class="v-card"><span class="v-badge">V1.0.0</span><h5>首版发布</h5><p>加入插件下载、安装、卸载和路由检测菜单。</p></div>
+            <div class="device-list glass">
+                <ul>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>C8-688</strong><p>存储扩展 · 多线分流</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>C8-788</strong><p>128 MB NAND · SSH 管理 IPK</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>C8-668</strong><p>原版 LuCI / Argon 8080</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>C5800-650</strong><p>兼容 NROS 1.9.x · 多线分流</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>C5800-688</strong><p>NROS 2.4.3 · 多线分流</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>NBCPE</strong><p>存储扩展 · Argon 8080</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>C2000MAX</strong><p>3.0.1 固件 · 2.3.5 SD 卡</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>C2000Pro</strong><p>轻量应用商店</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>AK68-798</strong><p>轻量应用商店 · SSH 2222</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>C2000Ultra</strong><p>3.0.1 · APK · SD 卡</p></div></li>
+                    <li><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-device"/></svg><div><strong>N5000</strong><p>3.0.1 固件 · APK</p></div></li>
+                </ul>
+                <p>3.0.1 的插件实测限于 C2000Ultra。该固件缺少匹配的内核模块，Docker 仅客户端可用。C2000MAX 和 N5000 仅核对了固件。</p>
+                <details class="release-archive">
+                    <summary>C2000Ultra · NROS 3.0.1 插件兼容性</summary>
+                    <p><strong>实机</strong>　MosDNS、DDNS-Go、OpenClash、Open-Box 和 OpenList 可运行。OpenVPN 使用固件自带的 TUN。ZeroTier、EasyTier 已安装，雷神监听 5588 端口。</p>
+                    <p><strong>隔离固件</strong>　iStore 和 QuickStart 可通过 APK 安装并在 8080 打开。奇游 ARM64 版可启动。</p>
+                </details>
+                <details class="release-archive">
+                    <summary>NROS 2.x 常用功能</summary>
+                    <div class="fix-grid">
+                        <article class="fix-card"><span>1 → 4 · AdGuardHome</span><strong>安装与补装</strong><p>选 1 完整安装，选 2 仅补装核心。重装时复用可用核心。</p></article>
+                        <article class="fix-card"><span>1 → 11 · 联合设置</span><strong>DNS 分流</strong><p>AdGuardHome 过滤后，国内域名使用当前线路的 DNS，海外域名交给 OpenClash。</p></article>
+                        <article class="fix-card"><span>2 → 3 · OpenVPN</span><strong>实例管理</strong><p>按实例导入配置、启停连接或查看日志。缺少账号、证书或配置时分别提示。</p></article>
+                        <article class="fix-card"><span>3 → 2 → 1 · 雷神</span><strong>加速器安装</strong><p>缺少 NETEM 仍可安装，部分延迟和 NAT 检测功能受限。</p></article>
+                        <article class="fix-card"><span>4 → 3 / 4 → 4 · 8080</span><strong>原版 LuCI 或 Argon</strong><p>支持防火墙设置和网络诊断。更改路由器 LAN 地址后，用新地址访问 8080。</p></article>
+                        <article class="fix-card"><span>MAX / Ultra · SD 卡</span><strong>存储与维护</strong><p>查看状态和维护设备无需插卡。下载插件、核心或数据前检查 SD 卡。</p></article>
+                        <article class="fix-card"><span>MT5700 · C5800 系列</span><strong>双线信号</strong><p>双线并排显示，AT 连接和计划按线路管理。</p></article>
+                        <article class="fix-card"><span>5G 连接监听 · V10</span><strong>退频与恢复记录</strong><p>后台每 10 秒采样。连续保持高频 60 秒记为恢复。白天每线最多自动搜网两次，间隔至少 6 小时，夜间只记录。</p></article>
+                    </div>
+                </details>
             </div>
-            <button class="history-toggle" id="historyToggle" type="button" aria-controls="historyGrid" aria-expanded="false" hidden>查看全部版本</button>
         </section>
 
-        <section id="donate">
-            <div class="donate-section">
-                <div class="donate-gift">
-                    <h2>支持本<br>项目开发</h2>
-                    <p style="opacity:0.8; margin-top:20px; font-size:1.1rem; font-weight: 500;">如果您喜欢本工具带来的便利，<br>欢迎支持作者持续维护！</p>
-                    <div class="qr-frame">
-                        <img id="donateQr" src="./wechat-donate.png" alt="微信赞赏二维码" width="220" height="220" loading="lazy" decoding="async">
-                        <span class="qr-fallback" id="donateQrFallback">二维码加载失败</span>
-                    </div>
-                    <div class="owner-txt">Bano马野(*野)</div>
-                </div>
-                <div class="letter-content">
-                    <h2>致 NRadio 用户</h2>
-                    <p>本项目用于增强 NRadio 原厂系统功能，并尽量减少对原厂文件和用户配置的影响。</p>
-                    <p>代码公开，可查看脚本内容后再决定是否使用。</p>
-                    <div class="data-card" style="background:white; border-style:dashed; margin-top: 30px;">
-                        <p style="font-weight:1000; font-size:16px; margin-bottom:0; color:var(--rose-700); text-align: center;">V3.3.5 / 2026-11-24<br>C5800-688 NROS 2.4.1 与应用商店适配</p>
-                    </div>
-                </div>
+        <section class="block" id="history" aria-labelledby="history-title">
+            <div class="heading"><h2 id="history-title">更新记录</h2></div>
+            <div class="history-grid glass" id="historyGrid">
+                <div class="v-card is-latest"><span class="v-badge">当前版本</span><h3>V3.3.7 · 2026-12-26</h3><p>更新应用商店卡片和存储提醒。C5800-688 在 IPv6 叠加时按需补充 NAT66。联合设置保留手动订阅，手机隐私订阅改为单独启用。为小米安装组件和抖音调度域名添加精确放行规则。</p></div>
+                <div class="v-card"><h3>V3.3.6 · 2026-12-01</h3><p>适配 NROS 3.0 和 APK，重装 AdGuardHome 时复用核心。修复 C5800-688 的 UU 回程、任天堂登录及 Switch 2 测速页公网 IPv6 空白问题。</p></div>
+                <div class="v-card"><h3>V3.3.5 · 2026-11-24</h3><p>适配 C5800-688 的 NROS 2.4.1。更新 Open-Box、EasyTier 和 DDNS-Go，修复插件首次设密、版本显示和 TUN 补装。</p></div>
+                <div class="v-card"><h3>V3.3.1 · 2026-10-23</h3><p>联合设置支持双栈 DNS 分流，国内解析跟随当前线路。更新商店状态栏、首页温度切换和 AdGuardHome 设置页。</p></div>
+                <div class="v-card"><h3>V3.3.0 · 2026-10-19</h3><p>兼容 MAX 和 Ultra 新旧 SD 卡路径，支持单独补装 AdGuardHome 核心。新增基站退频记录，修复多线权重被覆盖的问题。</p></div>
+                <div class="v-card"><h3>V3.2.9 · 2026-10-14</h3><p>新增 1 → 11 联合设置。安装 OpenClash 时复用同版插件和核心。</p></div>
+                <div class="v-card"><h3>V3.2.7 · 2026-10-04</h3><p>修正 OpenClash 按钮错位，减少重复请求。MAX 和 Ultra 无需插卡即可查看状态。</p></div>
+                <div class="v-card"><h3>V3.2.6 · 2026-10-03</h3><p>iStore 支持将插件、依赖和缓存存入扩展盘，修复 LuCI 和 Argon 依赖识别。</p></div>
+                <div class="v-card"><h3>V3.2.5 · 2026-09-30</h3><p>修复 Argon 连接统计，8080 监听地址跟随 LAN 变化。Bootstrap 新增挂载点、Swap、防火墙和网络诊断等设置。</p></div>
+                <div class="v-card"><h3>V3.2.4 · 2026-09-28</h3><p>修复雷神依赖和 Argon 登录，补齐防火墙页面。C2000Ultra 可将 Docker 数据存入 SD 卡。</p></div>
+                <div class="v-card"><h3>V3.2.3 · 2026-09-27</h3><p>修复 iStore 插件菜单和 AdGuardHome 设密。应用商店兼容顶部与“更多”入口。</p></div>
+                <div class="v-card"><h3>V3.2.2 · 2026-09-25</h3><p>菜单 4 → 4 支持安装独立 Argon 8080，调整轻量商店 IPK 上传。</p></div>
+                <div class="v-card"><h3>V3.2.1 · 2026-09-23</h3><p>新增 AdGuardHome 账号引导，修复商店弹窗和 Ultra 的 MT5700 信号显示。</p></div>
+                <div class="v-card"><h3>V3.2.0 · 2026-09-14</h3><p>新增双栈多线加权、固定出口、IPv6 NAT66 及分线路速率统计。</p></div>
+                <div class="v-card"><h3>V3.1.0 · 2026-09-12</h3><p>菜单 5 → 11 可切换硬件加速、查看状态，关闭 HNAT 时保留软件卸载。</p></div>
+                <div class="v-card"><h3>V3.0.9 · 2026-09-11</h3><p>分流助手加入域名加密 DNS 与订阅下载策略联动，修复重复规则跳过重载并增加生效核验；同步提供 Mesh 1.20.1-2。</p></div>
+                <div class="v-card"><span class="v-badge">V3.0.7</span><h3>2026-09-07 · 下载与存储适配</h3><p>GitHub 下载支持镜像回退。Ultra 新增 SD 卡检测和 Swap 扩容，MT5700 支持双线显示。</p></div>
+                <div class="v-card"><span class="v-badge">V3.0.6</span><h3>2026-09-03 · 5G 后台监听</h3><p>后台持续记录 5G 连接，修正 4G 频段误标，支持在 LuCI 查看和管理智能频段。</p></div>
+                <div class="v-card"><span class="v-badge">V3.0.5</span><h3>2026-09-02 · 机型适配与修复</h3><p>新增 C2000 Ultra（HC-WT9500）机型适配，完善 AK68-798 轻量应用商店、首页 CPU 温度入口和 SSH 2222 配置恢复教程。</p></div>
+                <div class="v-card"><span class="v-badge">V2.9.9</span><h3>2026-08-20 · 卡名与状态显示</h3><p>优先显示固件提供的运营商卡名，修复 MAX 的 Swap 指标被隐藏的问题。</p></div>
+                <div class="v-card"><span class="v-badge">V2.9.8</span><h3>可靠性集中修复</h3><p>修复 OpenVPN 的 DNS 清理、C2000Pro Web SSH 和 AdGuardHome 卸载。Docker 可清理旧版残留。</p></div>
+                <div class="v-card"><span class="v-badge">V2.9.5</span><h3>应用商店 V3 稳定版</h3><p>应用商店增加搜索、状态标记和双盘显示，修复 OpenClash 依赖安装。</p></div>
+                <div class="v-card"><span class="v-badge">V2.8.5</span><h3>智能频段单文件</h3><p>智能频段 v5 加入菜单 <code>5 &gt; 8</code>，提供状态、预览、执行和卸载功能。</p></div>
+                <div class="v-card"><span class="v-badge">V2.8.0</span><h3>安装流程修复</h3><p>状态文件加入格式标记并修复单引号转义；恢复 TLS 证书校验，软件源更新失败时停止对应安装。</p></div>
+                <div class="v-card"><span class="v-badge">V2.7.5</span><h3>新固件兼容更新</h3><p>FanControl 跳过只读 ROM 文件，兼容 OpenClash 0.47.133 和 C5800-688 智能频段 v3。</p></div>
+                <div class="v-card"><span class="v-badge">V2.7.0</span><h3>FanControl ROM 保护</h3><p>适配 C2000MAX NROS 2.2.8 固件内置 controller、CBI 与温度模板，避免重复覆盖原厂 LuCI 文件。</p></div>
+                <div class="v-card"><span class="v-badge">V2.6.5</span><h3>阿里云源与调试日志</h3><p>OpenWrt feed 切换阿里云源；OpenClash Debug Logs 未生成时显示空状态提示，生成后自动更新。</p></div>
+                <div class="v-card"><span class="v-badge">V2.6.0</span><h3>C2000Pro 有限兼容</h3><p>新增 UDX710 / RG200U-CN 识别和基本应用商店兼容，隐藏不适用的扩展盘与硬件功能。</p></div>
+                <div class="v-card"><span class="v-badge">V2.5.0</span><h3>封版工具箱</h3><p>新增哈基米依赖检查修复、脱敏诊断报告、备份清单和写入动作日志。</p></div>
+                <div class="v-card"><span class="v-badge">V2.3.0</span><h3>龙虾扩展盘</h3><p>支持迁移和还原 PicoClaw 的程序与数据目录。</p></div>
+                <div class="v-card"><span class="v-badge">V2.2.5</span><h3>OpenClash 兼容</h3><p>修复哈基米弹窗错位与 OEM 顶栏残留。</p></div>
+                <div class="v-card"><span class="v-badge">V2.2.0</span><h3>动态 Swap</h3><p>应用商店状态面板接入虚拟内存指标，支持监控 Swap 总量、用量及实时百分比。</p></div>
+                <div class="v-card"><span class="v-badge">V2.1.5</span><h3>系统识别</h3><p>增加 C5800-650 机型识别，检测到不支持的系统时停止执行。</p></div>
+                <div class="v-card"><span class="v-badge">V2.1.0</span><h3>Docker 存储迁移</h3><p>Docker 加入安装菜单，数据目录可迁移到 rootfs_2nd 分区，减少主闪存占用。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.80</span><h3>安装器安全检查</h3><p>修复命令替换污染和危险删除问题，增加安装前路径检查。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.70</span><h3>5G 负载调优</h3><p>负载均衡支持副 5G 权重微调，重构 mwan3 自动触发逻辑，解决界面显示白条。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.60</span><h3>eMMC 存储扩展</h3><p>新增 C8/C5800 存储扩展，支持应用双空间显示与应用迁移。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.55</span><h3>高频状态采样</h3><p>系统看板改为 2 秒采样；新增哈基米分流助手和设备检查功能。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.50</span><h3>DDNS-GO 集成</h3><p>增加 DDNS-GO 插件和内网穿透管理页面，并接入应用商店卸载功能。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.40</span><h3>卸载链清理</h3><p>清理 EasyTier 路由和 MosDNS 卸载残留，更新 AdGuardHome 状态页。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.35</span><h3>MosDNS 集成</h3><p>新增 MosDNS 本地安装、DNS 分流配置与服务状态显示。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.30</span><h3>残留清理</h3><p>修复雷神加速器卸载残留，清理相关进程和路由配置。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.25</span><h3>商店还原</h3><p>支持将应用商店恢复为原厂模板。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.20</span><h3>视觉主题</h3><p>加入粉色 Web 主题，更新 OpenVPN 控制台界面与 CSS 样式。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.15</span><h3>奇游 & 雷神</h3><p>奇游联机宝与雷神加速器安装前复用哈基米软件源检查流程；风扇新增定时策略。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.10</span><h3>控温优化</h3><p>调整风扇控制逻辑与温度阈值。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.7</span><h3>应用标签</h3><p>奇游运行状态接入应用商店，修复应用标记显示。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.6</span><h3>机型扩容</h3><p>新增 NRadio_C8-668 机型支持。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.3</span><h3>风扇保护</h3><p>完善风扇检测与过热保护。</p></div>
+                <div class="v-card"><span class="v-badge">V2.0.0</span><h3>菜单重构</h3><p>改为多级分类菜单，增加独立的游戏加速器入口。</p></div>
+                <div class="v-card"><span class="v-badge">V1.60.5</span><h3>视觉微调</h3><p>修复应用商店美化页面的排版问题。</p></div>
+                <div class="v-card"><span class="v-badge">V1.60.0</span><h3>商店界面</h3><p>新增商店美化菜单与插件卡片布局。</p></div>
+                <div class="v-card"><span class="v-badge">V1.50.0</span><h3>免责声明确认</h3><p>首次运行增加免责声明确认，并调整应用商店图标缓存和 Web SSH 页面。</p></div>
+                <div class="v-card"><span class="v-badge">V1.30.0</span><h3>硬件调度接入</h3><p>增加 C8/C2000 系列 PWM 调速与定时温控。</p></div>
+                <div class="v-card"><span class="v-badge">V1.20.0</span><h3>状态页更新</h3><p>将 OpenVPN OEM 控制台更新纳入总脚本。</p></div>
+                <div class="v-card"><span class="v-badge">V1.10.0</span><h3>异地组网</h3><p>新增 EasyTier 安装和原厂后台管理入口。</p></div>
+                <div class="v-card"><span class="v-badge">V1.0.5</span><h3>哈基米功能完善</h3><p>修复核心代理显示和按钮冲突问题。</p></div>
+                <div class="v-card"><span class="v-badge">V1.0.0</span><h3>首版发布</h3><p>加入插件下载、安装、卸载和路由检测菜单。</p></div>
             </div>
+            <button class="history-toggle btn glass" id="historyToggle" type="button" aria-controls="historyGrid" aria-expanded="false" hidden>查看全部版本</button>
+        </section>
+
+        <section class="support glass" id="donate" aria-labelledby="donate-title">
+            <div>
+                <span class="tile pink"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-heart"/></svg></span>
+                <h2 id="donate-title">支持项目</h2>
+                <p>自愿赞赏仅用于脚本维护与更新。</p>
+                <p>本脚本为免费分享的非商业项目，禁止任何形式的付费传播或倒卖。</p>
+            </div>
+            <figure>
+                <div class="qr-frame">
+                    <img id="donateQr" src="./wechat-donate.png" alt="微信赞赏二维码" width="220" height="220" loading="lazy" decoding="async">
+                    <span id="donateQrFallback">二维码加载失败</span>
+                </div>
+                <figcaption>微信赞赏 · Bano马野(*野)</figcaption>
+            </figure>
         </section>
     </main>
 
-    <button class="back-top" id="backTop" type="button" aria-label="返回页面顶部" title="返回顶部">↑</button>
-
-    <footer>
-        <span class="footer-logo">NRadio Plugin Toolkit</span>
-        <p class="footer-pause">版本说明 V3.3.5 / 2026-11-24 · C5800-688 NROS 2.4.1 适配<br>Bootstrap 8080 4 → 3 · Argon 8080 4 → 4 · 应用商店美化 4 → 1</p>
-        <p class="footer-copy">Copyright &copy; 2026 NRadio Script Developer Team. <br>Crafted & Designed by MaYe. All Rights Reserved.</p>
+    <button class="back-top glass" id="backTop" type="button" aria-label="返回页面顶部"><svg aria-hidden="true" class="icon " viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+    <footer class="container">
+        <span>Copyright &copy; 2026 NRadio Script Developer Team. All Rights Reserved.</span>
+        <span>Designed by MaYe</span>
     </footer>
 
     <script>
+        const repoPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+            && location.pathname.includes('/40-server-web/mayebano-support/');
+        if (location.protocol === 'file:' || repoPreview) {
+            const download = document.getElementById('installer-download');
+            download.href = '../../00-current/ssh-nradio-plugin-installer.sh';
+            download.textContent = '下载本地脚本 V3.3.7';
+        }
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const navLinks = Array.from(document.querySelectorAll('.nav-link'));
         const navSectionIds = new Set(navLinks.map(function(link) {

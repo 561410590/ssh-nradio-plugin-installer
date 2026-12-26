@@ -2,9 +2,9 @@
 set -eu
 umask 077
 
-SCRIPT_VERSION="V3.3.5"
+SCRIPT_VERSION="V3.3.7"
 SCRIPT_TITLE="NRadio 官方系统插件安装助手 ${SCRIPT_VERSION}"
-SCRIPT_RELEASE_DATE="2026-11-24"
+SCRIPT_RELEASE_DATE="2026-12-26"
 SCRIPT_SIGNATURE="Designed by maye ${SCRIPT_RELEASE_DATE}"
 SCRIPT_MODEL_NOTICE="适用机型：NRadio_C8-668/NRadio_C8-688/NRadio_C8-788/NRadio_C5800-650/NRadio_C5800-688/NRadio_NBCPE/NRadio_C2000MAX/NRadio_C2000Ultra/NRadio_N5000/NRadio_C2000Pro/NRadio_AK68-798 官方NROS系统"
 SCRIPT_SCOPE_NOTICE="适用于受支持的官方 NROS，含 C2000Pro / AK68-798 兼容应用商店；并非标准 OpenWrt"
@@ -87,7 +87,7 @@ OPENCLASH_BRANCH="${OPENCLASH_BRANCH:-master}"
 OPENCLASH_DISPLAY_NAME="${OPENCLASH_DISPLAY_NAME:-哈基米}"
 OPENCLASH_SMART_DISPLAY_NAME="${OPENCLASH_SMART_DISPLAY_NAME:-哈基米 smart}"
 OPENCLASH_CUSTOM_RULES_FILE="${OPENCLASH_CUSTOM_RULES_FILE:-/etc/openclash/custom/openclash_custom_rules.list}"
-QIYOU_INSTALLER_URL="${QIYOU_INSTALLER_URL:-http://sd.qiyou.cn}"
+QIYOU_INSTALLER_URL="${QIYOU_INSTALLER_URL:-https://static.qiyou.cn/upgrade/ljb/plugin/qyplug.sh}"
 QIYOU_APP_NAME="${QIYOU_APP_NAME:-奇游联机宝}"
 QIYOU_PACKAGE_NAME="${QIYOU_PACKAGE_NAME:-nradio-qiyou}"
 QIYOU_ROUTE="${QIYOU_ROUTE:-nradioadv/system/qiyou}"
@@ -109,11 +109,15 @@ OPENCLASH_MIRRORS="${OPENCLASH_MIRRORS:-https://gh-proxy.com/https://raw.githubu
 OPENCLASH_CORE_VERSION_MIRRORS="${OPENCLASH_CORE_VERSION_MIRRORS:-https://gh-proxy.com/https://raw.githubusercontent.com/vernesong/OpenClash/core/${OPENCLASH_BRANCH} https://raw.githubusercontent.com/vernesong/OpenClash/core/${OPENCLASH_BRANCH} https://cdn.jsdelivr.net/gh/vernesong/OpenClash@core/${OPENCLASH_BRANCH} https://fastly.jsdelivr.net/gh/vernesong/OpenClash@core/${OPENCLASH_BRANCH} https://testingcf.jsdelivr.net/gh/vernesong/OpenClash@core/${OPENCLASH_BRANCH}}"
 OPENCLASH_CORE_SMART_MIRRORS="${OPENCLASH_CORE_SMART_MIRRORS:-https://gh-proxy.com/https://raw.githubusercontent.com/vernesong/OpenClash/core/${OPENCLASH_BRANCH}/smart https://raw.githubusercontent.com/vernesong/OpenClash/core/${OPENCLASH_BRANCH}/smart https://cdn.jsdelivr.net/gh/vernesong/OpenClash@core/${OPENCLASH_BRANCH}/smart https://fastly.jsdelivr.net/gh/vernesong/OpenClash@core/${OPENCLASH_BRANCH}/smart https://testingcf.jsdelivr.net/gh/vernesong/OpenClash@core/${OPENCLASH_BRANCH}/smart}"
 OPENCLASH_GEOASN_MIRRORS="${OPENCLASH_GEOASN_MIRRORS:-https://gh-proxy.com/https://raw.githubusercontent.com/xishang0128/geoip/release https://raw.githubusercontent.com/xishang0128/geoip/release https://testingcf.jsdelivr.net/gh/xishang0128/geoip@release https://cdn.jsdelivr.net/gh/xishang0128/geoip@release https://fastly.jsdelivr.net/gh/xishang0128/geoip@release}"
-OPENCLASH_MODEL_URLS="${OPENCLASH_MODEL_URLS:-https://gh-proxy.com/https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin https://ghproxy.net/https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin https://mirror.ghproxy.com/https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin}"
+OPENCLASH_MODEL_URLS="${OPENCLASH_MODEL_URLS:-https://gh-proxy.com/https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin https://ghproxy.net/https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin https://gh-proxy.org/https://github.com/vernesong/mihomo/releases/download/LightGBM-Model/Model.bin}"
 ADGUARDHOME_VERSION="${ADGUARDHOME_VERSION:-1.8-9}"
-ADGUARDHOME_IPK_URLS="${ADGUARDHOME_IPK_URLS:-https://gh-proxy.com/https://github.com/rufengsuixing/luci-app-adguardhome/releases/download/${ADGUARDHOME_VERSION}/luci-app-adguardhome_${ADGUARDHOME_VERSION}_all.ipk https://github.com/rufengsuixing/luci-app-adguardhome/releases/download/${ADGUARDHOME_VERSION}/luci-app-adguardhome_${ADGUARDHOME_VERSION}_all.ipk https://ghproxy.net/https://github.com/rufengsuixing/luci-app-adguardhome/releases/download/${ADGUARDHOME_VERSION}/luci-app-adguardhome_${ADGUARDHOME_VERSION}_all.ipk https://mirror.ghproxy.com/https://github.com/rufengsuixing/luci-app-adguardhome/releases/download/${ADGUARDHOME_VERSION}/luci-app-adguardhome_${ADGUARDHOME_VERSION}_all.ipk}"
-ADGUARDHOME_CORE_MIRRORS="${ADGUARDHOME_CORE_MIRRORS:-https://static.adtidy.org/adguardhome/release}"
+ADGUARDHOME_IPK_URLS="${ADGUARDHOME_IPK_URLS:-https://gh-proxy.com/https://github.com/rufengsuixing/luci-app-adguardhome/releases/download/${ADGUARDHOME_VERSION}/luci-app-adguardhome_${ADGUARDHOME_VERSION}_all.ipk https://github.com/rufengsuixing/luci-app-adguardhome/releases/download/${ADGUARDHOME_VERSION}/luci-app-adguardhome_${ADGUARDHOME_VERSION}_all.ipk https://ghproxy.net/https://github.com/rufengsuixing/luci-app-adguardhome/releases/download/${ADGUARDHOME_VERSION}/luci-app-adguardhome_${ADGUARDHOME_VERSION}_all.ipk https://gh-proxy.org/https://github.com/rufengsuixing/luci-app-adguardhome/releases/download/${ADGUARDHOME_VERSION}/luci-app-adguardhome_${ADGUARDHOME_VERSION}_all.ipk}"
+ADGUARDHOME_CORE_MIRRORS="${ADGUARDHOME_CORE_MIRRORS:-https://static.adtidy.org/adguardhome/release https://github.com/AdguardTeam/AdGuardHome/releases/latest/download https://gh-proxy.com/https://github.com/AdguardTeam/AdGuardHome/releases/latest/download}"
 ADGUARDHOME_DNS_PORT="${ADGUARDHOME_DNS_PORT:-554}"
+NRADIO_ANTIAD_URL='https://anti-ad.net/easylist.txt'
+NRADIO_ANTIAD_OLD_URL='https://cdn.jsdelivr.net/gh/privacy-protection-tools/anti-AD/anti-ad-easylist.txt'
+NRADIO_ANTIAD_ID=1577113202
+NRADIO_ADG_EXCEPTIONS='@@|tnc3-aliec2.zijieapi.com| @@|tnc0-bjlgy.zijieapi.com|'
 ADGUARDHOME_LEGACY_DNS_PORT="${ADGUARDHOME_LEGACY_DNS_PORT:-553}"
 OPENCLASH_DNS_UPSTREAM_PORT="${OPENCLASH_DNS_UPSTREAM_PORT:-7874}"
 OPENVPN_VERSION="${OPENVPN_VERSION:-}"
@@ -194,7 +198,7 @@ ADGUARDHOME_ICON_URLS="${ADGUARDHOME_ICON_URLS:-https://fastly.jsdelivr.net/npm/
 MOSDNS_VERSION="${MOSDNS_VERSION:-5.3.4}"
 MOSDNS_ASSET_NAME="${MOSDNS_ASSET_NAME:-mosdns-linux-arm64.zip}"
 MOSDNS_GITHUB_REL="${MOSDNS_GITHUB_REL:-IrineSistiana/mosdns/releases/download/v${MOSDNS_VERSION}/${MOSDNS_ASSET_NAME}}"
-MOSDNS_DOWNLOAD_URLS="${MOSDNS_DOWNLOAD_URLS:-https://gh-proxy.com/https://github.com/${MOSDNS_GITHUB_REL} https://github.com/${MOSDNS_GITHUB_REL} https://mirror.ghproxy.com/https://github.com/${MOSDNS_GITHUB_REL} https://ghproxy.net/https://github.com/${MOSDNS_GITHUB_REL}}"
+MOSDNS_DOWNLOAD_URLS="${MOSDNS_DOWNLOAD_URLS:-https://gh-proxy.com/https://github.com/${MOSDNS_GITHUB_REL} https://github.com/${MOSDNS_GITHUB_REL} https://gh-proxy.org/https://github.com/${MOSDNS_GITHUB_REL} https://ghproxy.net/https://github.com/${MOSDNS_GITHUB_REL}}"
 MOSDNS_BIN="${MOSDNS_BIN:-/usr/bin/mosdns}"
 MOSDNS_CONFIG_DIR="${MOSDNS_CONFIG_DIR:-/etc/mosdns}"
 MOSDNS_INIT="${MOSDNS_INIT:-/etc/init.d/mosdns}"
@@ -216,7 +220,7 @@ DDNSGO_RELEASE_VERSION="${DDNSGO_RELEASE_VERSION:-6.17.1}"
 DDNSGO_PACKAGE_ARCH="${DDNSGO_PACKAGE_ARCH:-aarch64_cortex-a53}"
 DDNSGO_ARCHIVE_NAME="${DDNSGO_ARCHIVE_NAME:-openwrt-24.10-${DDNSGO_PACKAGE_ARCH}.tar.gz}"
 DDNSGO_GITHUB_REL="${DDNSGO_GITHUB_REL:-sirpdboy/luci-app-ddns-go/releases/download/v${DDNSGO_RELEASE_VERSION}/${DDNSGO_ARCHIVE_NAME}}"
-DDNSGO_DOWNLOAD_URLS="${DDNSGO_DOWNLOAD_URLS:-https://gh-proxy.com/https://github.com/${DDNSGO_GITHUB_REL} https://github.com/${DDNSGO_GITHUB_REL} https://mirror.ghproxy.com/https://github.com/${DDNSGO_GITHUB_REL} https://ghproxy.net/https://github.com/${DDNSGO_GITHUB_REL}}"
+DDNSGO_DOWNLOAD_URLS="${DDNSGO_DOWNLOAD_URLS:-https://gh-proxy.com/https://github.com/${DDNSGO_GITHUB_REL} https://github.com/${DDNSGO_GITHUB_REL} https://gh-proxy.org/https://github.com/${DDNSGO_GITHUB_REL} https://ghproxy.net/https://github.com/${DDNSGO_GITHUB_REL}}"
 DDNSGO_PACKAGE_NAME="${DDNSGO_PACKAGE_NAME:-ddns-go}"
 DDNSGO_LUCI_PACKAGE_NAME="${DDNSGO_LUCI_PACKAGE_NAME:-luci-app-ddns-go}"
 DDNSGO_I18N_PACKAGE_NAME="${DDNSGO_I18N_PACKAGE_NAME:-luci-i18n-ddns-go-zh-cn}"
@@ -243,10 +247,7 @@ MT5700_APP_NAME="${MT5700_APP_NAME:-MT5700 WebUI}"
 MT5700_UI_NAME="${MT5700_UI_NAME:-semi-tcpweb}"
 MT5700_DESCRIPTION="${MT5700_DESCRIPTION:-MT5700M-CN 5G 模组管理界面（React + Semi Design）}"
 MT5700_PACKAGE_NAME="${MT5700_PACKAGE_NAME:-at-webserver}"
-MT5700_PACKAGE_ARCH="${MT5700_PACKAGE_ARCH:-aarch64_cortex-a53}"
 MT5700_UI_SOURCE_URL="${MT5700_UI_SOURCE_URL:-https://github.com/inotdream/mt5700webui-openwrt-server/tree/feat/go-backend/semi-tcpweb}"
-MT5700_ARTIFACT_NAME="${MT5700_ARTIFACT_NAME:-packages-${MT5700_PACKAGE_ARCH}-openwrt-24.10.zip}"
-MT5700_ARTIFACT_URLS="${MT5700_ARTIFACT_URLS:-https://gh-proxy.com/https://nightly.link/inotdream/mt5700webui-openwrt-server/workflows/build.yml/feat%2Fgo-backend/${MT5700_ARTIFACT_NAME} https://nightly.link/inotdream/mt5700webui-openwrt-server/workflows/build.yml/feat%2Fgo-backend/${MT5700_ARTIFACT_NAME}}"
 MT5700_ROUTE="${MT5700_ROUTE:-nradioadv/system/mt5700}"
 MT5700_CONTROLLER="${MT5700_CONTROLLER:-/usr/lib/lua/luci/controller/nradio_adv/mt5700.lua}"
 MT5700_ICON_NAME="${MT5700_ICON_NAME:-mt5700.png}"
@@ -820,6 +821,11 @@ run_download_with_progress() {
         progress_rc=1
         printf '%s\n' '下载结果为空' >> "$progress_error_log"
     fi
+    if [ "$progress_rc" -eq 0 ] && [ "${cdn_ranked:-0}" = 1 ] && ! cdn_payload_matches "$progress_out" "${out##*/}"; then
+        progress_rc=1
+        printf '当前地址返回的内容与 %s 不符，已丢弃\n' "${out##*/}" >> "$progress_error_log"
+        rm -f "$progress_out"
+    fi
 
     if [ "$progress_rc" -eq 0 ]; then
         render_download_progress "下载完成" "$progress_size" "$progress_size" "" "$progress_elapsed"
@@ -832,6 +838,10 @@ run_download_with_progress() {
     fi
     if [ "$progress_rc" -ne 0 ] && [ -s "$progress_error_log" ]; then
         tail -n 8 "$progress_error_log" >&2
+        if [ "$progress_rc" = 6 ] && [ "$1" = curl ]; then
+            # A GitHub release can fail on a redirect after the first host resolved.
+            curl_dns_host="$(awk '/Could not resolve host: / { host=$NF } END { print host }' "$progress_error_log")"
+        fi
     fi
     rm -f "$progress_headers" "$progress_error_log"
     return "$progress_rc"
@@ -857,64 +867,36 @@ can_use_ui_tty() {
     ( : </dev/tty ) >/dev/null 2>&1
 }
 
-ui_read_secret() {
-    secret_prompt="${1:-}"
-
-    if [ -t 0 ]; then
-        if command -v stty >/dev/null 2>&1; then
-            UI_ECHO_DISABLED='1'
-            UI_ECHO_DEVICE='stdin'
-            if ! stty -echo; then
-                UI_ECHO_DISABLED='0'
-                UI_ECHO_DEVICE=''
-                return 1
-            fi
-            [ -n "$secret_prompt" ] && printf '%s' "$secret_prompt"
-            if read -r UI_READ_RESULT; then
-                rc='0'
-            else
-                rc="$?"
-            fi
+ui_read_secret_tty() {
+    local secret_prompt="${1:-}" read_status=0
+    if command -v stty >/dev/null 2>&1; then
+        UI_ECHO_DISABLED='1'
+        UI_ECHO_DEVICE='stdin'
+        if stty -echo; then
+            printf '%s' "$secret_prompt"
+            IFS= read -r UI_READ_RESULT || read_status=$?
             ui_restore_echo
             printf '\n'
-            return "$rc"
+            return "$read_status"
         fi
-        [ -n "$secret_prompt" ] && printf '%s' "$secret_prompt"
-        read -r UI_READ_RESULT || {
-            return "$?"
-        }
-        return 0
+        UI_ECHO_DISABLED='0'
+        UI_ECHO_DEVICE=''
     fi
-    [ -n "$secret_prompt" ] && printf '%s' "$secret_prompt"
-    if read -r UI_READ_RESULT; then
-        return 0
+    # BusyBox ash can suppress terminal echo even on firmware without stty.
+    IFS= read -r -s -p "$secret_prompt" UI_READ_RESULT || read_status=$?
+    printf '\n'
+    return "$read_status"
+}
+
+ui_read_secret() {
+    if [ -t 0 ]; then
+        ui_read_secret_tty "${1:-}"
+    elif can_use_ui_tty; then
+        IFS= read -r UI_READ_RESULT || ui_read_secret_tty "${1:-}" </dev/tty >/dev/tty 2>&1
+    else
+        printf '%s' "${1:-}"
+        IFS= read -r UI_READ_RESULT
     fi
-    if can_use_ui_tty; then
-        if command -v stty >/dev/null 2>&1; then
-            UI_ECHO_DISABLED='1'
-            UI_ECHO_DEVICE='tty'
-            if ! stty -echo </dev/tty; then
-                UI_ECHO_DISABLED='0'
-                UI_ECHO_DEVICE=''
-                return 1
-            fi
-            [ -n "$secret_prompt" ] && printf '%s' "$secret_prompt" >/dev/tty
-            if read -r UI_READ_RESULT </dev/tty; then
-                rc='0'
-            else
-                rc="$?"
-            fi
-            ui_restore_echo
-            printf '\n' >/dev/tty
-            return "$rc"
-        fi
-        [ -n "$secret_prompt" ] && printf '%s' "$secret_prompt" >/dev/tty
-        read -r UI_READ_RESULT </dev/tty || {
-            return "$?"
-        }
-        return 0
-    fi
-    return 1
 }
 
 confirm_or_exit() {
@@ -1222,6 +1204,12 @@ is_supported_nros_revision() {
     model="${2:-}"
 
     case "$revision" in
+        3.*)
+            case "$model" in
+                NRadio_C2000MAX|NRadio_C2000Ultra|NRadio_N5000) return 0 ;;
+            esac
+            return 1
+            ;;
         2.*)
             return 0
             ;;
@@ -1472,7 +1460,7 @@ require_supported_nradio_model_environment() {
 
     [ -n "$normalized_model" ] || die "环境检测失败：当前设备不在支持列表内 (model=$raw_model board_name=$raw_board)"
     [ -n "$nros_revision" ] || die "环境检测失败：无法识别当前 NROS 版本"
-    is_supported_nros_revision "$nros_revision" "$normalized_model" || die "环境检测失败：当前系统不是受支持的 NROS 1.9/2.x (model=$normalized_model revision=$nros_revision)"
+    is_supported_nros_revision "$nros_revision" "$normalized_model" || die "不支持当前机型的 NROS 版本 (model=$normalized_model revision=$nros_revision)"
 
     CURRENT_DETECTED_MODEL="$normalized_model"
     CURRENT_DETECTED_NROS_REVISION="$nros_revision"
@@ -1712,6 +1700,30 @@ download_file() {
     rm -f "$tmp_url" 2>/dev/null || true
 }
 
+cdn_payload_matches() {
+    # Some mirrors return an error page with HTTP 200. Reject it before
+    # committing the file so the same mirror loop can try the next source.
+    case "$2" in
+        luci-app-adguardhome.ipk|openclash.ipk)
+            if tar -tzf "$1" 2>/dev/null | grep -Eq '(^|/)control\.tar\.gz$'; then
+                return 0
+            fi
+            # opkg also accepts ar-format IPKs.
+            head -c 8 "$1" 2>/dev/null | grep -q '^!<arch>$'
+            ;;
+        AdGuardHome_linux_*.tar.gz|clash-linux-*.tar.gz)
+            tar -tzf "$1" >/dev/null 2>&1
+            ;;
+        version)
+            sed -n '1p' "$1" | tr -d '\r' | grep -Eq '^v?[0-9]+\.[0-9]+[.a-zA-Z0-9_+-]*$'
+            ;;
+        core_version)
+            sed -n '1,2p' "$1" | tr -d '\r' | awk 'NF { v=$0 } END { exit !(v ~ /^[a-zA-Z0-9][.a-zA-Z0-9_+-]*$/) }'
+            ;;
+        *) return 0 ;;
+    esac
+}
+
 should_retry_partial_download() {
     retry_tool="${LAST_DOWNLOAD_TOOL:-}"
     retry_rc="${LAST_DOWNLOAD_RC:-1}"
@@ -1729,7 +1741,39 @@ should_retry_partial_download() {
     esac
 }
 
+cdn_resolve_via_wan() (
+    command -v nslookup >/dev/null 2>&1 || return 1
+    case "$1" in ''|*[!a-zA-Z0-9.-]*|-*) return 1 ;; esac
+    servers="$({
+        read_nameservers_from_file /tmp/resolv.conf.d/resolv.conf.auto
+        read_nameservers_from_file /tmp/resolv.conf.auto
+        if command -v ubus >/dev/null 2>&1 && command -v jsonfilter >/dev/null 2>&1; then
+            ubus call network.interface dump 2>/dev/null | jsonfilter \
+                -e '@.interface[@.up=true]["dns-server"][*]' \
+                -e '@.interface[@.up=true].inactive["dns-server"][*]' 2>/dev/null
+        fi
+    } | awk '/^[0-9a-fA-F:.]+$/ && !/^(0\.|127\.|198\.(18|19)\.|::1?$)/ && !seen[$0]++')"
+    for server in $servers; do
+        addresses="$(nslookup "$1" "$server" 2>/dev/null | awk '
+            /^Name:/ { answer=1; next }
+            answer && /^Address([[:space:]][0-9]+)?:/ {
+                sub(/^[^:]+:[[:space:]]*/, "")
+                ip=$1
+                if (ip ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ && ip !~ /^(0\.|127\.|198\.(18|19)\.)/) addr=ip
+                else if (ip ~ /^[[:xdigit:]:]+$/ && ip ~ /:/ && ip != "::" && ip != "::1") addr="[" ip "]"
+                else next
+                if (!seen[addr]++) { list=list sep addr; sep="," }
+            }
+            END { print list }')"
+        [ -n "$addresses" ] || continue
+        printf '%s:443:%s\n' "$1" "$addresses"
+        return 0
+    done
+    return 1
+)
+
 download_file_once() {
+    local curl_dns_host curl_mapping curl_overrides='' curl_dns_tries=0
     url="$1"
     tmp_out="$2"
     keep_partial="${DOWNLOAD_KEEP_PARTIAL:-0}"
@@ -1742,6 +1786,9 @@ download_file_once() {
 
     if command -v curl >/dev/null 2>&1; then
         LAST_DOWNLOAD_TOOL='curl'
+        if [ "${cdn_ranked:-0}" = 1 ]; then
+            curl_overrides="${CDN_WAN_RESOLVES:-}"
+        fi
         curl_restart_attempted=0
         while :; do
             set -- curl -LfS --silent --show-error --connect-timeout "$DOWNLOAD_CONNECT_TIMEOUT" --max-time "$DOWNLOAD_MAX_TIME" --speed-time "$DOWNLOAD_STALL_TIME" --speed-limit "$DOWNLOAD_STALL_SPEED" --retry "$DOWNLOAD_RETRY" --retry-delay 2
@@ -1758,11 +1805,30 @@ download_file_once() {
                     set -- "$@" -H 'Accept: application/octet-stream' -H 'X-GitHub-Api-Version: 2022-11-28' -H 'User-Agent: nradio-plugin-assistant'
                     ;;
             esac
+            for curl_mapping in $curl_overrides; do
+                set -- "$@" --resolve "$curl_mapping"
+            done
+            curl_dns_host=''
             if run_download_with_progress "$url" "$tmp_out" "$@" "$url" -o "$tmp_out"; then
                 LAST_DOWNLOAD_RC='0'
                 break
             else
                 LAST_DOWNLOAD_RC="$?"
+            fi
+            if [ "$LAST_DOWNLOAD_RC" = 6 ] && [ "${cdn_ranked:-0}" = 1 ] &&
+               [ "${url#https://}" != "$url" ] && [ "$curl_dns_tries" -lt 3 ]; then
+                [ -n "$curl_dns_host" ] || curl_dns_host="$(extract_url_host "$url")"
+                case " $curl_overrides" in
+                    *" $curl_dns_host:443:"*) ;;
+                    *)
+                        if curl_mapping="$(cdn_resolve_via_wan "$curl_dns_host")"; then
+                            log "DNS:    $curl_dns_host 解析失败，本次下载改用当前线路 DNS 重试" >&2
+                            curl_overrides="$curl_overrides $curl_mapping"
+                            curl_dns_tries=$((curl_dns_tries + 1))
+                            continue
+                        fi
+                        ;;
+                esac
             fi
             if [ "$LAST_DOWNLOAD_RC" = '33' ] && [ "$curl_resuming" = '1' ] && [ "$curl_restart_attempted" = '0' ]; then
                 curl_restart_attempted=1
@@ -1838,71 +1904,24 @@ download_file_once() {
 }
 
 download_from_mirrors() {
-    rel="$1"
-    out="$2"
-    if [ "${4:-}" = 'http-ranked' ]; then
-        base_list="$3"
-    else
-        base_list="$(prioritize_github_proxy_urls "${3:-$OPENCLASH_MIRRORS}")"
-    fi
-    mirror_count=0
-    mirror_index=0
-    LAST_DOWNLOAD_SOURCE=''
-
+    local rel="$1" out="$2" base base_list="${3:-$OPENCLASH_MIRRORS}"
+    # The caller has already sorted these bases. Keep that order on every retry.
+    set -- "$out" --http-ranked
     for base in $base_list; do
-        mirror_count=$((mirror_count + 1))
+        set -- "$@" "$base/$rel"
     done
-
-    for base in $base_list; do
-        mirror_index=$((mirror_index + 1))
-        if download_file "$base/$rel" "$out"; then
-            LAST_DOWNLOAD_SOURCE="$base"
-            return 0
-        fi
-        if [ "$mirror_index" -lt "$mirror_count" ]; then
-            log "提示: 当前镜像下载未完成，准备切换到下一个镜像..."
-        fi
-    done
-
-    return 1
+    download_from_urls "$@" || return 1
+    LAST_DOWNLOAD_SOURCE="${LAST_DOWNLOAD_SOURCE%/*}"
 }
 
 download_openclash_metadata() {
-    local oc_meta_rel oc_meta_out oc_meta_bases oc_meta_tree oc_meta_official oc_meta_stamp oc_meta_base
-    oc_meta_rel="$1"
-    oc_meta_out="$2"
-    oc_meta_bases="$3"
-    oc_meta_tree="$4"
-    oc_meta_official="https://raw.githubusercontent.com/vernesong/OpenClash/${oc_meta_tree}/${OPENCLASH_BRANCH}"
+    local oc_meta_stamp
     oc_meta_stamp="$(date +%s 2>/dev/null || printf '%s' "$$")"
-    LAST_DOWNLOAD_SOURCE=''
-    if download_file "$oc_meta_official/$oc_meta_rel?nradio_latest=$oc_meta_stamp" "$oc_meta_out"; then
-        LAST_DOWNLOAD_SOURCE="$oc_meta_official"
-        return 0
-    fi
-    for oc_meta_base in $(prioritize_github_proxy_urls "$oc_meta_bases"); do
-        [ "$oc_meta_base" != "$oc_meta_official" ] || continue
-        if download_file "$oc_meta_base/$oc_meta_rel?nradio_latest=$oc_meta_stamp" "$oc_meta_out"; then
-            LAST_DOWNLOAD_SOURCE="$oc_meta_base"
-            return 0
-        fi
-    done
-    return 1
+    download_from_mirrors "$1?nradio_latest=$oc_meta_stamp" "$2" "$3"
 }
 
 download_openclash_core_archive() {
-    local oc_core_rel oc_core_out oc_core_tag oc_core_base
-    oc_core_rel="$1"
-    oc_core_out="$2"
-    oc_core_tag="$3"
-    LAST_DOWNLOAD_SOURCE=''
-    for oc_core_base in $(prioritize_github_proxy_urls "$OPENCLASH_CORE_SMART_MIRRORS"); do
-        if download_file "$oc_core_base/$oc_core_rel?nradio_version=$oc_core_tag" "$oc_core_out"; then
-            LAST_DOWNLOAD_SOURCE="$oc_core_base"
-            return 0
-        fi
-    done
-    return 1
+    download_from_mirrors "$1?nradio_version=$3" "$2" "$OPENCLASH_CORE_SMART_MIRRORS"
 }
 
 extract_url_host() {
@@ -2147,35 +2166,45 @@ find_probe_url_for_host() {
 }
 
 probe_url_http_ms() {
-    probe_url="$1"
-    probe_ms="999999"
-
-    command -v curl >/dev/null 2>&1 || {
-        printf '%s\n' "$probe_ms"
-        return 0
-    }
-
-    probe_out="$(curl -fL -I -o /dev/null -sS --connect-timeout "$CDN_HTTP_PROBE_CONNECT_TIMEOUT" --max-time "$CDN_HTTP_PROBE_MAX_TIME" -w '%{http_code}|%{time_starttransfer}' "$probe_url" 2>/dev/null)" || probe_out='000|0'
-    probe_code="${probe_out%%|*}"
-    probe_time="${probe_out#*|}"
-
-    if [ -n "$probe_time" ] && [ "$probe_code" -ge 200 ] && [ "$probe_code" -lt 300 ]; then
-        probe_ms="$(printf '%s\n' "$probe_time" | awk '($1 ~ /^[0-9.]+$/) { printf "%d\n", ($1 * 1000) + 0.5 }')"
-        [ -n "$probe_ms" ] || probe_ms="999999"
-        printf '%s\n' "$probe_ms"
-        return 0
-    fi
-
-    probe_out="$(curl -fL -r 0-0 -o /dev/null -sS --connect-timeout "$CDN_HTTP_PROBE_CONNECT_TIMEOUT" --max-time "$CDN_HTTP_PROBE_MAX_TIME" -w '%{http_code}|%{time_starttransfer}' "$probe_url" 2>/dev/null)" || probe_out='000|0'
-    probe_code="${probe_out%%|*}"
-    probe_time="${probe_out#*|}"
-
-    if [ -n "$probe_time" ] && [ "$probe_code" -ge 200 ] && [ "$probe_code" -lt 300 ]; then
-        probe_ms="$(printf '%s\n' "$probe_time" | awk '($1 ~ /^[0-9.]+$/) { printf "%d\n", ($1 * 1000) + 0.5 }')"
-        [ -n "$probe_ms" ] || probe_ms="999999"
-    fi
-
-    printf '%s\n' "$probe_ms"
+    local probe_url="$1" method result rc code seconds failed_host mapping tries=0
+    probe_ms=999999
+    probe_resolves=''
+    command -v curl >/dev/null 2>&1 || return 0
+    set -- curl -fsL -o /dev/null --connect-timeout "$CDN_HTTP_PROBE_CONNECT_TIMEOUT" \
+        --max-time "$CDN_HTTP_PROBE_MAX_TIME" -w '%{http_code}|%{time_starttransfer}|%{url_effective}'
+    for method in -I -r0-0; do
+        while :; do
+            if result="$("$@" "$method" "$probe_url" 2>/dev/null)"; then
+                code="${result%%|*}"
+                seconds="${result#*|}"
+                case "$code" in
+                    2??)
+                        probe_ms="$(awk -v t="${seconds%%|*}" 'BEGIN { printf "%d", t * 1000 + 0.5 }')"
+                        return 0
+                        ;;
+                esac
+                break
+            else
+                rc=$?
+            fi
+            # Some mirrors reject HEAD but accept a ranged GET.
+            [ "$rc" != 22 ] || break
+            [ "$rc" = 6 ] || return 0
+            probe_ms=1000000
+            [ "${probe_wan_dns:-0}" = 1 ] && [ "$tries" -lt 3 ] || return 0
+            case "${result#*|*|}" in
+                https://*) failed_host="$(extract_url_host "${result#*|*|}")" ;;
+                *) return 0 ;;
+            esac
+            case " $probe_resolves" in *" $failed_host:443:"*) return 0 ;; esac
+            mapping="$(cdn_resolve_via_wan "$failed_host")" || return 0
+            set -- "$@" --resolve "$mapping"
+            probe_resolves="$probe_resolves $mapping"
+            probe_ms=999999
+            tries=$((tries + 1))
+        done
+    done
+    return 0
 }
 
 probe_url_partial_download_ms() {
@@ -2310,8 +2339,8 @@ refine_ranked_hosts_by_http_probe() {
         [ -n "$refine_host" ] || continue
         _http_i=$((_http_i + 1))
         (
-            _ms="$(probe_url_http_ms "$refine_url")"
-            printf '%09d|%s|%s\n' "$_ms" "$refine_order" "$refine_host"
+            probe_url_http_ms "$refine_url"
+            printf '%09d|%s|%s|%s\n' "$probe_ms" "$refine_order" "$refine_host" "$probe_resolves"
         ) > "$_http_dir/$_http_i" </dev/null &
         _http_pid="$!"
         if [ -n "$_http_pids" ]; then
@@ -2329,14 +2358,22 @@ refine_ranked_hosts_by_http_probe() {
         if [ -f "$_http_dir/$_http_n" ]; then
             _http_line="$(cat "$_http_dir/$_http_n")"
             if [ -n "$_http_line" ]; then
+                _http_resolves="${_http_line##*|}"
+                _http_line="${_http_line%|*}"
                 _http_host="${_http_line##*|}"
                 _http_ms_raw="${_http_line%%|*}"
                 _http_ms_val="$(printf '%s' "$_http_ms_raw" | sed 's/^0*//')"
                 [ -n "$_http_ms_val" ] || _http_ms_val="0"
-                if [ "$_http_ms_val" = '999999' ]; then
+                if [ "$_http_ms_val" = '1000000' ]; then
+                    _http_label="DNS 解析失败"
+                elif [ "$_http_ms_val" = '999999' ]; then
                     _http_label="连接失败、超时或 HTTP 错误"
                 else
                     _http_label="${_http_ms_val}ms"
+                fi
+                if [ -n "$_http_resolves" ]; then
+                    CDN_WAN_RESOLVES="${CDN_WAN_RESOLVES:-}$_http_resolves"
+                    _http_label="$_http_label（线路 DNS）"
                 fi
                 log "HTTP:   $_http_host 响应耗时=$_http_label"
                 printf '%s\n' "$_http_line" >> "$refine_probe_results"
@@ -2456,57 +2493,43 @@ rank_url_list_hosts() {
     [ -n "$RANKED_URL_HOSTS" ] || return 0
 }
 
+rank_cdn_download_urls() {
+    local CDN_HTTP_PROBE_TOP_HOSTS=999 probe_wan_dns=1
+    CDN_WAN_RESOLVES=''
+    # Fake-IP may answer ping immediately even when the download fails.
+    RANKED_URL_HOSTS="$(summarize_url_hosts $3)"
+    [ -n "$RANKED_URL_HOSTS" ] || return 0
+    refine_ranked_hosts_by_http_probe "$1" "$2" "$RANKED_URL_HOSTS" "$3"
+    log "CDN:    $2 顺序 = $RANKED_URL_HOSTS"
+}
+
 optimize_openclash_cdn_order() {
     [ "${OPENCLASH_CDN_RANKED:-0}" = '1' ] && return 0
-
-    rank_url_list_hosts \
-        "openclash" \
-        "$OPENCLASH_DISPLAY_NAME" \
-        "$OPENCLASH_MIRRORS" \
-        "$OPENCLASH_CORE_VERSION_MIRRORS" \
-        "$OPENCLASH_CORE_SMART_MIRRORS" \
-        "$OPENCLASH_GEOASN_MIRRORS"
-    [ -n "${RANKED_URL_HOSTS:-}" ] || return 0
-    openclash_probe_urls="$(build_urls_from_base_list "version" "$OPENCLASH_MIRRORS")"
-    refine_ranked_hosts_by_http_probe "openclash" "$OPENCLASH_DISPLAY_NAME" "$RANKED_URL_HOSTS" "$openclash_probe_urls"
-
-    OPENCLASH_MIRRORS="$(reorder_urls_by_host_rank "$OPENCLASH_MIRRORS" "$RANKED_URL_HOSTS")"
-    OPENCLASH_CORE_VERSION_MIRRORS="$(reorder_urls_by_host_rank "$OPENCLASH_CORE_VERSION_MIRRORS" "$RANKED_URL_HOSTS")"
-    OPENCLASH_CORE_SMART_MIRRORS="$(reorder_urls_by_host_rank "$OPENCLASH_CORE_SMART_MIRRORS" "$RANKED_URL_HOSTS")"
-    OPENCLASH_GEOASN_MIRRORS="$(reorder_urls_by_host_rank "$OPENCLASH_GEOASN_MIRRORS" "$RANKED_URL_HOSTS")"
+    rank_cdn_download_urls openclash "$OPENCLASH_DISPLAY_NAME" "$(build_urls_from_base_list version "$OPENCLASH_MIRRORS")"
+    OPENCLASH_MIRRORS="$(reorder_urls_by_host_rank "$OPENCLASH_MIRRORS" "$RANKED_URL_HOSTS" http-ranked)"
+    OPENCLASH_CORE_VERSION_MIRRORS="$(reorder_urls_by_host_rank "$OPENCLASH_CORE_VERSION_MIRRORS" "$RANKED_URL_HOSTS" http-ranked)"
+    OPENCLASH_CORE_SMART_MIRRORS="$(reorder_urls_by_host_rank "$OPENCLASH_CORE_SMART_MIRRORS" "$RANKED_URL_HOSTS" http-ranked)"
+    OPENCLASH_GEOASN_MIRRORS="$(reorder_urls_by_host_rank "$OPENCLASH_GEOASN_MIRRORS" "$RANKED_URL_HOSTS" http-ranked)"
     OPENCLASH_CDN_RANKED='1'
-
-    log "CDN:    $OPENCLASH_DISPLAY_NAME 顺序 = $RANKED_URL_HOSTS"
 }
 
 optimize_adguardhome_cdn_order() {
-    [ "${ADGUARDHOME_CDN_RANKED:-0}" = '1' ] && return 0
-    mkdir -p "$WORKDIR" || return 1
-    adg_probe_arch="$(get_adguardhome_core_arch 2>/dev/null || true)"
-    adg_probe_core_urls="$(build_urls_from_base_list "AdGuardHome_linux_${adg_probe_arch}.tar.gz" "$ADGUARDHOME_CORE_MIRRORS")"
-    adg_probe_urls="$ADGUARDHOME_IPK_URLS $adg_probe_core_urls"
-    [ "${1:-}" != 'core' ] || adg_probe_urls="$adg_probe_core_urls"
-    # Fake-IP/TUN can synthesize ICMP replies. Rank actual download URLs using
-    # HTTP responses, including every configured source rather than ping's top 2.
-    RANKED_URL_HOSTS=''
-    for adg_probe_url in $adg_probe_urls; do
-        adg_probe_host="$(extract_url_host "$adg_probe_url")"
-        [ -n "$adg_probe_host" ] || continue
-        case " $RANKED_URL_HOSTS " in *" $adg_probe_host "*) continue ;; esac
-        RANKED_URL_HOSTS="$RANKED_URL_HOSTS $adg_probe_host"
-    done
-    RANKED_URL_HOSTS="${RANKED_URL_HOSTS# }"
-    [ -n "${RANKED_URL_HOSTS:-}" ] || return 0
-    adg_probe_limit_saved="$CDN_HTTP_PROBE_TOP_HOSTS"
-    CDN_HTTP_PROBE_TOP_HOSTS=999
-    refine_ranked_hosts_by_http_probe "adguardhome" "AdGuardHome 下载地址" "$RANKED_URL_HOSTS" "$adg_probe_urls"
-    CDN_HTTP_PROBE_TOP_HOSTS="$adg_probe_limit_saved"
-
-    ADGUARDHOME_IPK_URLS="$(reorder_urls_by_host_rank "$ADGUARDHOME_IPK_URLS" "$RANKED_URL_HOSTS" http-ranked)"
-    ADGUARDHOME_CORE_MIRRORS="$(reorder_urls_by_host_rank "$ADGUARDHOME_CORE_MIRRORS" "$RANKED_URL_HOSTS" http-ranked)"
-    ADGUARDHOME_CDN_RANKED='1'
-
-    log "CDN:    AdGuardHome 顺序 = $RANKED_URL_HOSTS"
+    local adg_probe_arch adg_probe_urls
+    if [ "${1:-}" = core ] || uses_apk; then
+        [ "${ADGUARDHOME_CORE_CDN_RANKED:-0}" = 1 ] && return 0
+        adg_probe_arch="$(get_adguardhome_core_arch 2>/dev/null || true)"
+        [ -n "$adg_probe_arch" ] || return 0
+        adg_probe_urls="$(build_urls_from_base_list "AdGuardHome_linux_${adg_probe_arch}.tar.gz" "$ADGUARDHOME_CORE_MIRRORS")"
+        rank_cdn_download_urls adguardhome-core "AdGuardHome 核心" "$adg_probe_urls"
+        ADGUARDHOME_CORE_MIRRORS="$(reorder_urls_by_host_rank "$ADGUARDHOME_CORE_MIRRORS" "$RANKED_URL_HOSTS" http-ranked)"
+        ADGUARDHOME_CORE_CDN_RANKED=1
+    else
+        [ "${ADGUARDHOME_IPK_CDN_RANKED:-0}" = 1 ] && return 0
+        rank_cdn_download_urls adguardhome-ipk "AdGuardHome 安装包" "$ADGUARDHOME_IPK_URLS"
+        ADGUARDHOME_IPK_URLS="$(reorder_urls_by_host_rank "$ADGUARDHOME_IPK_URLS" "$RANKED_URL_HOSTS" http-ranked)"
+        ADGUARDHOME_IPK_CDN_RANKED=1
+    fi
+    ADGUARDHOME_CDN_RANKED=1
 }
 
 optimize_mosdns_cdn_order() {
@@ -2567,6 +2590,7 @@ ensure_openclash_core_arch() (
 )
 
 install_openclash_smart_core() {
+    local core_action="${1:-}" existing_ver
     OPENCLASH_SMART_CORE_READY='0'
     require_c2000max_storage_ready
     ensure_openclash_core_arch || log "提示: OpenClash 核心更新架构未能同步，继续安装"
@@ -2580,10 +2604,22 @@ install_openclash_smart_core() {
     smart_core_dir="/etc/openclash/core"
 
     log "提示: 正在从 CDN 下载 $OPENCLASH_SMART_DISPLAY_NAME 版本文件..."
-    download_openclash_metadata "core_version" "$core_version_file" "$OPENCLASH_CORE_VERSION_MIRRORS" core || die "无法从全部 CDN 镜像获取 $OPENCLASH_SMART_DISPLAY_NAME 版本文件"
+    existing_ver="$("$smart_core_dir/clash_meta" -v 2>/dev/null | awk 'NR==1 {print $3}' || true)"
+    if ! download_openclash_metadata "core_version" "$core_version_file" "$OPENCLASH_CORE_VERSION_MIRRORS"; then
+        if [ "$core_action" = prepare ] && [ -n "$existing_ver" ]; then
+            log "提示: 版本查询失败，保留可运行的 $existing_ver，继续检查启动文件"
+            return 0
+        fi
+        die "无法从全部 CDN 镜像获取 $OPENCLASH_SMART_DISPLAY_NAME 版本文件"
+    fi
     smart_core_ver="$(sed -n '2p' "$core_version_file" | sed 's/^v//g' | tr -d '\r\n')"
     [ -n "$smart_core_ver" ] || smart_core_ver="$(sed -n '1p' "$core_version_file" | sed 's/^v//g' | tr -d '\r\n')"
     [ -n "$smart_core_ver" ] || { log "提示: 无法解析核心版本，跳过核心更新并继续"; return 0; }
+    if [ "$core_action" = prepare ] && [ "$existing_ver" = "$smart_core_ver" ] && openclash_core_runtime_valid; then
+        log "核心:   当前已是 $existing_ver，跳过内核下载，继续检查启动文件"
+        OPENCLASH_SMART_CORE_READY=1
+        return 0
+    fi
 
     log "提示: 正在从 CDN 下载 $OPENCLASH_SMART_DISPLAY_NAME v$smart_core_ver ($core_arch)..."
     download_openclash_core_archive "clash-linux-${core_arch}.tar.gz" "$smart_core_tar" "$smart_core_ver" || die "无法从全部 CDN 镜像获取 $OPENCLASH_SMART_DISPLAY_NAME"
@@ -2612,14 +2648,13 @@ install_openclash_smart_core() {
         fi
     fi
     smart_core_ver="$smart_core_actual"
-    smart_core_existing="$("$smart_core_dir/clash_meta" -v 2>/dev/null | awk 'NR==1 {print $3}' || true)"
-    if [ -n "$smart_core_actual" ] && [ "$smart_core_existing" = "$smart_core_actual" ]; then
+    if [ -n "$smart_core_actual" ] && [ "$existing_ver" = "$smart_core_actual" ]; then
         log "核心:   当前已是 $smart_core_actual，沿用现有内核。"
     else
         cp -f "$smart_core_source" "$smart_core_dir/clash_meta.new"
         chmod 755 "$smart_core_dir/clash_meta.new"
         mv -f "$smart_core_dir/clash_meta.new" "$smart_core_dir/clash_meta"
-        if [ "$(uci -q get openclash.config.enable 2>/dev/null || true)" = '1' ]; then
+        if [ "$core_action" != prepare ] && [ "$(uci -q get openclash.config.enable 2>/dev/null || true)" = '1' ]; then
             /etc/init.d/openclash restart
         fi
     fi
@@ -2633,6 +2668,12 @@ install_openclash_smart_core() {
     uci -q set "openclash.config.release_branch=${OPENCLASH_BRANCH}"
     uci -q commit openclash
     rm -f "$smart_core_tar" "$smart_core_source"
+
+    # 1 > 2 checks all startup files together, including on a reused core.
+    if [ "$core_action" = prepare ]; then
+        OPENCLASH_SMART_CORE_READY=1
+        return 0
+    fi
 
     if [ ! -s /etc/openclash/ASN.mmdb ]; then
         geoasn_mmdb="$WORKDIR/openclash/GeoLite2-ASN.mmdb"
@@ -2655,27 +2696,29 @@ install_openclash_smart_core() {
 }
 
 download_from_urls() {
+    local cdn_ranked=0
     out="$1"
     shift
     if [ "${1:-}" = '--http-ranked' ]; then
+        cdn_ranked=1
         shift
     else
         set -- $(prioritize_github_proxy_urls "$*")
     fi
-    url_count=0
+    url_count="$#"
     url_index=0
     LAST_DOWNLOAD_SOURCE=''
-
-    for url in "$@"; do
-        url_count=$((url_count + 1))
-    done
+    LAST_DOWNLOAD_DNS_ONLY=0
+    [ "$url_count" -eq 0 ] || LAST_DOWNLOAD_DNS_ONLY=1
 
     for url in "$@"; do
         url_index=$((url_index + 1))
         if download_file "$url" "$out"; then
             LAST_DOWNLOAD_SOURCE="$url"
+            LAST_DOWNLOAD_DNS_ONLY=0
             return 0
         fi
+        [ "${LAST_DOWNLOAD_TOOL:-}:${LAST_DOWNLOAD_RC:-}" = curl:6 ] || LAST_DOWNLOAD_DNS_ONLY=0
         if [ "$url_index" -lt "$url_count" ]; then
             log "提示: 当前下载地址未完成，准备切换到下一个地址..."
         fi
@@ -3531,8 +3574,23 @@ opkg_wait_unlock() {
     return 0
 }
 
+detect_uninstall_backend() {
+    release="$(sed -n "s/^DISTRIB_RELEASE='\([^']*\)'/\1/p" /etc/openwrt_release)"
+    case "$release" in
+        21.02|21.02.*|21.02-*) [ -s /usr/lib/opkg/status ] && [ ! -s /rom/lib/apk/db/installed ] && command -v opkg >/dev/null || return 1; backend=ipk ;;
+        25.12|25.12.*|25.12-*) [ -s /lib/apk/db/installed ] && [ ! -s /rom/usr/lib/opkg/status ] && command -v apk >/dev/null || return 1; backend=apk ;;
+        *) if [ -s /lib/apk/db/installed ] && [ ! -s /usr/lib/opkg/status ]; then backend=apk; else backend=ipk; fi ;;
+    esac
+}
+
 remove_pkg_if_present() {
     pkg_name="$1"
+    detect_uninstall_backend || return 1
+    if [ "$backend" = apk ]; then
+        apk info --installed "$pkg_name" >/dev/null 2>&1 || return 0
+        apk del "$pkg_name" >>"$UNINSTALL_LOG_FILE" 2>&1
+        return
+    fi
     pkg_has_record='0'
 
     opkg_wait_unlock 60 || return 1
@@ -4190,6 +4248,12 @@ cleanup_easytier() {
     remove_pkg_if_present "$EASYTIER_PACKAGE_NAME"
     remove_pkg_if_present "$EASYTIER_LUCI_PACKAGE_NAME"
     remove_pkg_if_present "$EASYTIER_I18N_PACKAGE_NAME"
+    if [ "$backend" = ipk ]; then
+        for suffix in control list postinst postinst-pkg prerm postrm; do
+            rm -f "/usr/lib/opkg/info/easytier.$suffix" "/usr/lib/opkg/info/luci-app-easytier.$suffix" \
+                "/usr/lib/opkg/info/luci-i18n-easytier-zh-cn.$suffix" 2>/dev/null || true
+        done
+    fi
     rm -f \
         /etc/config/easytier \
         "$EASYTIER_CONTROLLER" \
@@ -4200,24 +4264,6 @@ cleanup_easytier() {
         /usr/bin/easytier-cli \
         /usr/bin/easytier-core \
         /usr/bin/easytier-web \
-        /usr/lib/opkg/info/easytier.control \
-        /usr/lib/opkg/info/easytier.list \
-        /usr/lib/opkg/info/easytier.postinst \
-        /usr/lib/opkg/info/easytier.postinst-pkg \
-        /usr/lib/opkg/info/easytier.prerm \
-        /usr/lib/opkg/info/easytier.postrm \
-        /usr/lib/opkg/info/luci-app-easytier.control \
-        /usr/lib/opkg/info/luci-app-easytier.list \
-        /usr/lib/opkg/info/luci-app-easytier.postinst \
-        /usr/lib/opkg/info/luci-app-easytier.postinst-pkg \
-        /usr/lib/opkg/info/luci-app-easytier.prerm \
-        /usr/lib/opkg/info/luci-app-easytier.postrm \
-        /usr/lib/opkg/info/luci-i18n-easytier-zh-cn.control \
-        /usr/lib/opkg/info/luci-i18n-easytier-zh-cn.list \
-        /usr/lib/opkg/info/luci-i18n-easytier-zh-cn.postinst \
-        /usr/lib/opkg/info/luci-i18n-easytier-zh-cn.postinst-pkg \
-        /usr/lib/opkg/info/luci-i18n-easytier-zh-cn.prerm \
-        /usr/lib/opkg/info/luci-i18n-easytier-zh-cn.postrm \
         /tmp/easytier.log \
         /tmp/easytierweb.log \
         /tmp/easytier.tag \
@@ -4335,6 +4381,9 @@ cleanup_ddnsgo() {
     remove_pkg_if_present "$DDNSGO_I18N_PACKAGE_NAME"
     remove_pkg_if_present "$DDNSGO_LUCI_PACKAGE_NAME"
     remove_pkg_if_present "$DDNSGO_PACKAGE_NAME"
+    if [ "$backend" = ipk ]; then
+        rm -f /usr/lib/opkg/info/ddns-go.* /usr/lib/opkg/info/luci-app-ddns-go.* /usr/lib/opkg/info/luci-i18n-ddns-go-zh-cn.* 2>/dev/null || true
+    fi
     rm -f \
         /usr/bin/ddns-go \
         /etc/init.d/ddns-go \
@@ -4348,9 +4397,6 @@ cleanup_ddnsgo() {
         /usr/lib/lua/luci/i18n/ddns-go.zh-cn.lmo \
         /usr/lib/lua/luci/i18n/ddnsgo.zh-cn.lmo \
         /usr/share/rpcd/acl.d/luci-app-ddns-go.json \
-        /usr/lib/opkg/info/ddns-go.* \
-        /usr/lib/opkg/info/luci-app-ddns-go.* \
-        /usr/lib/opkg/info/luci-i18n-ddns-go-zh-cn.* \
         2>/dev/null || true
     rm -rf /etc/ddns-go /usr/share/ddns-go /usr/lib/lua/luci/view/ddns-go /usr/lib/lua/luci/view/ddnsgo 2>/dev/null || true
     remove_app_icon_file "$DDNSGO_ICON_NAME"
@@ -4404,6 +4450,9 @@ cleanup_mt5700() {
     remove_pkg_if_present luci-i18n-at-webserver-zh-cn
     remove_pkg_if_present luci-app-at-webserver
     remove_pkg_if_present "$MT5700_PACKAGE_NAME"
+    if [ "$backend" = ipk ]; then
+        rm -f /usr/lib/opkg/info/at-webserver.* /usr/lib/opkg/info/luci-app-at-webserver.* /usr/lib/opkg/info/luci-i18n-at-webserver-zh-cn.* 2>/dev/null || true
+    fi
     rm -f \
         /usr/bin/at-webserver \
         /etc/init.d/at-webserver \
@@ -4417,9 +4466,6 @@ cleanup_mt5700() {
         "$MT5700_CONTROLLER" \
         /usr/share/luci/menu.d/luci-app-at-webserver.json \
         /usr/share/rpcd/acl.d/luci-app-at-webserver.json \
-        /usr/lib/opkg/info/at-webserver.* \
-        /usr/lib/opkg/info/luci-app-at-webserver.* \
-        /usr/lib/opkg/info/luci-i18n-at-webserver-zh-cn.* \
         2>/dev/null || true
     rm -rf "$MT5700_WEB_ROOT" /www/luci-static/resources/view/at-webserver 2>/dev/null || true
     rm -rf /etc/nradio-mt5700-dual /usr/libexec/nradio-mt5700-dual 2>/dev/null || true
@@ -4622,16 +4668,7 @@ docker_cleanup_legacy_payloads() {
     done
 }
 
-cleanup_docker() {
-    resolve_docker_uninstall_root
-    case "$DOCKER_ROOT" in
-        /tmp/storage/*/nradio-apps/docker|/mnt/app_data/nradio-apps/docker)
-            docker_card_mount="${DOCKER_ROOT%/nradio-apps/docker}"
-            c2000_storage_mount_present "$docker_card_mount" ||
-                die "Docker 卸载需要原 SD 存储卡已挂载：$docker_card_mount"
-            ;;
-    esac
-    stop_disable /etc/init.d/dockerd
+cleanup_docker_legacy_packages() {
     stop_disable /etc/init.d/cgroupfs-mount
     kill_name dockerd
     kill_name containerd
@@ -4664,13 +4701,7 @@ cleanup_docker() {
     done
 
     rm -f \
-        /etc/config/dockerd \
-        /etc/config/docker \
         /etc/config/cgroupfs-mount \
-        /etc/docker/daemon.json \
-        "$DOCKER_CONTROLLER" \
-        "$DOCKER_VIEW" \
-        /tmp/appcenter/luci/nradioadv.system.docker \
         /usr/lib/opkg/info/docker.* \
         /usr/lib/opkg/info/dockerd.* \
         /usr/lib/opkg/info/containerd.* \
@@ -4680,8 +4711,34 @@ cleanup_docker() {
         /usr/lib/opkg/info/docker-init.* \
         /usr/lib/opkg/info/docker-proxy.* \
         2>/dev/null || true
-    rm -f "$DOCKER_PAYLOAD_MANIFEST" 2>/dev/null || true
-    rm -rf /etc/docker /usr/libexec/docker "$DOCKER_ROOT" /tmp/nradio-docker-* 2>/dev/null || true
+    rm -rf /etc/docker /usr/libexec/docker 2>/dev/null || true
+}
+
+cleanup_docker() {
+    resolve_docker_uninstall_root
+    case "$DOCKER_ROOT" in
+        /tmp/storage/*/nradio-apps/docker|/mnt/app_data/nradio-apps/docker)
+            docker_card_mount="${DOCKER_ROOT%/nradio-apps/docker}"
+            c2000_storage_mount_present "$docker_card_mount" ||
+                die "Docker 卸载需要原 SD 存储卡已挂载：$docker_card_mount"
+            ;;
+    esac
+    detect_uninstall_backend || die "无法匹配当前固件的 Docker 卸载工具"
+    stop_disable /etc/init.d/dockerd
+    if [ "$backend" = apk ]; then
+        set --
+        for pkg in docker dockerd; do
+            if apk info --installed "$pkg" >/dev/null 2>&1; then set -- "$@" "$pkg"; fi
+        done
+        if [ "$#" -gt 0 ]; then
+            apk del "$@" >>"$UNINSTALL_LOG_FILE" 2>&1 || die "Docker APK 卸载失败，详情见 $UNINSTALL_LOG_FILE"
+        fi
+    else
+        cleanup_docker_legacy_packages
+    fi
+    rm -f /etc/config/dockerd /etc/config/docker /etc/docker/daemon.json \
+        "$DOCKER_CONTROLLER" "$DOCKER_VIEW" /tmp/appcenter/luci/nradioadv.system.docker "$DOCKER_PAYLOAD_MANIFEST" 2>/dev/null || true
+    rm -rf "$DOCKER_ROOT" /tmp/nradio-docker-* 2>/dev/null || true
     remove_app_icon_file "$DOCKER_ICON_NAME"
     cleanup_appcenter_entry "$DOCKER_APP_NAME" "$DOCKER_PACKAGE_NAME" "$DOCKER_ROUTE"
     cleanup_appcenter_entry "$DOCKER_APP_NAME" "docker" "$DOCKER_ROUTE"
@@ -5661,6 +5718,7 @@ load_openvpn_route_state_snapshot() {
 install_ipk_file() {
     ipk_path="$1"
     label="$2"
+    require_ipk_host "$ipk_path"
 
     [ -s "$ipk_path" ] || die "$label 安装失败，缺少安装包 $ipk_path"
 
@@ -5676,6 +5734,7 @@ install_optional_ipk_file() {
     label="$2"
 
     [ -s "$ipk_path" ] || return 1
+    require_ipk_host "$ipk_path"
 
     if opkg install "$ipk_path" --force-reinstall >"$WORKDIR/nradio-plugin-ipk.install.log" 2>&1; then
         return 0
@@ -5694,6 +5753,7 @@ install_ipk_file_force_flags_verify() {
 
     [ -s "$ipk_path" ] || die "$label 安装失败，缺少安装包 $ipk_path"
 
+    require_ipk_host "$ipk_path"
     if opkg install "$ipk_path" --force-reinstall "$@" >"$WORKDIR/nradio-plugin-ipk.install.log" 2>&1; then
         return 0
     fi
@@ -5705,6 +5765,7 @@ install_ipk_file_force_flags_verify() {
 extract_ipk_archive() {
     ipk_path="$1"
     dest_dir="$2"
+    require_ipk_host "$ipk_path"
 
     rm -rf "$dest_dir"
     mkdir -p "$dest_dir"
@@ -5726,6 +5787,10 @@ extract_ipk_archive() {
 }
 
 get_primary_arch() {
+    if uses_apk; then
+        if [ -s /rom/etc/apk/arch ]; then sed -n '1p' /rom/etc/apk/arch; else sed -n '1p' /etc/apk/arch; fi
+        return
+    fi
     opkg print-architecture 2>/dev/null | awk '
         $1 == "arch" && $2 != "all" && $2 != "noarch" {
             prio = ($3 ~ /^[0-9]+$/) ? $3 : 0
@@ -5837,39 +5902,305 @@ verify_appcenter_route() {
     die "$plugin_name verify failed: appcenter route mismatch ($first_actual_route)"
 }
 
-ensure_default_feeds() {
-    feed_arch="$(opkg print-architecture 2>/dev/null | awk '
-        $1 == "arch" && $2 != "all" && $2 != "noarch" {
-            priority = $3 + 0
-            if (priority >= best) {
-                best = priority
-                arch = $2
-            }
-        }
-        END { print arch }
-    ')"
-    [ -n "$feed_arch" ] || feed_arch='aarch64_cortex-a53'
+detect_package_platform() {
+    NRADIO_OPENWRT_RELEASE="$(sed -n "s/^DISTRIB_RELEASE='\([^']*\)'/\1/p" /etc/openwrt_release 2>/dev/null)"
+    NRADIO_OPENWRT_TARGET="$(sed -n "s/^DISTRIB_TARGET='\([^']*\)'/\1/p" /etc/openwrt_release 2>/dev/null)"
+    NRADIO_PACKAGE_FORMAT=unknown
+    if [ -s /rom/lib/apk/db/installed ] && [ -s /rom/usr/lib/opkg/status ]; then
+        return 1
+    elif [ -s /rom/lib/apk/db/installed ]; then
+        [ -s /lib/apk/db/installed ] && command -v apk >/dev/null && NRADIO_PACKAGE_FORMAT=apk
+    elif [ -s /rom/usr/lib/opkg/status ]; then
+        [ -s /usr/lib/opkg/status ] && command -v opkg >/dev/null && NRADIO_PACKAGE_FORMAT=ipk
+    elif [ -s /lib/apk/db/installed ] && [ -s /usr/lib/opkg/status ]; then
+        return 1
+    elif [ -s /lib/apk/db/installed ] && command -v apk >/dev/null; then
+        NRADIO_PACKAGE_FORMAT=apk
+    elif [ -s /usr/lib/opkg/status ] && command -v opkg >/dev/null; then
+        NRADIO_PACKAGE_FORMAT=ipk
+    fi
+    case "$NRADIO_OPENWRT_RELEASE:$NRADIO_PACKAGE_FORMAT" in
+        21.02:ipk|21.02.*:ipk|21.02-*:ipk|25.12:apk|25.12.*:apk|25.12-*:apk) return 0 ;;
+        21.02:*|21.02.*:*|21.02-*:*|25.12:*|25.12.*:*|25.12-*:*|*:unknown|:*) NRADIO_PACKAGE_FORMAT=unknown; return 1 ;;
+    esac
+    return 0
+}
 
-    if [ -f "$FEEDS" ] && ! grep -q 'releases/21\.02-SNAPSHOT/' "$FEEDS" 2>/dev/null; then
+uses_apk() { [ "$NRADIO_PACKAGE_FORMAT" = apk ]; }
+
+nradio_apk_repositories() {
+    local feed arch
+    uses_apk || return 1
+    arch="$(get_primary_arch)"
+    for feed in /etc/apk/repositories.d/distfeeds.list /rom/etc/apk/repositories.d/distfeeds.list; do
+        [ -s "$feed" ] || continue
+        if awk -v release="/releases/$NRADIO_OPENWRT_RELEASE/" -v cpu="/packages/$arch/" -v target="/targets/$NRADIO_OPENWRT_TARGET/" '
+            /^[[:space:]]*(#|$)/ {next}
+            NF != 1 || !index($1, release) || $1 !~ /\/packages\.adb$/ {bad=1; next}
+            index($1, cpu) || index($1, target) {found=1; next}
+            {bad=1}
+            END {exit !(found && !bad)}
+        ' "$feed"; then
+            printf '%s\n' "$feed"
+            return 0
+        fi
+    done
+    log "缺少匹配 OpenWrt $NRADIO_OPENWRT_RELEASE / $NRADIO_OPENWRT_TARGET / $arch 的 APK 软件源" >&2
+    return 1
+}
+
+nradio_apk() {
+    local active_feed
+    active_feed="$(nradio_apk_repositories)" || return 1
+    command apk --repositories-file "$active_feed" "$@"
+}
+
+require_ipk_host() {
+    case "$NRADIO_PACKAGE_FORMAT:$1" in ipk:*.ipk) return 0 ;; esac
+    die "OpenWrt $NRADIO_OPENWRT_RELEASE 当前包格式 $NRADIO_PACKAGE_FORMAT，与 IPK 安装入口不匹配：$1"
+}
+
+package_installed() {
+    if uses_apk; then
+        apk info --installed "$1" >/dev/null 2>&1
+    else
+        opkg status "$1" 2>/dev/null | grep -q '^Status: .* installed'
+    fi
+}
+
+installed_package_field() {
+    if uses_apk; then
+        apk query --from installed --fields "$2" "$1" 2>/dev/null
+    else
+        opkg status "$1" 2>/dev/null
+    fi | awk -F': ' -v key="$2" 'tolower($1) == tolower(key) { print $2; exit }'
+}
+
+verify_download_digest() {
+    printf '%s  %s\n' "$2" "$1" | sha256sum -c - >/dev/null || die "安装文件校验失败：$1"
+}
+
+# The firmware ships the apk reader. Use a standalone builder only for OEM Lua packages.
+prepare_apk_builder() {
+    mkdir -p "$WORKDIR/apk-tools"
+    APK_BUILDER="/var/run/nradio-plugin-assistant/apk.static-3.0.11"
+    if [ -x "$APK_BUILDER" ]; then return 0; fi
+    download_file 'https://dl-cdn.alpinelinux.org/alpine/v3.23/main/aarch64/apk-tools-static-3.0.11-r0.apk' "$WORKDIR/apk-tools/tool.pkg" || die "APK 打包工具下载失败"
+    # 下载后不做哈希校验，校验类失败不得中断安装
+    tar -xzOf "$WORKDIR/apk-tools/tool.pkg" sbin/apk.static > "$WORKDIR/apk-tools/apk.static" || die "无法解出 APK 打包工具"
+    chmod 700 "$WORKDIR/apk-tools/apk.static"
+    mv "$WORKDIR/apk-tools/apk.static" "$APK_BUILDER"
+}
+
+fetch_release_asset() {
+    local repo="$1" tag="$2" asset="$3" destination="$4" digest url api
+    case "$repo/$tag/$asset" in
+        vernesong/OpenClash/v0.48.002/luci-app-openclash-0.48.002.apk) digest=f7ebbd43f9be15c5e6df26e5d0c03d50d0bb8f7fa4cc0d2c2bf048b08c0b155b ;;
+        sirpdboy/luci-app-ddns-go/v6.17.1/SNAPSHOT-aarch64_cortex-a53.tar.gz) digest=f7aac511c2e702ce023179d0f6a7278d9ce14b7537e469aabc1ef74f020768b5 ;;
+        EasyTier/luci-app-easytier/v2.6.4/EasyTier-v2.6.4-aarch64_cortex-a53-SNAPSHOT.zip) digest=f2b7c1ffec51ff5a7a06162b6be8ee319b363157eef2be0a9bbca25598c50ef5 ;;
+        *)
+            api="$WORKDIR/release-asset.json"
+            download_file "https://api.github.com/repos/$repo/releases/tags/$tag" "$api" || return 1
+            digest="$(jsonfilter -i "$api" -e "@.assets[@.name=\"$asset\"].digest")" || return 1
+            digest="${digest#sha256:}"
+            ;;
+    esac
+    url="https://github.com/$repo/releases/download/$tag/$asset"
+    download_from_urls "$destination" "https://gh-proxy.com/$url" "$url" || return 1
+    verify_download_digest "$destination" "$digest"
+}
+
+prepare_nradio_apk() (
+    umask 022
+    # Retain upstream files, lifecycle scripts and dependencies apart from the two NROS adaptations below.
+    src="$1"; output="$2"; expected="$3"
+    case "$expected" in
+        luci-app-*|luci-lib-taskd|luci-lib-xterm) lua -e 'assert(require("luci.cbi").Map); assert(require("luci.model.uci").cursor); assert(require("luci.dispatcher").entry or entry)' || exit 1 ;;
+        openvpn-openssl) package_installed kmod-tun && [ -c /dev/net/tun ] || exit 1 ;;
+        *) exit 1 ;;
+    esac
+    prepare_apk_builder
+    work="$(mktemp -d "$WORKDIR/apk-tools/luci.XXXXXX")" || exit 1
+    mkdir -p "$work/root"
+    apk adbdump --format json "$src" > "$work/meta" || exit 1
+    name="$(jsonfilter -i "$work/meta" -e '@.info.name')"
+    [ "$name" = "$expected" ] || exit 1
+    apk extract --allow-untrusted --destination "$work/root" "$src" || exit 1
+    set -- mkpkg --files "$work/root" --output "$output"
+    for field in name version arch description license origin maintainer url; do
+        value="$(jsonfilter -i "$work/meta" -e "@.info.$field" 2>/dev/null || true)"
+        [ -z "$value" ] || set -- "$@" --info "$field:$value"
+    done
+    for field in provides tags replaces; do
+        value="$(jsonfilter -i "$work/meta" -e "@.info.$field[*]" 2>/dev/null | tr '\n' ' ')"
+        [ -z "$value" ] || set -- "$@" --info "$field:$value"
+    done
+    deps="$(jsonfilter -i "$work/meta" -e '@.info.depends[*]' | awk -v pkg="$expected" '
+        pkg ~ /^luci-(app|lib)-/ && ($0 == "luci-compat" || $0 == "luci-lua-runtime") { oem=1; next }
+        pkg == "openvpn-openssl" && $0 == "kmod-ovpn-backports" { next }
+        { print }
+        END { if (oem) print "luci-base luci-mod-nradio-v3" }
+    ' | tr '\n' ' ')"
+    set -- "$@" --info "depends:$deps"
+    for hook in pre-install post-install pre-upgrade post-upgrade pre-deinstall post-deinstall; do
+        if jsonfilter -i "$work/meta" -e "@.scripts[\"$hook\"]" > "$work/$hook" && [ -s "$work/$hook" ]; then
+            set -- "$@" --script "$hook:$work/$hook"
+        fi
+    done
+    "$APK_BUILDER" "$@"
+)
+
+compile_luci_catalog() {
+    lua - "$1" "$2" <<'EOF_NRADIO_LMO'
+local path, destination = arg[1], arg[2]
+local hash, json = require("luci.template.parser").hash, require("luci.jsonc")
+local out = assert(io.open(destination, "wb"))
+local entries, offset, id, value, field = {}, 0
+local function uint32(n)
+    n = n % 4294967296
+    return string.char(math.floor(n/16777216)%256, math.floor(n/65536)%256, math.floor(n/256)%256, n%256)
+end
+local function flush()
+    if id and id ~= "" and value and value ~= "" and id ~= value then
+        local padding = (4 - #value % 4) % 4
+        entries[#entries+1] = {hash(id)%4294967296, hash(value), offset, #value}
+        out:write(value, string.rep("\0", padding))
+        offset = offset + #value + padding
+    end
+    id, value, field = nil, nil, nil
+end
+for line in io.lines(path) do
+    local key, str = line:match('^(msg%a+)%s+(".*")%s*$')
+    if key == "msgid" then flush(); id, field = assert(json.parse(str)), "id"
+    elseif key == "msgstr" then value, field = assert(json.parse(str)), "value"
+    elseif line:sub(1,1) == '"' and field then
+        local part = assert(json.parse(line))
+        if field == "id" then id = id .. part else value = value .. part end
+    elseif line:match("^%s*$") then flush() end
+end
+flush()
+table.sort(entries, function(a,b) return a[1] < b[1] end)
+for _, e in ipairs(entries) do out:write(uint32(e[1]),uint32(e[2]),uint32(e[3]),uint32(e[4])) end
+out:write(uint32(offset)); assert(out:close())
+EOF_NRADIO_LMO
+}
+
+stage_luci_source() (
+    umask 022
+    component="$1"; dest="$2"; sub=""; catalog=""
+    case "$component" in
+        adguard) repo=rufengsuixing/luci-app-adguardhome; ref=1.8-9; digest=958efc934a5c80bbb361962cedd9efe457b79b772c7836cde90a9bcf058a0c8a; catalog=AdGuardHome ;;
+        argon) repo=jerrykuku/luci-theme-argon; ref=v2.2.9.4; digest=812e2a2712eb3800e5030b4e8ddb5afbfc4eae343d8a23183c7b51005142c3c1 ;;
+        bootstrap|firewall)
+            repo=openwrt/luci; ref=1259bb1; digest=c93968beb5391ae37c3a0d4a6be66a516ce61f3f4327a1cc23dfa2cf9eb33b7d
+            if [ "$component" = firewall ]; then sub=/applications/luci-app-firewall; catalog=firewall; else sub=/themes/luci-theme-bootstrap; fi ;;
+        openvpn) repo=openwrt/luci; ref=749268a; digest=0b66126e5e62360a7c93585953e8792a26ea27ae1e024a15d1d0868f7f81c987; sub=/applications/luci-app-openvpn ;;
+        *) return 1 ;;
+    esac
+    cache="/var/run/nradio-plugin-assistant/source-$digest.tar.gz"
+    stage="$WORKDIR/src-$component"
+    mkdir -p "$stage" "$dest/usr/lib/lua/luci"
+    if ! printf '%s  %s\n' "$digest" "$cache" | sha256sum -c - >/dev/null 2>&1; then
+        url="https://codeload.github.com/$repo/tar.gz/$ref"
+        for source_url in "$url" "https://gh-proxy.com/$url" "https://gh-proxy.com/https://github.com/$repo/archive/$ref.tar.gz"; do
+            if DOWNLOAD_KEEP_PARTIAL=0 download_file "$source_url" "$stage/source.tgz" &&
+               printf '%s  %s\n' "$digest" "$stage/source.tgz" | sha256sum -c - >/dev/null 2>&1; then break; fi
+            rm -f "$stage/source.tgz"
+        done
+        [ -s "$stage/source.tgz" ] || { log "$component 源码下载或 SHA256 核对失败" >&2; exit 1; }
+        mv "$stage/source.tgz" "$cache" || exit 1
+    fi
+    prefix="$(tar -tzf "$cache" | sed -n '1{s|/$||;p;q;}')$sub"
+    tar -xzf "$cache" -C "$stage" "$prefix" || exit 1
+    src="$stage/$prefix"
+    [ ! -d "$src/root" ] || cp -a "$src/root/." "$dest/" || exit 1
+    [ ! -d "$src/luasrc" ] || cp -a "$src/luasrc/." "$dest/usr/lib/lua/luci/" || exit 1
+    if [ -d "$src/htdocs" ]; then mkdir -p "$dest/www"; cp -a "$src/htdocs/." "$dest/www/" || exit 1; fi
+    if [ -n "$catalog" ]; then
+        mkdir -p "$dest/usr/lib/lua/luci/i18n"
+        compile_luci_catalog "$src/po/zh-cn/$catalog.po" "$dest/usr/lib/lua/luci/i18n/$catalog.zh-cn.lmo" || exit 1
+    fi
+    find "$dest" \( -type f -o -type d \) -print0 | xargs -0 chmod go-w
+)
+
+install_adguard_luci_apk() (
+    umask 022
+    prepare_apk_builder
+    dir="$WORKDIR/adguardhome/oem"; name=luci-app-adguardhome
+    stage_luci_source adguard "$dir/files" || exit 1
+    chmod 755 "$dir/files/etc/init.d/AdGuardHome"
+    chmod 600 "$dir/files/etc/config/AdGuardHome" || exit 1
+    meta="$dir/files/lib/apk/packages"
+    mkdir -p "$meta"
+    printf '%s\n' /etc/config/AdGuardHome /usr/share/AdGuardHome/links.txt > "$meta/$name.conffiles"
+    (cd "$dir/files" && find . ! -type d | sed 's|^\.||') > "$meta/$name.list"
+    printf '%s\n' '#!/bin/sh' '. /lib/functions.sh' "export pkgname=$name root=" 'default_postinst' > "$dir/post"
+    printf '%s\n' '#!/bin/sh' '. /lib/functions.sh' "export pkgname=$name root=" 'default_prerm' > "$dir/pre"
+    "$APK_BUILDER" mkpkg --info "name:$name" --info 'version:1.8-r9' \
+        --info 'arch:noarch' --info 'depends:libc wget' --info 'origin:nradio/luci-app-adguardhome' --info 'description:LuCI for AdGuardHome' \
+        --script "post-install:$dir/post" --script "pre-deinstall:$dir/pre" --files "$dir/files" \
+        --output "$dir/$name.apk" || exit 1
+    nradio_apk --timeout 20 --cache-predownload add --allow-untrusted "$dir/$name.apk"
+)
+
+ensure_full_ip_apk() {
+    package_installed ip-full && return 0
+    if package_installed ip-tiny; then
+        local version
+        version="$(get_installed_package_version ip-tiny)"
+        nradio_apk add "ip-full=$version" '!ip-tiny'
+    else
+        nradio_apk add ip-full
+    fi
+}
+
+ensure_default_feeds() {
+    uses_apk && return 0
+    [ "$NRADIO_PACKAGE_FORMAT" = ipk ] || return 1
+    local feed_arch feed_release
+    feed_arch="$(get_primary_arch)"
+    [ -n "$feed_arch" ] || feed_arch="$(sed -n "s/^DISTRIB_ARCH='\([^']*\)'/\1/p" /etc/openwrt_release)"
+    case "$feed_arch" in ''|*[!A-Za-z0-9_-]*) log "无法从 opkg 或固件读取软件包架构"; return 1 ;; esac
+    case "$NRADIO_OPENWRT_RELEASE" in
+        21.02|21.02-SNAPSHOT) feed_release=21.02.7 ;;
+        *) feed_release="$NRADIO_OPENWRT_RELEASE" ;;
+    esac
+
+    if [ -f "$FEEDS" ] && ! grep -q 'releases/21\.02-SNAPSHOT/' "$FEEDS" 2>/dev/null &&
+       awk -v release="$feed_release" -v cpu="$feed_arch" -v target="$NRADIO_OPENWRT_TARGET" '
+           $1=="src/gz" && match($3,/\/releases\/[^/]+/) && substr($3,RSTART+10,RLENGTH-10) != release {bad=1}
+           $1=="src/gz" && index($3,"/targets/") && !index($3,"/targets/" target "/") {bad=1}
+           $1=="src/gz" && ($3 ~ /\/snapshots\// || $3 ~ /\/packages\.adb$/) {bad=1}
+           $1=="src/gz" && $3 ~ /\/packages\/[^/]+\/(base|luci|packages|routing|telephony)\/?$/ && !index($3,"/packages/" cpu "/") {bad=1}
+           END {exit bad}
+       ' "$FEEDS"; then
         if awk '$1 == "src/gz" && $2 !~ /^#/ && $3 ~ /^https?:\/\// { found=1 } END { exit(found ? 0 : 1) }' "$FEEDS" 2>/dev/null; then
             log "软件源: 保留当前固件源"
             return 0
         fi
     fi
 
+    case "$NRADIO_OPENWRT_RELEASE" in
+        21.02|21.02.*|21.02-SNAPSHOT) ;;
+        *) log "当前 OpenWrt $NRADIO_OPENWRT_RELEASE 缺少对应 opkg 源：$FEEDS"; return 1 ;;
+    esac
     cat > "$FEEDS" <<EOF_OPENWRT_21027_FEEDS
-src/gz openwrt_base https://mirrors.aliyun.com/openwrt/releases/21.02.7/packages/$feed_arch/base
-src/gz openwrt_luci https://mirrors.aliyun.com/openwrt/releases/21.02.7/packages/$feed_arch/luci
-src/gz openwrt_packages https://mirrors.aliyun.com/openwrt/releases/21.02.7/packages/$feed_arch/packages
-src/gz openwrt_routing https://mirrors.aliyun.com/openwrt/releases/21.02.7/packages/$feed_arch/routing
-src/gz openwrt_telephony https://mirrors.aliyun.com/openwrt/releases/21.02.7/packages/$feed_arch/telephony
+src/gz openwrt_base https://mirrors.aliyun.com/openwrt/releases/$feed_release/packages/$feed_arch/base
+src/gz openwrt_luci https://mirrors.aliyun.com/openwrt/releases/$feed_release/packages/$feed_arch/luci
+src/gz openwrt_packages https://mirrors.aliyun.com/openwrt/releases/$feed_release/packages/$feed_arch/packages
+src/gz openwrt_routing https://mirrors.aliyun.com/openwrt/releases/$feed_release/packages/$feed_arch/routing
+src/gz openwrt_telephony https://mirrors.aliyun.com/openwrt/releases/$feed_release/packages/$feed_arch/telephony
 EOF_OPENWRT_21027_FEEDS
-    log "软件源: 已切换到阿里云 OpenWrt 21.02.7（$feed_arch）"
+    log "软件源: 已切换到阿里云 OpenWrt $feed_release（$feed_arch）"
     return 0
 }
 
 ensure_opkg_update() {
     mkdir -p "$WORKDIR" || return 1
+    if uses_apk; then
+        nradio_apk update
+        return
+    fi
     ensure_default_feeds || return 1
 
     if opkg update >"$WORKDIR/nradio-plugin-opkg.update.log" 2>&1; then
@@ -5886,6 +6217,24 @@ ensure_opkg_update() {
 }
 
 ensure_packages() {
+    if uses_apk; then
+        local pkg
+        for pkg in "$@"; do
+            shift
+            if package_installed "$pkg"; then
+                log "$pkg 已安装 $(get_installed_package_version "$pkg")"
+            else
+                set -- "$@" "$pkg"
+            fi
+        done
+        [ "$#" -gt 0 ] || return 0
+        nradio_apk --timeout 20 --cache-predownload add "$@" || return 1
+        for pkg in "$@"; do
+            package_installed "$pkg" || return 1
+            log "$pkg 已安装 $(get_installed_package_version "$pkg")"
+        done
+        return 0
+    fi
     missing=""
     for pkg in "$@"; do
         opkg status "$pkg" 2>/dev/null | grep -q '^Status: .* installed' && continue
@@ -6492,7 +6841,6 @@ install_plugin_icon_from_url_list() {
     backup_file "$APP_ICON_DIR/$icon_name"
     cp "$icon_tmp" "$APP_ICON_DIR/$icon_name"
     chmod 644 "$APP_ICON_DIR/$icon_name" 2>/dev/null || true
-    log "图标:   $icon_url"
     return 0
 }
 
@@ -6536,7 +6884,6 @@ install_embedded_text_icon() {
 </svg>
 EOF_EMBEDDED_ICON
     chmod 644 "$APP_ICON_DIR/$icon_name" 2>/dev/null || true
-    log "图标:   内置 $icon_label SVG"
     return 0
 }
 
@@ -6560,7 +6907,6 @@ install_openclash_embedded_icon() {
 </svg>
 EOF_OPENCLASH_ICON
     chmod 644 "$APP_ICON_DIR/$OPENCLASH_ICON_NAME" 2>/dev/null || true
-    log "图标:   内置 $OPENCLASH_DISPLAY_NAME SVG 卡片"
     return 0
 }
 
@@ -6572,7 +6918,6 @@ install_adguardhome_embedded_icon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="AdGuardHome"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef8ff"/><stop offset="100%" stop-color="#cbeaff"/></linearGradient><linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2f548f"/><stop offset="100%" stop-color="#3f73ba"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#8db7dd" flood-opacity="0.28"/></filter></defs><rect x="84" y="84" width="856" height="856" rx="188" fill="url(#bg)" stroke="#9fd7ff" stroke-width="18" filter="url(#shadow)"/><rect x="162" y="162" width="700" height="700" rx="154" fill="#f8fcff" stroke="#d8eefc" stroke-width="12"/><g transform="translate(262 224)"><path d="M250 20C338 86 425 100 492 108V306C492 440 395 544 250 600C105 544 8 440 8 306V108C75 100 162 86 250 20Z" fill="url(#shield)"/><path d="M250 78C314 124 378 136 428 142V291C428 393 356 474 250 521C144 474 72 393 72 291V142C122 136 186 124 250 78Z" fill="#eaf8ff" opacity="0.18"/><path d="M165 310L232 377L353 236" fill="none" stroke="#edf9ff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><rect x="137" y="428" width="226" height="28" rx="14" fill="#9fd7ff" opacity="0.52"/></g></svg>
 EOF_ADG_ICON
     chmod 644 "$APP_ICON_DIR/$ADGUARDHOME_ICON_NAME" 2>/dev/null || true
-    log "图标:   内置 AdGuardHome SVG 卡片"
     return 0
 }
 
@@ -6584,7 +6929,6 @@ install_webssh_embedded_icon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="ttyd Web SSH"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef8ff"/><stop offset="100%" stop-color="#cbeaff"/></linearGradient><linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2f548f"/><stop offset="100%" stop-color="#3f73ba"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#8db7dd" flood-opacity="0.28"/></filter></defs><rect x="84" y="84" width="856" height="856" rx="188" fill="url(#bg)" stroke="#9fd7ff" stroke-width="18" filter="url(#shadow)"/><rect x="162" y="162" width="700" height="700" rx="154" fill="#f8fcff" stroke="#d8eefc" stroke-width="12"/><g transform="translate(260 252)"><rect x="0" y="0" width="504" height="520" rx="104" fill="url(#screen)"/><rect x="32" y="44" width="440" height="56" rx="28" fill="#8ec8ff" opacity="0.28"/><circle cx="78" cy="72" r="10" fill="#dff4ff"/><circle cx="112" cy="72" r="10" fill="#dff4ff" opacity="0.84"/><circle cx="146" cy="72" r="10" fill="#dff4ff" opacity="0.68"/><path d="M125 214 L228 296 L125 378" fill="none" stroke="#edf9ff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/><rect x="270" y="347" width="136" height="42" rx="21" fill="#edf9ff"/><rect x="126" y="438" width="252" height="28" rx="14" fill="#9fd7ff" opacity="0.52"/></g></svg>
 EOF_WEBSSH_ICON
     chmod 644 "$APP_ICON_DIR/$WEBSSH_ICON_NAME" 2>/dev/null || true
-    log "图标:   内置 ttyd Web SSH SVG 卡片"
     return 0
 }
 
@@ -6596,7 +6940,6 @@ install_openvpn_embedded_icon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="OpenVPN"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef8ff"/><stop offset="100%" stop-color="#cbeaff"/></linearGradient><linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f6a44c"/><stop offset="100%" stop-color="#d96a14"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#8db7dd" flood-opacity="0.28"/></filter></defs><rect x="84" y="84" width="856" height="856" rx="188" fill="url(#bg)" stroke="#9fd7ff" stroke-width="18" filter="url(#shadow)"/><rect x="162" y="162" width="700" height="700" rx="154" fill="#f8fcff" stroke="#d8eefc" stroke-width="12"/><g transform="translate(220 202)"><circle cx="292" cy="192" r="110" fill="url(#core)"/><path d="M292 250c-44 0-80 36-80 80v126h160V330c0-44-36-80-80-80Zm0-104c-53 0-96 43-96 96v34h52v-34c0-24 20-44 44-44s44 20 44 44v34h52v-34c0-53-43-96-96-96Z" fill="#fff5ec"/><circle cx="292" cy="372" r="26" fill="#d96a14"/><rect x="266" y="390" width="52" height="78" rx="26" fill="#d96a14"/><path d="M92 476c88-48 140-62 200-62s112 14 200 62" fill="none" stroke="#9fd7ff" stroke-width="28" stroke-linecap="round"/><path d="M132 540c72-34 116-44 160-44s88 10 160 44" fill="none" stroke="#dbefff" stroke-width="20" stroke-linecap="round"/></g></svg>
 EOF_OPENVPN_ICON
     chmod 644 "$APP_ICON_DIR/$OPENVPN_ICON_NAME" 2>/dev/null || true
-    log "图标:   内置 OpenVPN SVG 卡片"
     return 0
 }
 
@@ -6608,7 +6951,6 @@ install_zerotier_embedded_icon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="ZeroTier"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef8ff"/><stop offset="100%" stop-color="#cbeaff"/></linearGradient><linearGradient id="node" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#243241"/><stop offset="100%" stop-color="#0f766e"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#8db7dd" flood-opacity="0.28"/></filter></defs><rect x="84" y="84" width="856" height="856" rx="188" fill="url(#bg)" stroke="#9fd7ff" stroke-width="18" filter="url(#shadow)"/><rect x="162" y="162" width="700" height="700" rx="154" fill="#f8fcff" stroke="#d8eefc" stroke-width="12"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M350 344L512 250L674 344V532L512 626L350 532Z" stroke="#8ec8ff" stroke-width="34"/><path d="M350 344L512 438L674 344M512 438V626" stroke="#2f548f" stroke-width="36"/></g><g fill="url(#node)"><circle cx="512" cy="250" r="72"/><circle cx="350" cy="344" r="72"/><circle cx="674" cy="344" r="72"/><circle cx="350" cy="532" r="72"/><circle cx="674" cy="532" r="72"/><circle cx="512" cy="626" r="72"/></g><g fill="#eaf8ff" opacity="0.78"><circle cx="512" cy="250" r="22"/><circle cx="350" cy="344" r="22"/><circle cx="674" cy="344" r="22"/><circle cx="350" cy="532" r="22"/><circle cx="674" cy="532" r="22"/><circle cx="512" cy="626" r="22"/></g></svg>
 EOF_ZEROTIER_ICON
     chmod 644 "$APP_ICON_DIR/$ZEROTIER_ICON_NAME" 2>/dev/null || true
-    log "图标:   内置 ZeroTier SVG 卡片"
     return 0
 }
 
@@ -6629,7 +6971,6 @@ install_easytier_embedded_icon() {
 </svg>
 EOF_EASYTIER_ICON
     chmod 644 "$APP_ICON_DIR/$EASYTIER_ICON_NAME" 2>/dev/null || true
-    log "图标:   内置 EasyTier SVG 卡片"
     return 0
 }
 
@@ -6872,7 +7213,6 @@ install_openlist_embedded_icon() {
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="OpenList"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef8ff"/><stop offset="100%" stop-color="#cbeaff"/></linearGradient><linearGradient id="folder" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="26" stdDeviation="22" flood-color="#8db7dd" flood-opacity="0.28"/></filter></defs><rect x="84" y="84" width="856" height="856" rx="188" fill="url(#bg)" stroke="#9fd7ff" stroke-width="18" filter="url(#shadow)"/><rect x="162" y="162" width="700" height="700" rx="154" fill="#f8fcff" stroke="#d8eefc" stroke-width="12"/><g transform="translate(236 294)"><path d="M0 108c0-42 34-76 76-76h126c27 0 52 14 66 37l34 55h174c42 0 76 34 76 76v248c0 42-34 76-76 76H76c-42 0-76-34-76-76V108Z" fill="url(#folder)"/><path d="M42 218h468" stroke="#eef8ff" stroke-width="34" stroke-linecap="round" opacity="0.62"/><path d="M128 314h302M128 398h224" stroke="#eef8ff" stroke-width="42" stroke-linecap="round"/></g></svg>
 EOF_OPENLIST_ICON
     chmod 644 "$APP_ICON_DIR/$OPENLIST_ICON_NAME" 2>/dev/null || true
-    log "图标:   内置 OpenList SVG 卡片"
     return 0
 }
 
@@ -6901,7 +7241,6 @@ install_ddnsgo_embedded_icon() {
 </svg>
 EOF_DDNSGO_ICON
     chmod 644 "$APP_ICON_DIR/$DDNSGO_ICON_NAME" 2>/dev/null || true
-    log "图标:   内置 DDNS-GO SVG 卡片"
     return 0
 }
 
@@ -8602,6 +8941,23 @@ patch_appcenter_runtime_compat_controller() {
 
 -- NRadio appcenter runtime package compatibility v2
 local function nradio_appcenter_installed_package_version_v2(package_name)
+	-- Select the installed package database on the running firmware.
+	local release = (require("nixio.fs").readfile("/etc/openwrt_release") or ""):match("DISTRIB_RELEASE='([^']+)'") or ""
+	local apkdb = not release:match("^21%.02") and io.open("/lib/apk/db/installed", "r")
+	if apkdb then
+		local matched = false
+		for line in apkdb:lines() do
+			if line:sub(1, 2) == "P:" then
+				matched = line:sub(3) == package_name
+			elseif matched and line:sub(1, 2) == "V:" then
+				apkdb:close()
+				return line:sub(3)
+			end
+		end
+		apkdb:close()
+		return ""
+	end
+	if release:match("^25%.12") then return "" end
 	local fp = io.open("/usr/lib/opkg/status", "r")
 	if not fp then
 		return ""
@@ -8713,6 +9069,20 @@ EOF_APPCENTER_RUNTIME_COMPAT_LUA
             { print }
         ' "$APPCENTER_CONTROLLER" > "$runtime_compat_tmp"
         cp "$runtime_compat_tmp" "$APPCENTER_CONTROLLER"
+    elif ! grep -Fq 'Select the installed package database on the running firmware.' "$APPCENTER_CONTROLLER"; then
+        awk '
+            /^local function nradio_appcenter_installed_package_version_v2\(/ {inside=1}
+            NR==FNR {
+                if (inside) replacement=replacement $0 "\n"
+                if (/^end$/) inside=0
+                next
+            }
+            inside {if (/^end$/) {printf "%s",replacement; inside=0; replaced=1}; next}
+            {print}
+            END {if (!replaced || !length(replacement)) exit 1}
+        ' "$runtime_compat_lua" "$APPCENTER_CONTROLLER" > "$runtime_compat_tmp" || die "应用商店现有包查询函数无法更新"
+        NRADIO_CONTROLLER_FILE="$runtime_compat_tmp" lua -e 'assert(loadfile(os.getenv("NRADIO_CONTROLLER_FILE")))' || die "应用商店控制器语法校验失败"
+        cp "$runtime_compat_tmp" "$APPCENTER_CONTROLLER" || return 1
     fi
 
     if ! grep -q 'nradio_appcenter_runtime_compat_v2(applist.parameter)' "$APPCENTER_CONTROLLER" 2>/dev/null; then
@@ -15832,9 +16202,7 @@ patch_appcenter_card_polish_v3() {
     /* NRadio appcenter v3: begin */
     /* Shared catalog layout 20261020-3: OEM top entry and More entry. */
     /* Persistent external status card 20261020-3. */
-    /* Neutral surfaces and aligned catalog cards 20261020-4. */
-    /* Flat catalog icons, shared spacing and support link 20261020-5. */
-    /* Integrated app tabs 20261020-6: shared baseline without separate tiles. */
+    /* NRadio store 20261226: shared tabs, storage header and compact catalog. */
     /* Keep the header quick menu above app tabs and below Bootstrap modals. */
     body > header{
         position: relative;
@@ -15842,20 +16210,22 @@ patch_appcenter_card_polish_v3() {
     }
     .main.nr-appcenter-main, .appcontainer, #app_top_menu,
     body.nr-appcenter-page .modal.bootstrap-dialog{
-        --nr-v3-bg: #1c1c23;
-        --nr-v3-panel: #272730;
-        --nr-v3-panel-2: #23232b;
-        --nr-v3-line: rgba(255,255,255,.10);
-        --nr-v3-line-soft: rgba(255,255,255,.07);
-        --nr-v3-line-strong: rgba(65,197,218,.38);
-        --nr-v3-text: #f0f0f3;
-        --nr-v3-text-soft: #c9c9d2;
-        --nr-v3-muted: #9b9ba9;
-        --nr-v3-cyan: #41c5da;
-        --nr-v3-blue: #5f9eea;
-        --nr-v3-green: #50c697;
-        --nr-v3-amber: #e1ad64;
-        --nr-v3-red: #df7d82;
+        --nr-v3-bg: #111722;
+        --nr-v3-panel: #1c2636;
+        --nr-v3-panel-2: #182130;
+        --nr-v3-line: rgba(170,201,245,.17);
+        --nr-v3-line-soft: rgba(170,201,245,.10);
+        --nr-v3-line-strong: rgba(117,180,255,.46);
+        --nr-v3-text: #f4f8ff;
+        --nr-v3-text-soft: #c8d5e7;
+        --nr-v3-muted: #a0b2cc;
+        --nr-v3-cyan: #77ceff;
+        --nr-v3-blue: #83baff;
+        --nr-v3-green: #60dcba;
+        --nr-v3-amber: #ffca80;
+        --nr-v3-red: #ff999f;
+        --nr-v3-accent: linear-gradient(115deg,#235ed3,#1374c4);
+        --nr-v3-radius: 18px;
     }
     @media (min-width: 768px){
         body.nr-appcenter-page > .body-container{
@@ -15870,10 +16240,10 @@ patch_appcenter_card_polish_v3() {
             width: 100% !important;
             max-width: none;
             border: 1px solid var(--nr-v3-line-soft);
-            border-radius: 12px;
+            border-radius: 20px;
             background: var(--nr-v3-bg);
             scrollbar-width: thin;
-            scrollbar-color: #484852 transparent;
+            scrollbar-color: #384860 transparent;
         }
         .main.nr-appcenter-main > .main-content{
             width: 100%;
@@ -15884,13 +16254,13 @@ patch_appcenter_card_polish_v3() {
     .appcontainer{
         position: relative;
         display: grid;
-        grid-template-columns: minmax(0,1fr) 232px;
+        grid-template-columns: minmax(0,1fr) 244px;
         grid-template-areas:
             "toolbar status"
             "menu status"
             "content status";
         grid-template-rows: max-content max-content minmax(0,1fr);
-        gap: 20px;
+        gap: 16px 20px;
         align-items: start;
         width: 100%;
         min-width: 0;
@@ -15925,7 +16295,7 @@ patch_appcenter_card_polish_v3() {
         height: auto !important;
         max-height: none !important;
         min-height: 45px;
-        margin: 0 0 18px !important;
+        margin: 0 0 16px !important;
         padding: 0 !important;
         overflow: hidden !important;
         box-sizing: border-box;
@@ -16035,11 +16405,11 @@ patch_appcenter_card_polish_v3() {
         flex: 0 0 16px;
         width: 16px;
         height: 16px;
-        border: 1px solid currentColor;
-        border-radius: 3px;
-        background: linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat,
-                    linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat;
-        opacity: .8;
+        border-radius: 4px;
+        background: linear-gradient(currentColor,currentColor) 0 0 / 7px 7px no-repeat,
+                    linear-gradient(currentColor,currentColor) 100% 0 / 7px 7px no-repeat,
+                    linear-gradient(currentColor,currentColor) 0 100% / 7px 7px no-repeat,
+                    linear-gradient(currentColor,currentColor) 100% 100% / 7px 7px no-repeat;
     }
     #app_top_menu .top_menu_inner{
         display: inline-flex;
@@ -16071,7 +16441,10 @@ patch_appcenter_card_polish_v3() {
         object-fit: contain;
         border-radius: 4px;
     }
-    #app_top_menu svg.nr_top_icon > rect{ fill: none; }
+    #app_top_menu svg.nr_top_icon{
+        background: var(--nr-icon);
+        border-radius: 6px;
+    }
     #app_top_menu .nr_top_name{
         position: static;
         display: block;
@@ -16129,21 +16502,78 @@ patch_appcenter_card_polish_v3() {
     .app_btn_box{
         grid-area: toolbar;
         display: grid;
-        grid-template-columns: minmax(0,1fr) auto;
-        grid-template-areas: "storage actions";
-        gap: 14px 20px;
+        grid-template-columns: minmax(0,1fr) fit-content(50%);
+        grid-template-areas: "brand actions" "storage storage";
+        gap: 16px;
         align-items: center;
         width: 100%;
         min-width: 0;
-        padding: 18px 20px;
-        border: 0;
-        border-radius: 10px;
-        background: var(--nr-v3-panel-2);
-        box-shadow: none;
+        height: auto;
+        padding: 18px 22px;
+        border: 1px solid rgba(129,186,255,.23);
+        border-radius: var(--nr-v3-radius);
+        background:
+            radial-gradient(ellipse at 4% 0%,rgba(37,130,247,.36),transparent 62%),
+            radial-gradient(ellipse at 95% 100%,rgba(20,169,199,.13),transparent 54%),
+            linear-gradient(115deg,#182f54,#152540 70%,#16273f);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .nr_store_brand{
+        grid-area: brand;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        min-width: 0;
+        gap: 8px 12px;
+    }
+    .nr_store_mark{
+        display: block;
+        flex: none;
+        width: 44px;
+        height: 44px;
+        padding: 4px;
+        color: #fff;
+        background: linear-gradient(140deg,#50d1ff,#286ff5 64%,#3a53db);
+        border-radius: 13px;
+        box-shadow: inset 0 1px 2px rgba(255,255,255,.45),0 4px 12px rgba(3,31,91,.28);
+    }
+    .nr_store_heading{
+        color: var(--nr-v3-text);
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+    .nr_store_heading span{
+        margin-right: 8px;
+        letter-spacing: -.035em;
+        color: #97ddff;
+    }
+    .nr_store_updates:not([hidden]){
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(13,25,48,.46);
+        color: #ffdc9d;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+        white-space: nowrap;
+    }
+    .nr_store_updates::before{
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--nr-v3-amber);
     }
     .app_btn_box .mem_track{
         grid-area: storage;
+        display: flex;
+        flex-direction: column;
         width: auto;
+        height: auto;
         max-width: none;
         min-width: 0;
         margin: 0;
@@ -16151,20 +16581,34 @@ patch_appcenter_card_polish_v3() {
         color: var(--nr-v3-text-soft);
     }
     .app_btn_box .mem_header{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 2px 8px;
         font-size: 13px;
-        color: var(--nr-v3-text-soft);
+        color: #c1d6f1;
         font-variant-numeric: tabular-nums;
         line-height: 1.5;
     }
+    .app_btn_box .mem_header span:first-child{
+        color: var(--nr-v3-text);
+        font-weight: 600;
+    }
     .app_btn_box .mem_progress{
-        height: 4px;
+        width: 100%;
+        height: 6px;
         margin: 0;
-        background: rgba(255,255,255,.07);
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(183,213,255,.16);
         box-shadow: none;
     }
     .app_btn_box .mem_progress_inner{
         width: 0;
-        background: var(--nr-v3-cyan);
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg,#6698ff,#71dcff);
         box-shadow: none;
     }
     .app_btn_box .nr-storage-track.nr-has-storage-expand{
@@ -16187,46 +16631,60 @@ patch_appcenter_card_polish_v3() {
         display: flex;
     }
     .app_btn_box .nr-storage-expand-row .mem_progress_inner{
-        background: var(--nr-v3-green);
+        background: linear-gradient(90deg,#36bba5,#75ebbe);
         box-shadow: none;
+    }
+    .app_btn_box .nr-storage-row[data-usage="high"] .mem_header{
+        color: var(--nr-v3-amber);
+    }
+    .app_btn_box .nr-storage-row[data-usage="high"] .mem_progress_inner{
+        background: linear-gradient(90deg,#f7983d,#ffca74);
+    }
+    .app_btn_box .nr-storage-row[data-usage="critical"] .mem_header{
+        color: #ffadad;
+    }
+    .app_btn_box .nr-storage-row[data-usage="critical"] .mem_progress_inner{
+        background: linear-gradient(90deg,#f35c59,#ff8b85);
     }
     .app_btn_group{
         grid-area: actions;
         display: flex;
+        flex-wrap: wrap;
         justify-content: flex-end;
+        min-width: 0;
         gap: 8px;
     }
     .app_btn_group .app_btn_class{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
         min-height: 38px;
-        padding: 0 14px;
-        border: 1px solid var(--nr-v3-line);
-        border-radius: 7px;
-        background: rgba(255,255,255,.035);
-        color: var(--nr-v3-text-soft);
+        padding: 0 16px;
+        border: 1px solid rgba(161,206,255,.23);
+        border-radius: 999px;
+        background: rgba(152,202,255,.11);
+        color: var(--nr-v3-text);
         font-size: 13px;
-        font-weight: 500;
+        font-weight: 600;
         line-height: 36px;
         white-space: nowrap;
         cursor: pointer;
         transition: border-color .16s ease, background-color .16s ease;
     }
-    .app_btn_group .app_btn_class:hover{
+    .app_btn_group .app_btn_class:active{
         border-color: rgba(76,198,216,.52);
         background: rgba(76,198,216,.13);
         color: #f1fdff;
         -webkit-text-fill-color: currentColor;
     }
     .nr_app_list_feedback{
-        position: fixed;
-        right: 24px;
-        bottom: 24px;
-        z-index: 20;
+        flex: 1 0 100%;
+        order: 1;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        width: 320px;
-        max-width: calc(100vw - 32px);
         min-height: 40px;
         min-width: 0;
         padding: 10px 12px;
@@ -16238,9 +16696,8 @@ patch_appcenter_card_polish_v3() {
     }
     .nr_app_list_message{
         min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
     }
     .nr_app_list_feedback[hidden],
     .nr_app_list_retry[hidden]{ display: none !important; }
@@ -16267,6 +16724,7 @@ patch_appcenter_card_polish_v3() {
         grid-area: menu;
         position: static;
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 12px;
         align-self: start;
@@ -16285,12 +16743,12 @@ patch_appcenter_card_polish_v3() {
         display: flex;
         flex: 0 0 auto;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
         margin: 0;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: transparent;
+        padding: 4px;
+        border: 1px solid var(--nr-v3-line-soft);
+        border-radius: 999px;
+        background: var(--nr-v3-panel-2);
         list-style: none;
     }
     .container_left .app_menu{
@@ -16300,11 +16758,12 @@ patch_appcenter_card_polish_v3() {
         margin: 0;
         justify-content: space-between;
         gap: 7px;
-        padding: 0 12px;
+        padding: 0 16px;
         border: 1px solid transparent;
-        border-radius: 7px;
-        color: var(--nr-v3-muted);
+        border-radius: 999px;
+        color: var(--nr-v3-text-soft);
         font-size: 14px;
+        font-weight: 600;
         line-height: 1.2;
         white-space: nowrap;
         -webkit-background-clip: border-box !important;
@@ -16315,16 +16774,16 @@ patch_appcenter_card_polish_v3() {
     .container_left .app_menu:last-child{
         margin-bottom: 0;
     }
-    .container_left .app_menu:hover{
+    .container_left .app_menu:active{
         background: rgba(255,255,255,.025);
         color: var(--nr-v3-text-soft);
     }
     .container_left .app_menu.menu_active{
-        border-color: transparent;
-        background: rgba(65,197,218,.10);
-        color: #7fd9e7 !important;
-        -webkit-text-fill-color: #7fd9e7 !important;
-        box-shadow: none;
+        border-color: rgba(146,204,255,.25);
+        background: var(--nr-v3-accent);
+        color: #fff !important;
+        -webkit-text-fill-color: currentColor !important;
+        box-shadow: 0 2px 6px rgba(4,19,51,.24);
     }
     .container_left .nr_menu_count{
         display: inline-flex;
@@ -16342,8 +16801,8 @@ patch_appcenter_card_polish_v3() {
         font-variant-numeric: tabular-nums;
     }
     .container_left .app_menu.menu_active .nr_menu_count{
-        background: rgba(76,198,216,.11);
-        color: #c8f6fb;
+        background: rgba(255,255,255,.16);
+        color: #fff;
     }
     .container_left .mem_mobile{
         display: none;
@@ -16351,10 +16810,11 @@ patch_appcenter_card_polish_v3() {
     .container_right{
         grid-area: content;
         display: grid;
-        grid-template-columns: repeat(3,minmax(0,1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-columns: repeat(auto-fill,minmax(min(100%,264px),1fr));
         grid-auto-rows: auto;
         align-items: stretch;
-        gap: 16px;
+        gap: 14px;
         float: none !important;
         width: auto !important;
         min-width: 0;
@@ -16367,35 +16827,32 @@ patch_appcenter_card_polish_v3() {
     .container_right .app_box{
         position: relative;
         display: grid;
-        grid-template-columns: 46px minmax(0,1fr);
-        grid-template-rows: auto minmax(44px,1fr) auto;
-        column-gap: 12px;
+        grid-template-columns: 50px minmax(0,1fr);
+        grid-template-rows: auto 1fr auto;
+        gap: 12px;
         min-width: 0;
-        min-height: 220px;
+        min-height: 0;
         width: 100% !important;
         max-width: none !important;
         height: auto !important;
         margin: 0 !important;
         float: none !important;
-        padding: 18px;
+        padding: 18px 16px 14px;
         overflow: hidden;
         border: 1px solid var(--nr-v3-line-soft);
-        border-radius: 10px;
-        background: var(--nr-v3-panel);
-        box-shadow: none;
+        border-radius: var(--nr-v3-radius);
+        background: linear-gradient(135deg,var(--nr-v3-panel),var(--nr-v3-panel-2));
+        box-shadow: 0 3px 8px rgba(2,9,21,.10);
         transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
         container-type: inline-size;
-    }
-    .container_right .app_box:hover,
-    .container_right .app_box:focus-within{
-        transform: none;
-        border-color: var(--nr-v3-line-strong);
-        background: #2b2b35;
-        box-shadow: none;
     }
     .container_right .app_icon{
         grid-column: 1;
         grid-row: 1;
+        position: relative;
+        align-self: start;
+        height: auto;
+        overflow: visible;
         display: flex;
         align-items: flex-start;
         justify-content: center;
@@ -16405,20 +16862,22 @@ patch_appcenter_card_polish_v3() {
     }
     .container_right .app_icon_img{
         display: block;
-        width: 46px;
-        height: 46px;
+        width: 50px;
+        height: 50px;
         padding: 0;
         border: 0;
-        border-radius: 10px;
+        border-radius: 13px;
         background: transparent;
         object-fit: contain;
-        box-shadow: none;
-        transition: border-color .16s ease;
+        box-shadow: 0 3px 9px rgba(3,11,24,.24);
     }
-    .container_right .app_box:hover .app_icon_img,
-    .container_right .app_box:focus-within .app_icon_img{
-        transform: none;
-        border-color: rgba(76,198,216,.34);
+    .container_right svg.app_icon_img{
+        background: linear-gradient(145deg,rgba(255,255,255,.32),transparent 58%),
+                    linear-gradient(0deg,rgba(9,25,86,.28),transparent),var(--nr-icon);
+        box-shadow: inset 0 1px 2px rgba(255,255,255,.43),0 4px 10px rgba(3,11,24,.26);
+    }
+    .container_right svg.app_icon_img > g{
+        filter: drop-shadow(0 1px 1px rgba(13,29,62,.22));
     }
     .container_right .app_info{
         grid-column: 2;
@@ -16430,12 +16889,12 @@ patch_appcenter_card_polish_v3() {
     }
     .container_right .app_title{
         display: grid;
-        grid-template-columns: minmax(0,1fr);
-        grid-template-rows: minmax(23px,auto) minmax(19px,auto) minmax(21px,auto);
-        gap: 5px;
-        align-items: start;
-        align-content: start;
-        min-height: 76px;
+        grid-template-columns: minmax(0,1fr) auto;
+        grid-template-rows: auto auto;
+        gap: 5px 6px;
+        align-items: center;
+        align-content: center;
+        min-height: 50px;
         min-width: 0;
     }
     .container_right .app_name{
@@ -16456,19 +16915,20 @@ patch_appcenter_card_polish_v3() {
         display: block;
     }
     .container_right .app_version{
-        grid-column: 1;
+        grid-column: 1 / -1;
         grid-row: 2;
         float: none;
         width: auto;
+        min-width: 0;
         height: auto;
-        overflow: hidden;
         color: var(--nr-v3-muted);
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 400;
         font-variant-numeric: tabular-nums;
-        line-height: 1.4;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        line-height: 1.5;
+        white-space: normal;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
     }
     .container_right .app_name,
     .container_right .app_version,
@@ -16512,82 +16972,80 @@ patch_appcenter_card_polish_v3() {
         white-space: normal;
     }
     .container_right .app_meta_row{
-        grid-column: 1;
-        grid-row: 3;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 4px;
+        display: contents;
     }
-    .container_right .app_state_badge,
-    .container_right .app_open_badge{
+    .container_right .app_state_badge{
+        grid-column: 2;
+        justify-self: end;
         display: inline-flex;
         align-items: center;
-        min-height: 21px;
-        padding: 0 6px;
-        border: 1px solid rgba(128,157,184,.14);
-        border-radius: 6px;
-        background: rgba(128,157,184,.07);
+        min-height: 20px;
+        padding: 0 8px;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(155,184,227,.10);
         color: var(--nr-v3-text-soft);
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 500;
-        line-height: 19px;
+        line-height: 20px;
         white-space: nowrap;
     }
+    .container_right .app_state_badge{ grid-row: 1; }
     .container_right .app_state_0{
-        border-color: rgba(95,158,234,.30);
-        background: rgba(95,158,234,.09);
-        color: #bcd9fb;
+        color: var(--nr-v3-muted);
     }
     .container_right .app_state_1{
-        border-color: rgba(128,157,184,.22);
-        background: rgba(128,157,184,.07);
-        color: #b9cad9;
+        background: rgba(99,170,255,.12);
+        color: #a8d1ff;
     }
     .container_right .app_open_badge{
-        gap: 5px;
-        border-color: transparent;
-        background: transparent;
-        color: #8ecdb0;
-        padding: 0;
-    }
-    .container_right .app_open_badge::before{
-        content: "";
-        width: 5px;
-        height: 5px;
-        flex: 0 0 5px;
+        position: absolute;
+        right: -3px;
+        bottom: -3px;
+        width: 14px;
+        height: 14px;
+        border: 3px solid var(--nr-v3-panel);
         border-radius: 50%;
         background: var(--nr-v3-green);
     }
     .app_installed .app_state_1{ display: none; }
+    .app_installed .app_box[data-status="1"] .app_name{ grid-column: 1 / -1; }
     .container_right .app_state_2{
-        border-color: rgba(225,173,100,.32);
-        background: rgba(225,173,100,.09);
-        color: #f3d5a5;
+        background: rgba(255,181,78,.12);
+        color: var(--nr-v3-amber);
+    }
+    @container (max-width: 254px){
+        .container_right .app_name{ font-size: 15px; }
+        .container_right .app_state_badge{ padding: 0 6px; }
+        .container_right .app_title{ column-gap: 4px; }
     }
     .container_right .app_des{
         grid-column: 1 / -1;
         grid-row: 2;
         float: none;
         width: 100%;
-        height: 44px;
-        margin: 12px 0 0;
+        min-width: 0;
+        align-self: start;
+        height: auto;
+        max-height: 42px;
+        margin: 0;
         overflow: hidden;
         color: var(--nr-v3-text-soft);
         font-size: 13px;
         font-weight: 400;
-        line-height: 22px;
+        line-height: 21px;
         display: -webkit-box;
-        -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
     .container_right .app_des[role="button"]{ cursor: pointer; }
     .container_right .app_des.nr_desc_expanded{
         display: block;
-        height: auto;
+        max-height: none;
+        -webkit-line-clamp: unset;
         overflow: visible;
-        overflow-wrap: anywhere;
     }
     .container_right .app_action{
         grid-column: 1 / -1;
@@ -16595,14 +17053,15 @@ patch_appcenter_card_polish_v3() {
         float: none;
         width: 100%;
         align-self: end;
-        margin: 14px 0 0;
-        padding-top: 12px;
+        margin: 0;
+        padding: 10px 0 0;
         border-top: 1px solid var(--nr-v3-line-soft);
     }
     .container_right .action_list{
         display: flex;
         justify-content: flex-end;
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 6px;
         float: none;
         margin: 0;
         padding: 0;
@@ -16610,15 +17069,18 @@ patch_appcenter_card_polish_v3() {
         align-items: center;
     }
     .container_right .action_list_li{
+        --nr-action-press-border: rgba(117,180,255,.48);
+        --nr-action-press-bg: rgba(117,180,255,.18);
+        --nr-action-press-text: #f4f9ff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         min-width: 72px;
-        min-height: 36px;
+        min-height: 34px;
         padding: 0 14px;
-        border: 1px solid rgba(128,157,184,.24);
-        border-radius: 7px;
-        background: rgba(128,157,184,.055);
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: rgba(128,157,184,.10);
         color: var(--nr-v3-text-soft);
         font-size: 13px;
         font-weight: 600;
@@ -16627,56 +17089,62 @@ patch_appcenter_card_polish_v3() {
         -webkit-text-fill-color: currentColor;
         transition: background-color .16s ease, border-color .16s ease, color .16s ease;
     }
-    .container_right .action_list_li:hover,
+    .container_right .action_list_li:active,
     .container_right .action_list_li:focus-visible{
-        border-color: rgba(76,198,216,.42);
-        background: rgba(76,198,216,.11);
-        color: #e7fbff;
-        outline: none;
+        border-color: var(--nr-action-press-border);
+        background: var(--nr-action-press-bg);
+        color: var(--nr-action-press-text);
     }
     .container_right .nr_action_install{
-        border-color: var(--nr-v3-cyan);
-        color: #06242e;
-        background: var(--nr-v3-cyan);
+        --nr-action-press-bg: #2474d7;
+        min-width: 82px;
+        color: #fff;
+        background: var(--nr-v3-accent);
     }
     .container_right .nr_action_open{
-        min-width: 76px;
-        border-color: rgba(65,197,218,.28);
-        color: #83dce9;
-        background: rgba(65,197,218,.08);
-        box-shadow: none;
+        min-width: 82px;
+        color: #a2d3ff;
+        background: rgba(74,151,255,.16);
     }
     .container_right .nr_action_update{
-        border-color: rgba(225,173,100,.28);
-        color: #eed0a0;
-        background: rgba(225,173,100,.10);
+        --nr-action-press-border: rgba(255,196,108,.45);
+        --nr-action-press-bg: rgba(255,196,108,.22);
+        --nr-action-press-text: #ffe1ae;
+        color: var(--nr-v3-amber);
+        background: rgba(255,181,78,.12);
     }
     .container_right .nr_action_uninstall{
+        --nr-action-press-border: rgba(223,125,130,.28);
+        --nr-action-press-bg: rgba(223,125,130,.09);
+        --nr-action-press-text: #f2b8c0;
         margin-right: auto;
-        min-width: 0;
-        padding-left: 0;
-        padding-right: 8px;
+        min-width: 48px;
+        padding: 0 8px;
+        font-weight: 500;
         color: var(--nr-v3-muted);
         background: transparent;
         border-color: transparent;
     }
-    .container_right .nr_action_install:hover,
-    .container_right .nr_action_install:focus-visible{
-        border-color: #79e0ea;
-        background: #79e0ea;
-        color: #06242e;
-    }
-    .container_right .nr_action_open:hover,
-    .container_right .nr_action_open:focus-visible{
-        border-color: rgba(76,198,216,.58);
-        background: rgba(65,197,218,.16);
-        color: #e4fbfd;
-    }
-    .container_right .nr_action_uninstall:hover,
-    .container_right .nr_action_uninstall:focus-visible{
-        border-color: rgba(223,125,130,.28);
-        background: rgba(223,125,130,.09);
-        color: #f2b8c0;
+    @media (hover: hover) and (pointer: fine){
+        .container_right .app_box:hover{
+            border-color: var(--nr-v3-line-strong);
+            background: #202e42;
+            box-shadow: 0 5px 14px rgba(2,9,21,.20);
+        }
+        .container_right .action_list_li:hover{
+            border-color: var(--nr-action-press-border);
+            background: var(--nr-action-press-bg);
+            color: var(--nr-action-press-text);
+        }
+        .app_btn_group .app_btn_class:hover{
+            border-color: rgba(76,198,216,.52);
+            background: rgba(76,198,216,.13);
+            color: #f1fdff;
+        }
+        .container_left .app_menu:not(.menu_active):hover{
+            background: rgba(147,192,255,.08);
+            color: var(--nr-v3-text);
+        }
     }
     .app_empty_state{
         grid-column: 1 / -1;
@@ -16686,8 +17154,8 @@ patch_appcenter_card_polish_v3() {
         justify-content: center;
         min-height: 180px;
         padding: 24px;
-        border: 1px dashed rgba(76,198,216,.25);
-        border-radius: 12px;
+        border: 1px dashed var(--nr-v3-line);
+        border-radius: var(--nr-v3-radius);
         background: var(--nr-v3-panel-2);
         color: var(--nr-v3-muted);
         text-align: center;
@@ -16697,11 +17165,13 @@ patch_appcenter_card_polish_v3() {
         font-size: 14px;
     }
     .nr_empty_icon{
-        width: 28px;
-        height: 28px;
-        margin-bottom: 9px;
-        color: var(--nr-v3-cyan);
-        opacity: .68;
+        width: 50px;
+        height: 50px;
+        padding: 11px;
+        margin-bottom: 12px;
+        border-radius: 15px;
+        color: var(--nr-v3-blue);
+        background: rgba(86,155,255,.13);
     }
     .app_empty_state > span{
         margin-top: 4px;
@@ -16711,14 +17181,14 @@ patch_appcenter_card_polish_v3() {
         min-height: 44px;
         margin-top: 12px;
         padding: 0 16px;
-        border: 1px solid rgba(76,198,216,.35);
-        border-radius: 8px;
-        background: rgba(76,198,216,.08);
-        color: #c8f6fb;
+        border: 1px solid var(--nr-v3-line-strong);
+        border-radius: 999px;
+        background: var(--nr-v3-accent);
+        color: #fff;
         cursor: pointer;
     }
     .nr_browse_apps:hover{
-        background: rgba(76,198,216,.15);
+        background: #2474d7;
         color: #e7fbff;
     }
     .nr_browse_apps:focus-visible{
@@ -16738,10 +17208,10 @@ patch_appcenter_card_polish_v3() {
         grid-template-columns: minmax(0,1fr);
         gap: 0;
         align-items: stretch;
-        padding: 20px;
+        padding: 18px;
         border: 1px solid var(--nr-v3-line-soft);
-        border-radius: 10px;
-        background: var(--nr-v3-panel-2);
+        border-radius: var(--nr-v3-radius);
+        background: linear-gradient(160deg,#1d2c42,var(--nr-v3-panel-2) 55%);
         box-shadow: none;
     }
     .app_status_head{
@@ -16752,15 +17222,17 @@ patch_appcenter_card_polish_v3() {
         flex-wrap: wrap;
         gap: 6px 8px;
         margin: 0;
-        padding: 0 0 18px;
-        border-bottom: 1px solid var(--nr-v3-line-soft);
+        padding: 0 0 14px;
     }
+    .app_status_toggle{ display: none; }
+    .app_status_details{ display: contents; }
+    .nr_storage_available{ display: none; }
     .app_status_head span{
         display: inline-flex;
         align-items: center;
         gap: 8px;
         color: var(--nr-v3-text);
-        font-size: 14px;
+        font-size: 16px;
         font-weight: 600;
     }
     .app_status_time{
@@ -16772,13 +17244,12 @@ patch_appcenter_card_polish_v3() {
     .app_status_grid{
         display: grid;
         grid-template-columns: repeat(3,minmax(0,1fr));
-        gap: 6px;
+        gap: 0;
         margin: 0;
-        padding: 18px 0;
-        border: 0;
-        border-bottom: 1px solid var(--nr-v3-line-soft);
-        border-radius: 0;
-        background: transparent;
+        padding: 13px 0;
+        border: 1px solid var(--nr-v3-line-soft);
+        border-radius: 13px;
+        background: rgba(11,23,43,.35);
     }
     .app_status_tile{
         display: flex;
@@ -16789,12 +17260,13 @@ patch_appcenter_card_polish_v3() {
         min-width: 0;
         padding: 0;
         border: 0;
-        border-radius: 7px;
-        background: transparent;
+    }
+    .app_status_tile + .app_status_tile{
+        border-left: 1px solid var(--nr-v3-line);
     }
     .app_status_tile strong{
         color: var(--nr-v3-text);
-        font-size: 21px;
+        font-size: 22px;
         font-weight: 600;
         line-height: 1.1;
         font-variant-numeric: tabular-nums;
@@ -16811,7 +17283,7 @@ patch_appcenter_card_polish_v3() {
         justify-content: center;
         min-width: 0;
         margin: 0;
-        padding: 20px 0 0;
+        padding: 18px 0 0;
         border: 0;
         border-radius: 0;
         background: transparent;
@@ -16824,15 +17296,27 @@ patch_appcenter_card_polish_v3() {
         margin-bottom: 9px;
         flex-wrap: wrap;
     }
-    .app_status_metric_row span{
-        color: var(--nr-v3-muted);
+    .app_status_metric_row .nr_metric_label{
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--nr-v3-text-soft);
         font-size: 12px;
     }
+    .nr_metric_label svg{
+        flex: none;
+        width: 17px;
+        height: 17px;
+    }
+    .nr_metric_temp{ color: var(--nr-v3-amber); }
+    .nr_metric_cpu{ color: var(--nr-v3-cyan); }
+    .nr_metric_mem{ color: var(--nr-v3-green); }
+    .nr_metric_swap{ color: #c2acff; }
     .app_status_metric_row strong{
         max-width: 100%;
         overflow: hidden;
         color: var(--nr-v3-text);
-        font-size: 16px;
+        font-size: 17px;
         font-weight: 600;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -16849,10 +17333,10 @@ patch_appcenter_card_polish_v3() {
     }
     .app_status_metric_detail[hidden]{ display: none; }
     .app_status_bar{
-        height: 4px;
+        height: 6px;
         overflow: hidden;
         border-radius: 999px;
-        background: rgba(255,255,255,.07);
+        background: rgba(177,204,244,.12);
         box-shadow: none;
     }
     .app_status_bar span{
@@ -16862,10 +17346,10 @@ patch_appcenter_card_polish_v3() {
         border-radius: inherit;
         transition: width .28s ease;
     }
-    .app_status_temp_bar{ background: var(--nr-v3-amber); }
-    .app_status_cpu_bar{ background: var(--nr-v3-cyan); }
-    .app_status_mem_bar{ background: var(--nr-v3-green); }
-    .app_status_swap_bar{ background: #a596d5; }
+    .app_status_temp_bar{ background: linear-gradient(90deg,#fb9153,var(--nr-v3-amber)); }
+    .app_status_cpu_bar{ background: linear-gradient(90deg,#558fff,var(--nr-v3-cyan)); }
+    .app_status_mem_bar{ background: linear-gradient(90deg,#1ebf9d,var(--nr-v3-green)); }
+    .app_status_swap_bar{ background: linear-gradient(90deg,#916dff,#c2acff); }
     .app_status_head span::before{
         content: "";
         width: 6px;
@@ -16874,7 +17358,10 @@ patch_appcenter_card_polish_v3() {
         border-radius: 50%;
         background: var(--nr-v3-muted);
     }
-    .app_status_head.nr_status_ok span::before{ background: var(--nr-v3-green); }
+    .app_status_head.nr_status_ok span::before{
+        background: var(--nr-v3-green);
+        box-shadow: 0 0 0 4px rgba(96,220,186,.11);
+    }
     .app_status_head.nr_status_busy span::before{ background: var(--nr-v3-cyan); }
     .app_status_head.nr_status_error span::before{ background: var(--nr-v3-amber); }
     .app_status_head.nr_status_error .app_status_time{ color: var(--nr-v3-amber); }
@@ -16884,12 +17371,20 @@ patch_appcenter_card_polish_v3() {
         overflow-wrap: anywhere;
     }
     .nr_dialog_result_icon{
-        display: block;
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(96,220,186,.12);
         margin: 0 auto 12px;
-        color: #50c697;
+        color: var(--nr-v3-green);
         font-size: 28px;
     }
-    .nr_dialog_result_error .nr_dialog_result_icon{ color: #df7d82; }
+    .nr_dialog_result_error .nr_dialog_result_icon{
+        background: rgba(255,153,159,.12);
+        color: var(--nr-v3-red);
+    }
     .nr_dialog_result .error_box{ text-align: left; }
     .nr_dialog_result strong{ display: block; margin-bottom: 8px; }
     #app_top_menu .top_menu[role="button"]:focus-visible,
@@ -16921,11 +17416,12 @@ patch_appcenter_card_polish_v3() {
         text-align: center;
     }
     .bootstrap-dialog-message .nr_dialog_spinner{
-        width: 30px;
-        height: 30px;
+        width: 42px;
+        height: 42px;
         margin-bottom: 12px;
-        border: 3px solid var(--nr-v3-line);
+        border: 4px solid var(--nr-v3-line);
         border-top-color: var(--nr-v3-cyan);
+        border-right-color: var(--nr-v3-blue);
         border-radius: 50%;
         box-shadow: none;
         animation: nr-dialog-spin .72s linear infinite;
@@ -17175,11 +17671,11 @@ patch_appcenter_card_polish_v3() {
     .modal.bootstrap-dialog.nr_import_dialog #import_box_file .bootstrap-filestyle{
         display: flex !important;
         align-items: stretch;
-        min-height: 48px;
-        padding: 4px;
-        border: 1px dashed rgba(76,198,216,.40);
-        border-radius: 10px;
-        background: #112337;
+        min-height: 62px;
+        padding: 8px;
+        border: 1px dashed var(--nr-v3-line-strong);
+        border-radius: 14px;
+        background: var(--nr-v3-bg);
     }
     .modal.bootstrap-dialog.nr_import_dialog #import_box_file .bootstrap-filestyle .btn{
         display: inline-flex;
@@ -17187,8 +17683,8 @@ patch_appcenter_card_polish_v3() {
         min-height: 38px;
         padding: 8px 14px;
         border: 1px solid var(--nr-v3-line-strong);
-        border-radius: 7px;
-        background: rgba(65,197,218,.10);
+        border-radius: 10px;
+        background: rgba(92,162,255,.15);
         color: var(--nr-v3-text);
         font-size: 14px;
         line-height: 1.4;
@@ -17242,7 +17738,7 @@ patch_appcenter_card_polish_v3() {
     }
     .modal.bootstrap-dialog.nr_store_dialog .modal-header{
         padding: 10px 16px !important;
-        background: var(--nr-v3-panel) !important;
+        background: linear-gradient(110deg,#203959,var(--nr-v3-panel)) !important;
         border-color: var(--nr-v3-line);
     }
     .modal.bootstrap-dialog.nr_store_dialog .bootstrap-dialog-title{
@@ -17282,12 +17778,17 @@ patch_appcenter_card_polish_v3() {
         min-height: 44px;
         min-width: 88px;
         padding: 8px 16px;
-        border: 1px solid var(--nr-v3-line-strong);
-        border-radius: 8px;
-        background: rgba(65,197,218,.10);
+        border: 1px solid var(--nr-v3-line);
+        border-radius: 999px;
+        background: var(--nr-v3-panel);
         color: var(--nr-v3-text);
         font-size: 14px;
         line-height: 1.5;
+    }
+    .modal.bootstrap-dialog.nr_store_dialog .modal-footer .btn-primary,
+    .modal.bootstrap-dialog.nr_store_dialog #import_box_file input[type=submit]:enabled{
+        background: var(--nr-v3-accent);
+        color: #fff;
     }
     .modal.bootstrap-dialog.nr_store_dialog #import_box_file .note_info{
         margin-top: 10px;
@@ -17300,6 +17801,10 @@ patch_appcenter_card_polish_v3() {
     .modal.bootstrap-dialog.nr_store_dialog #import_box_file input[type=submit]:enabled:hover{
         background: rgba(65,197,218,.16);
         border-color: var(--nr-v3-cyan);
+    }
+    .modal.bootstrap-dialog.nr_store_dialog .modal-footer .btn-primary:hover,
+    .modal.bootstrap-dialog.nr_store_dialog #import_box_file input[type=submit]:enabled:hover{
+        background: #2474d7;
     }
     .modal.bootstrap-dialog .bootstrap-dialog-close-button .close{
         display: inline-flex;
@@ -17329,19 +17834,14 @@ patch_appcenter_card_polish_v3() {
             z-index: 6;
         }
     }
-    @media (min-width: 1400px){
-        .container_right{
-            grid-template-columns: repeat(4,minmax(0,1fr));
+    @media (min-width: 981px) and (max-width: 1080px){
+        .appcontainer{
+            grid-template-columns: minmax(0,1fr) 224px;
+            column-gap: 14px;
         }
-    }
-    @media (max-width: 1180px){
-        .app_btn_box{
-            grid-template-columns: 1fr;
-            grid-template-areas: "storage" "actions";
-        }
-        .container_right{
-            grid-template-columns: repeat(2,minmax(0,1fr));
-        }
+        .app_status_panel{ padding: 14px; }
+        .nr_store_heading{ font-size: 19px; }
+        .app_btn_box{ padding: 14px 16px; }
     }
     @media (max-width: 980px){
         .appcontainer{
@@ -17350,30 +17850,59 @@ patch_appcenter_card_polish_v3() {
             grid-template-rows: auto;
         }
         #app_status_mount{ position: static; }
-        .app_btn_box{
-            grid-template-columns: 1fr auto;
-            grid-template-areas: "storage actions";
-        }
         .app_status_head{
             grid-column: 1 / -1;
+            position: relative;
+            min-height: 44px;
+            padding: 0 28px 0 0;
+            border-bottom: 0;
         }
-        .container_right{
-            grid-template-columns: repeat(2,minmax(0,1fr));
+        .app_status_toggle{
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 6px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--nr-v3-muted);
+            cursor: pointer;
+        }
+        .app_status_toggle::after{
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: translateY(-2px) rotate(45deg);
+        }
+        .app_status_toggle[aria-expanded="true"]::after{
+            transform: translateY(2px) rotate(225deg);
+        }
+        .app_status_toggle:active{ background: rgba(76,198,216,.08); }
+        .app_status_toggle:focus-visible{ outline: 2px solid var(--nr-v3-cyan); outline-offset: 2px; }
+        .app_status_panel:not(.nr_status_expanded) .app_status_details{
+            display: none;
         }
         .app_status_panel{
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2,minmax(0,1fr));
             column-gap: 24px;
+            padding: 5px 14px;
         }
+        .app_status_panel.nr_status_expanded{ padding-bottom: 16px; }
         .app_status_grid{
             grid-column: 1 / -1;
+            margin-top: 6px;
         }
         .app_status_panel:not(.nr_status_has_swap) .app_status_mem_metric{
             grid-column: 1 / -1;
         }
     }
     @media (max-width: 680px){
+        .main.nr-appcenter-main{ background: var(--nr-v3-bg); }
         #app_top_menu{ padding: 0 !important; margin-bottom: 12px !important; gap: 2px; }
-        .nr_app_list_feedback{ right: 16px; bottom: 16px; }
         .nr_app_list_retry{ min-height: 44px; }
         #app_top_menu .top_menu{ min-height: 44px; }
         #app_top_menu .nr_tabs_nav{ flex-basis: 44px; width: 44px; min-height: 44px; }
@@ -17387,7 +17916,7 @@ patch_appcenter_card_polish_v3() {
         }
         .container_right .action_list_li{
             min-height: 44px;
-            padding: 0 14px;
+            padding: 0 12px;
             font-size: 13px;
             line-height: 42px;
         }
@@ -17402,57 +17931,80 @@ patch_appcenter_card_polish_v3() {
         .modal.bootstrap-dialog .bootstrap-dialog-title{
             line-height: 40px;
         }
-        .appcontainer{ gap: 11px; }
-        .container_right{ grid-template-columns: 1fr; }
-        .app_btn_box{
-            grid-template-columns: 1fr;
-            grid-template-areas:
-                "storage"
-                "actions";
-            gap: 12px;
-            padding: 12px;
+        .appcontainer{ gap: 12px; }
+        .container_right{
+            grid-template-columns: minmax(0,1fr);
+            gap: 0;
+            border: 1px solid var(--nr-v3-line-soft);
+            border-radius: var(--nr-v3-radius);
+            background: var(--nr-v3-panel-2);
         }
-        .app_btn_box .mem_track{
-            display: flex;
-            max-width: none;
+        .container_right .app_box{
+            grid-template-columns: 46px minmax(0,1fr);
+            gap: 6px 12px;
+            padding: 14px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+        .container_right .app_box + .app_box{
+            border-top: 1px solid var(--nr-v3-line);
+        }
+        .container_right .app_icon_img{
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+        }
+        .container_right .app_name{ font-size: 15px; }
+        .container_right .app_title{ min-height: 46px; }
+        .app_btn_box{
+            grid-template-columns: minmax(0,1fr);
+            grid-template-areas: "brand" "storage" "actions";
+            gap: 12px;
+            padding: 14px;
+        }
+        .nr_store_brand{ gap: 6px 9px; }
+        .nr_store_heading{ font-size: 18px; }
+        .nr_store_mark{
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
         }
         .app_btn_box .nr-storage-track.nr-has-storage-expand{
-            display: grid;
-            max-width: none;
+            gap: 14px;
         }
+        .nr-storage-available-ready .nr_storage_used{ display: none; }
+        .nr-storage-available-ready .nr_storage_available{ display: inline; }
         .app_btn_group{
             justify-content: stretch;
         }
         .app_btn_group .app_btn_class{
-            flex: 1 1 0;
+            flex: 1 1 auto;
             padding: 0 8px;
             text-align: center;
         }
         .container_left{
             flex-wrap: wrap;
-            gap: 0;
-            padding: 0 0 4px;
+            gap: 8px;
+            padding: 0;
         }
         .container_left ul{
             display: grid;
             width: 100%;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 4px;
         }
         .container_left .app_menu{
             justify-content: center;
+            padding: 0 4px;
+            gap: 4px;
             margin: 0;
         }
         .container_left .app_menu.menu_active{
             box-shadow: none;
         }
-        .app_status_panel{
-            grid-template-columns: 1fr 1fr;
-            padding: 14px;
-        }
-        .app_status_grid{
-            grid-column: 1 / -1;
-        }
+        .app_status_panel{ column-gap: 14px; }
     }
     @media (max-width: 430px){
         .app_btn_box .nr-storage-track.nr-has-storage-expand{
@@ -17463,28 +18015,23 @@ patch_appcenter_card_polish_v3() {
             padding-top: 8px;
             border-top: 1px solid rgba(128,157,184,.13);
         }
-        .container_right .app_box{
-            grid-template-columns: 50px minmax(0,1fr);
-            min-height: 140px;
-            padding: 12px;
-        }
-        .container_right .app_icon_img{
-            width: 46px;
-            height: 46px;
-            border-radius: 11px;
-        }
-        .container_right .app_name{
-            font-size: 15px;
-        }
         .container_right .action_list_li{
-            flex: 1 1 0;
-            min-width: 0;
+            min-width: 64px;
+            padding: 0 10px;
         }
-        .app_status_panel{
-            grid-template-columns: repeat(2,minmax(0,1fr));
+        .container_right .nr_action_uninstall{ min-width: 48px; }
+        .nr_store_updates:not([hidden]){
+            margin-left: auto;
+            font-size: 11px;
         }
-        .app_status_grid{
+    }
+    @media (max-width: 360px){
+        .nr_store_heading{ font-size: 16px; }
+        .container_right .app_box{ padding: 12px; column-gap: 8px; }
+        .container_right .app_title{ gap: 3px 4px; }
+        .app_status_panel .app_status_metric{
             grid-column: 1 / -1;
+            padding-top: 12px;
         }
     }
     @media (prefers-reduced-motion: reduce){
@@ -17533,6 +18080,18 @@ EOF_APPCENTER_V3_CSS
         nr_sync_toolbar_height();
         window.addEventListener("resize", nr_sync_toolbar_height);
         if(window.ResizeObserver) new window.ResizeObserver(nr_sync_toolbar_height).observe(toolbar);
+        // Follow only the fill width supplied by the existing storage view.
+        toolbar.querySelectorAll(".nr-storage-row .mem_progress_inner").forEach(function(bar){
+            var row = bar.closest(".nr-storage-row");
+            function paint(){
+                var width = bar.style.width;
+                var percent = /%$/.test(width) ? parseFloat(width) : NaN;
+                if(percent >= 80) row.setAttribute("data-usage", percent >= 90 ? "critical" : "high");
+                else row.removeAttribute("data-usage");
+            }
+            paint();
+            if(window.MutationObserver) new window.MutationObserver(paint).observe(bar, {attributeFilter:["style"]});
+        });
     }
     function nr_init_topnav_layout(){
         var main = $(".appcontainer").closest(".main")[0];
@@ -17591,27 +18150,28 @@ EOF_APPCENTER_V3_CSS
 
     // Store-only vectors: keep shared plugin image files unchanged.
     var NR_APP_FLAT_ICONS = [
-        [/openclash/, "#79aff4", '<path d="M15 33h19a8 8 0 0 0 1-16 11 11 0 0 0-21-1 9 9 0 0 0 1 17Z"/><path d="m18 24 4 4 8-9"/>'],
-        [/adguard/, "#78c9a6", '<path d="m24 8 13 5v11c0 8-6 13-13 16-7-3-13-8-13-16V13Z"/><path d="m17 24 5 5 10-11"/>'],
-        [/openvpn/, "#e6b16f", '<rect x="13" y="21" width="22" height="18" rx="4"/><path d="M17 21v-6a7 7 0 0 1 14 0v6M24 28v4"/>'],
-        [/qiyou|奇游/, "#6ac7c4", '<path d="M10 33a15 15 0 0 1 28 0M15 37h18M24 29l9-10"/><circle cx="24" cy="29" r="3"/>'],
-        [/leigod|雷神/, "#e4bb72", '<path d="m27 7-15 21h12l-3 13 16-23H25Z"/>'],
-        [/zerotier/, "#a99cdd", '<path d="m24 12 12 22H12ZM24 12v22"/><circle cx="24" cy="12" r="4"/><circle cx="12" cy="34" r="4"/><circle cx="36" cy="34" r="4"/>'],
-        [/easytier/, "#8ca6ed", '<path d="M12 14h24M12 24h17M12 34h24"/><circle cx="35" cy="24" r="3"/>'],
-        [/ddns/, "#73bdd9", '<circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="7" ry="15"/><path d="M9 24h30"/>'],
-        [/openlist|alist/, "#75c6b4", '<path d="M9 16a3 3 0 0 1 3-3h9l4 5h11a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3Z"/><path d="M16 26h16M16 31h11"/>'],
-        [/ttyd|webssh/, "#9eafc5", '<rect x="8" y="10" width="32" height="28" rx="5"/><path d="m15 19 6 5-6 5M27 29h6"/>'],
-        [/docker/, "#77b6e4", '<path d="M8 26h32c-2 8-7 12-16 12S10 34 8 26Z"/><path d="M14 26v-7h7v7M21 26V12h7v14M28 26v-7h7v7M21 19h7"/>']
+        [/^(?:luci-app-)?uu(?:plugin|booster|accelerator)?$/, "#e8a51d", '<path d="M17 24C22 13 30 9 40 8c-1 10-5 18-16 23zM17 24l-8-1 6-6 7-1M24 31l1 8 6-6 1-7M14 30l-5 5M18 34l-5 5"/><circle cx="30" cy="18" r="3.5"/>'],
+        [/openclash/, "#347df1", '<path d="M15 33h19a8 8 0 0 0 1-16 11 11 0 0 0-21-1 9 9 0 0 0 1 17Z"/><path d="m18 24 4 4 8-9"/>'],
+        [/adguard/, "#13a877", '<path d="m24 8 13 5v11c0 8-6 13-13 16-7-3-13-8-13-16V13Z"/><path d="m17 24 5 5 10-11"/>'],
+        [/openvpn/, "#f18b33", '<rect x="13" y="21" width="22" height="18" rx="4"/><path d="M17 21v-6a7 7 0 0 1 14 0v6M24 28v4"/>'],
+        [/qiyou|奇游/, "#12aaba", '<path d="M10 33a15 15 0 0 1 28 0M15 37h18M24 29l9-10"/><circle cx="24" cy="29" r="3"/>'],
+        [/leigod|雷神/, "#eb9a21", '<path d="m27 7-15 21h12l-3 13 16-23H25Z"/>'],
+        [/zerotier/, "#8658df", '<path d="m24 12 12 22H12ZM24 12v22"/><circle cx="24" cy="12" r="4"/><circle cx="12" cy="34" r="4"/><circle cx="36" cy="34" r="4"/>'],
+        [/easytier/, "#576bf3", '<path d="M12 14h24M12 24h17M12 34h24"/><circle cx="35" cy="24" r="3"/>'],
+        [/ddns/, "#1493cf", '<circle cx="24" cy="24" r="15"/><ellipse cx="24" cy="24" rx="7" ry="15"/><path d="M9 24h30"/>'],
+        [/openlist|alist/, "#15ac97", '<path d="M9 16a3 3 0 0 1 3-3h9l4 5h11a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3Z"/><path d="M16 26h16M16 31h11"/>'],
+        [/ttyd|webssh/, "#586c8c", '<rect x="8" y="10" width="32" height="28" rx="5"/><path d="m15 19 6 5-6 5M27 29h6"/>'],
+        [/docker/, "#1889e7", '<path d="M8 26h32c-2 8-7 12-16 12S10 34 8 26Z"/><path d="M14 26v-7h7v7M21 26V12h7v14M28 26v-7h7v7M21 19h7"/>']
     ];
     function nr_appcenter_icon(name, icon, small){
         var key = String(name || "").toLowerCase();
+        if(/^(?:网易)?uu(?:游戏|主机)?加速器$/i.test((NR_APP_DISPLAY_NAMES[key] || key).replace(/\s+/g, ""))) key = "uu";
         var className = small ? "nr_top_icon" : "app_icon_img";
         for(var i = 0; i < NR_APP_FLAT_ICONS.length; i++){
             var item = NR_APP_FLAT_ICONS[i];
             if(!item[0].test(key)) continue;
-            return '<svg class="'+className+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+
-                '<rect x="1" y="1" width="46" height="46" rx="11" fill="'+item[1]+'" fill-opacity=".08"/>'+
-                '<g fill="none" stroke="'+item[1]+'" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+item[2]+'</g></svg>';
+            return '<svg class="'+className+'" style="--nr-icon:'+item[1]+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+
+                '<g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+item[2]+'</g></svg>';
         }
         return '<img class="'+className+'" src="/luci-static/nradio/images/icon/'+nr_escape_html(icon || "app_default.png")+
             '?v='+encodeURIComponent(NR_APP_ICON_CACHE_TAG)+'" alt="" onerror="'+
@@ -17669,8 +18229,7 @@ EOF_APPCENTER_V3_CSS
         options.closeByBackdrop = false;
         options.buttons = (options.buttons || []).filter(function(button){
             var classes = " "+(button.cssClass || "")+" ";
-            return classes.indexOf(" btn-nradio-cancel ") < 0 &&
-                !(classes.indexOf(" btn-nradio-apply ") >= 0 && classes.indexOf(" hide ") >= 0);
+            return !(classes.indexOf(" btn-nradio-apply ") >= 0 && classes.indexOf(" hide ") >= 0);
         });
         var shown = options.onshown;
         options.onshown = function(dialog){
@@ -17679,16 +18238,19 @@ EOF_APPCENTER_V3_CSS
         };
         return BootstrapDialog.show(options);
     }
-    function nr_store_confirm(msg, title){
+    function nr_store_confirm(msg, title, action){
         return nr_store_dialog({
             title:title,
             message:'<div class="nr_store_confirm">'+msg.message+'</div>',
             onhide:msg.onhide,
-            buttons:[{label:msg.confirm, cssClass:"btn-primary", action:function(dialog){
-                dialog.setButtons([]);
-                nr_sync_store_dialog(dialog);
-                msg.callback();
-            }}]
+            buttons:[
+                {label:msg.cancel || "取消", cssClass:"btn-default", action:function(dialog){ dialog.close(); }},
+                {label:action === "uninstall" ? "确认卸载" : msg.confirm, cssClass:"btn-primary", action:function(dialog){
+                    dialog.setButtons([]);
+                    nr_sync_store_dialog(dialog);
+                    msg.callback();
+                }}
+            ]
         });
     }
     function nr_store_uninstall_finish(dialog, ok, message){
@@ -17852,21 +18414,16 @@ EOF_APPCENTER_V3_CSS
 
     var NR_APP_LIST_BUSY = false;
     var NR_APP_LIST_PENDING = false;
-    var NR_APP_LIST_FEEDBACK_TIMER = null;
+    var NR_APP_LIST_HAS_DATA = false;
     function nr_list_feedback(state){
         var box = $("#nr_app_list_feedback");
         if(!box.length) return;
-        if(NR_APP_LIST_FEEDBACK_TIMER) window.clearTimeout(NR_APP_LIST_FEEDBACK_TIMER);
-        var message = state === "busy" ? "应用列表刷新中" : state === "error" ?
-            "列表刷新失败，当前显示上次结果" : "应用列表已更新";
-        box.prop("hidden", false).toggleClass("nr_app_list_error", state === "error");
-        box.find(".nr_app_list_message").text(message).attr("title", message);
+        var message = state === "busy" ? (NR_APP_LIST_HAS_DATA ? "正在刷新应用列表" : "正在读取应用列表") :
+            state === "error" ? (NR_APP_LIST_HAS_DATA ? "刷新失败，已保留上次的应用列表" : "暂时无法读取应用列表") : "";
+        box.prop("hidden", state === "ok").toggleClass("nr_app_list_error", state === "error");
+        box.find(".nr_app_list_message").text(message);
         box.find(".nr_app_list_retry").prop("hidden", state !== "error");
         nr_sync_toolbar_height();
-        if(state === "ok") NR_APP_LIST_FEEDBACK_TIMER = window.setTimeout(function(){
-            box.prop("hidden", true);
-            nr_sync_toolbar_height();
-        }, 2500);
     }
     function nr_refresh_app_list(){
         if(NR_APP_LIST_BUSY){ NR_APP_LIST_PENDING = true; return; }
@@ -17883,7 +18440,7 @@ EOF_APPCENTER_V3_CSS
                     nr_list_feedback("error");
                     return;
                 }
-                try { show_app_data(response); nr_list_feedback("ok"); }
+                try { show_app_data(response); NR_APP_LIST_HAS_DATA = true; nr_list_feedback("ok"); }
                 catch(e){ nr_list_feedback("error"); }
             },
             error: function(){ nr_list_feedback("error"); },
@@ -17899,6 +18456,7 @@ EOF_APPCENTER_V3_CSS
     var NR_APP_STATUS_TIMER = null;
     var NR_APP_STATUS_INTERVAL = 5000;
     var NR_APP_STATUS_STATE = "waiting";
+    var NR_APP_STATUS_EXPANDED = false;
 
     function nr_status_feedback(state){
         if(state === "busy" && NR_APP_STATUS_LAST) return;
@@ -17920,6 +18478,11 @@ EOF_APPCENTER_V3_CSS
     }
 
     function nr_build_status_panel(data){
+        function metricIcon(kind, path){
+            return '<svg class="nr_metric_'+kind+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" '+
+                'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+
+                '<path d="'+path+'"/></svg>';
+        }
         var installed = 0, opened = 0, all = 0;
         if(data && data.result && data.result.applist){
             $.each(data.result.applist, function(index, db){
@@ -17930,17 +18493,26 @@ EOF_APPCENTER_V3_CSS
         }
         return ''+
         '<aside class="app_status_panel" aria-label="系统状态">'+
-        '  <div id="nr_app_status_head" class="app_status_head"><span>系统状态</span><em class="app_status_time" role="status">等待读取</em></div>'+
+        '  <div id="nr_app_status_head" class="app_status_head"><span>系统状态</span><em class="app_status_time" role="status">等待读取</em><button type="button" class="app_status_toggle" aria-label="系统状态详情" aria-controls="nr_app_status_details" aria-expanded="'+NR_APP_STATUS_EXPANDED+'"></button></div>'+
+        '  <div class="app_status_details" id="nr_app_status_details">'+
         '  <div class="app_status_grid">'+
         '    <div class="app_status_tile"><strong>'+installed+'</strong><span>已安装</span></div>'+
         '    <div class="app_status_tile" title="已打开的应用页面"><strong>'+opened+'</strong><span>已打开</span></div>'+
         '    <div class="app_status_tile"><strong>'+all+'</strong><span>应用总数</span></div>'+
         '  </div>'+
-        '  <div class="app_status_metric"><div class="app_status_metric_row"><span>设备最高温度</span><strong class="app_status_temp">--</strong></div><div class="app_status_bar"><span class="app_status_temp_bar"></span></div></div>'+
-        '  <div class="app_status_metric"><div class="app_status_metric_row"><span>CPU 使用率</span><strong class="app_status_cpu">采样中</strong></div><div class="app_status_bar"><span class="app_status_cpu_bar"></span></div></div>'+
-        '  <div class="app_status_metric app_status_mem_metric"><div class="app_status_metric_row"><span>内存占用</span><strong class="app_status_mem">--</strong></div><small class="app_status_metric_detail app_status_mem_detail">-- / --</small><div class="app_status_bar"><span class="app_status_mem_bar"></span></div></div>'+
-        '  <div class="app_status_metric app_status_swap_metric" style="display:none"><div class="app_status_metric_row"><span>Swap 虚拟内存</span><strong class="app_status_swap">--</strong></div><small class="app_status_metric_detail app_status_swap_detail" hidden></small><div class="app_status_bar"><span class="app_status_swap_bar"></span></div></div>'+
-        '</aside>';
+        '  <div class="app_status_metric"><div class="app_status_metric_row"><div class="nr_metric_label">'+
+            metricIcon("temp", "M9 13.5V5a3 3 0 0 1 6 0v8.5a5 5 0 1 1-6 0ZM12 9v8m0-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2M18 6h2m-2 4h2")+
+            '<span>设备最高温度</span></div><strong class="app_status_temp">--</strong></div><div class="app_status_bar"><span class="app_status_temp_bar"></span></div></div>'+
+        '  <div class="app_status_metric"><div class="app_status_metric_row"><div class="nr_metric_label">'+
+            metricIcon("cpu", "M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3")+
+            '<span>CPU 使用率</span></div><strong class="app_status_cpu">采样中</strong></div><div class="app_status_bar"><span class="app_status_cpu_bar"></span></div></div>'+
+        '  <div class="app_status_metric app_status_mem_metric"><div class="app_status_metric_row"><div class="nr_metric_label">'+
+            metricIcon("mem", "M4 5h16a2 2 0 0 1 2 2v9H2V7a2 2 0 0 1 2-2ZM6 9v3m4-3v3m4-3v3m4-3v3M5 16v3m5-3v3m4-3v3m5-3v3")+
+            '<span>内存占用</span></div><strong class="app_status_mem">--</strong></div><small class="app_status_metric_detail app_status_mem_detail">-- / --</small><div class="app_status_bar"><span class="app_status_mem_bar"></span></div></div>'+
+        '  <div class="app_status_metric app_status_swap_metric" style="display:none"><div class="app_status_metric_row"><div class="nr_metric_label">'+
+            metricIcon("swap", "M3 8h17l-4-4m4 4-4 4M21 16H4l4 4m-4-4 4-4")+
+            '<span>Swap 虚拟内存</span></div><strong class="app_status_swap">--</strong></div><small class="app_status_metric_detail app_status_swap_detail" hidden></small><div class="app_status_bar"><span class="app_status_swap_bar"></span></div></div>'+
+        '  </div></aside>';
     }
 
     function nr_render_status_panel(data){
@@ -17949,6 +18521,7 @@ EOF_APPCENTER_V3_CSS
         if(!mount.length) mount = $('<div id="app_status_mount"></div>').appendTo(container);
         else if(mount.parent()[0] !== container[0]) mount.appendTo(container);
         mount.html(nr_build_status_panel(data));
+        mount.find(".app_status_panel").toggleClass("nr_status_expanded", NR_APP_STATUS_EXPANDED);
         if(NR_APP_STATUS_LAST) nr_update_status_panel(NR_APP_STATUS_LAST, true);
         nr_status_feedback(NR_APP_STATUS_STATE);
     }
@@ -18020,12 +18593,15 @@ EOF_APPCENTER_V3_CSS
     function nr_update_menu_counts(data){
         var installed = 0;
         var all = 0;
+        var updates = 0;
         if(data && data.result && data.result.applist){
             $.each(data.result.applist, function(index, db){
                 all++;
                 if(db.status == APP_STATUS_APP_INSTALLED || db.status == APP_STATUS_APP_UPDATEED) installed++;
+                if(db.status == APP_STATUS_APP_UPDATEED) updates++;
             });
         }
+        $(".nr_store_updates").text(updates ? updates+" 个可更新" : "").prop("hidden", !updates);
         var menus = $(".container_left .app_menu");
         menus.find(".nr_menu_count").remove();
         menus.eq(0).append('<span class="nr_menu_count">'+installed+'</span>');
@@ -18075,7 +18651,7 @@ EOF_APPCENTER_V3_CSS
                 if(db.name === active_name) active_index = index;
                 top_menu_ht += '<div class="top_menu_inner" data-app-name="'+nr_escape_html(db.name)+'"><span class="top_menu" role="button" tabindex="0" data-index="'+index+'" title="'+nr_escape_html(display_name)+'" onclick="'+nr_escape_html("callback("+JSON.stringify(String(index))+","+JSON.stringify(open_route)+")")+'">'+nr_appcenter_icon(db.name, icon_name, true)+'<span class="nr_top_name">'+nr_escape_html(display_name)+'</span></span><button type="button" aria-label="'+nr_escape_html("关闭 "+display_name)+'" title="'+nr_escape_html("关闭 "+display_name)+'" onclick="'+nr_escape_html("app_action("+JSON.stringify(db.name)+",\"close\")")+'" class="top_menu_inner_icon">×</button></div>';
                 open_ht = '<li class="action_list_li nr_action_open" role="button" tabindex="0" onclick="callback(\''+index+'\',\''+open_route+'\')"><%:AppOpen%></li>';
-                open_badge = '<span class="app_open_badge">页面已打开</span>';
+                open_badge = '<span class="app_open_badge" role="img" aria-label="页面已打开" title="页面已打开"></span>';
             }
             if(db.has_luci != 1) open_ht = '';
             if(db.status == APP_STATUS_APP_NEW){
@@ -18123,6 +18699,11 @@ EOF_APPCENTER_V3_CSS
     }
 
     $(document).on("click", "#nr_app_list_feedback .nr_app_list_retry", nr_refresh_app_list);
+    $(document).on("click", ".app_status_toggle", function(){
+        NR_APP_STATUS_EXPANDED = !NR_APP_STATUS_EXPANDED;
+        $(this).attr("aria-expanded", String(NR_APP_STATUS_EXPANDED))
+            .closest(".app_status_panel").toggleClass("nr_status_expanded", NR_APP_STATUS_EXPANDED);
+    });
     $(document).on("click", ".nr_browse_apps", function(){
         var all_menu = $(".container_left .app_menu").eq(1);
         all_menu.trigger("click").focus();
@@ -18210,7 +18791,8 @@ local storage_markup = [[        <div class="mem_track nr-storage-track">
             <div class="nr-storage-row nr-storage-system-row">
                 <div class="mem_header">
                     <span>系统空间</span>
-                    <span id="memory_detail">-- / --</span>
+                    <span id="memory_detail" class="nr_storage_used">-- / --</span>
+                    <span class="nr_storage_available"></span>
                 </div>
                 <div class="mem_progress">
                     <div class="mem_progress_inner" id="memory_progress_inner"></div>
@@ -18219,12 +18801,21 @@ local storage_markup = [[        <div class="mem_track nr-storage-track">
             <div class="nr-storage-row nr-storage-expand-row" id="storage_expand_memory_row">
                 <div class="mem_header">
                     <span>存储扩展</span>
-                    <span id="storage_expand_memory_detail">-- / --</span>
+                    <span id="storage_expand_memory_detail" class="nr_storage_used">-- / --</span>
+                    <span class="nr_storage_available"></span>
                 </div>
                 <div class="mem_progress">
                     <div class="mem_progress_inner" id="storage_expand_memory_progress_inner"></div>
                 </div>
             </div>
+        </div>
+        <div class="nr_store_brand">
+            <svg class="nr_store_mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M10 16h28l2 21a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="currentColor" fill-opacity=".16"/>
+                <path d="M17 19v-6a7 7 0 0 1 14 0v6M18 34V23l12 11V23"/>
+            </svg>
+            <div class="nr_store_heading" role="heading" aria-level="2"><span>NRadio</span>应用商店</div>
+            <span class="nr_store_updates" hidden></span>
         </div>
 ]]
 html = html:sub(1, storage_pos - 1) .. storage_markup .. html:sub(toolbar_pos)
@@ -18244,12 +18835,12 @@ local row_start = assert(html:find("    var APPTableRow = ''+", 1, true), "APPTa
 local error_start = assert(html:find("    var APPErrorRow = ''+", row_start, true), "APPErrorRow start not found")
 local row = [[    var APPTableRow = ''+
     '<div class="app_box app_item{{index}}" data-status="{{status}}">'+
-        '    <div class="app_icon">{{icon_markup}}</div>'+
+        '    <div class="app_icon">{{icon_markup}}{{open_badge}}</div>'+
         '    <div class="app_info">'+
         '        <div class="app_title">'+
         '            <div class="app_name" title="{{display_name}}" data-nr-text="{{display_name}}">{{display_name}}</div>'+
         '            <div class="app_version" title="{{version}}" data-nr-text="{{display_version}}">{{display_version}}</div>'+
-        '            <div class="app_meta_row"><span class="app_state_badge app_state_{{status}}">{{status_label}}</span>{{open_badge}}</div>'+
+        '            <div class="app_meta_row"><span class="app_state_badge app_state_{{status}}">{{status_label}}</span></div>'+
         '        </div>'+
         '    </div>'+
         '    <div class="app_des" title="{{des}}" data-nr-text="{{des}}">{{des}}</div>'+
@@ -18294,11 +18885,17 @@ polish_function("app_action", {
     {"message: loading_htm", "message: nr_appcenter_loading(action, app_name)"},
     {"dialogDeal.setMessage(loading_htm);", "dialogDeal.setTitle(nr_escape_html(nr_operation_title(action, app_name))); dialogDeal.setMessage(nr_appcenter_loading(action, app_name));"},
     {"title: '',", "title: nr_escape_html(nr_operation_title(action, app_name)),"},
-    {"dialogDeal = confirm_box(msg);", "dialogDeal = nr_store_confirm(msg, nr_escape_html(nr_operation_title(action, app_name)));"}
+    {"dialogDeal = confirm_box(msg);", "dialogDeal = nr_store_confirm(msg, nr_escape_html(nr_operation_title(action, app_name)), action);"}
 })
 polish_function("nradio_plugin_uninstall_action", {
-    {"dialogDeal = confirm_box(msg);", 'dialogDeal = nr_store_confirm(msg, nr_escape_html(nr_operation_title("uninstall", app_name)));'}
+    {"dialogDeal = confirm_box(msg);", 'dialogDeal = nr_store_confirm(msg, nr_escape_html(nr_operation_title("uninstall", app_name)), "uninstall");'}
 })
+if html:find("    function show_extend_tip_dialog(", 1, true) then
+    polish_function("show_extend_tip_dialog", {
+        {"label: '<%: No %>',", 'label: "取消",'},
+        {"label: '<%: APPInitTF %>',", 'label: "去存储管理",'}
+    })
+end
 local uninstall_start = assert(html:find("    function nradio_plugin_uninstall_finish(", 1, true), "uninstall result start not found")
 local uninstall_end = assert(html:find("\n    function ", uninstall_start + 5, true), "uninstall result end not found")
 html = html:sub(1, uninstall_start - 1) .. "    function nradio_plugin_uninstall_finish(dialogDeal, ok, msg){ nr_store_uninstall_finish(dialogDeal, ok, msg); }\n" .. html:sub(uninstall_end)
@@ -18520,14 +19117,14 @@ restore_appcenter_original() {
     fi
 
     log_stage 1 4 "检查 NRadio 应用商店原厂还原环境"
-    require_nradio_oem_appcenter
+    [ -s "/rom$TPL" ] && [ -s "/rom$APPCENTER_CONTROLLER" ] || die "当前固件缺少原厂应用商店模板或控制器"
 
     log_stage 2 4 "直接回写原厂应用商店文件"
     write_original_appcenter_template
     write_original_appcenter_controller
 
     log_stage 3 4 "刷新 LuCI 与应用商店缓存"
-    refresh_luci_appcenter
+    refresh_luci_appcenter keep-infocd
     rm -f /usr/libexec/nradio-ai-compat.sh 2>/dev/null || true
     /etc/init.d/uhttpd reload >/dev/null 2>&1 || true
 
@@ -18601,12 +19198,13 @@ luci_route_login_required() {
 verify_luci_route() {
     route="$1"
     expect="$2"
+    mkdir -p "$WORKDIR" || return 1
     out="$WORKDIR/verify.$(echo "$route" | tr '/.' '__').html"
     code=''
     route_probe_attempt=1
 
     while [ "$route_probe_attempt" -le 3 ]; do
-        code="$(curl -m 8 -s -D "$out.headers" -o "$out" -w '%{http_code}' "http://127.0.0.1/cgi-bin/luci/$route" 2>/dev/null || true)"
+        code="$(curl --noproxy '*' -m 8 -s -D "$out.headers" -o "$out" -w '%{http_code}' "http://127.0.0.1/cgi-bin/luci/$route" 2>/dev/null || true)"
         case "$code" in
             200|302|403)
                 break
@@ -18639,7 +19237,7 @@ verify_luci_route() {
 
     if [ "$code" = '403' ]; then
         if luci_route_login_required "$out.headers" "$out"; then
-            log "提示: $expect LuCI 需要登录 (HTTP 403): $route"
+            [ "$expect" = 'AdGuardHome' ] || log "提示: $expect LuCI 需要登录 (HTTP 403): $route"
         else
             log "警告: $expect LuCI 访问被拒绝 (HTTP 403): $route；继续安装，网页访问尚未验收"
         fi
@@ -18665,8 +19263,7 @@ verify_template_marker() {
 }
 
 get_installed_package_version() {
-    pkg_name="$1"
-    opkg status "$pkg_name" 2>/dev/null | awk -F': ' '/^Version: /{print $2; exit}'
+    installed_package_field "$1" version
 }
 
 delete_iptables_rule_loop() {
@@ -18778,6 +19375,10 @@ cleanup_saved_openvpn_runtime_state() {
 
 is_adguardhome_luci_ready() {
     current_adg_ver="$(get_installed_package_version luci-app-adguardhome 2>/dev/null || true)"
+    if uses_apk; then
+        [ "$(installed_package_field luci-app-adguardhome origin)" = nradio/luci-app-adguardhome ] || return 1
+    fi
+    if uses_apk; then current_adg_ver="$(printf '%s' "$current_adg_ver" | sed 's/-r\([0-9]*\)$/-\1/')"; fi
     [ "$current_adg_ver" = "$ADGUARDHOME_VERSION" ] || return 1
 
     for needed in \
@@ -20062,6 +20663,7 @@ unified_detect_model_name() {
 }
 
 unified_detect_arch_name() {
+    if uses_apk; then get_primary_arch; return; fi
     arch_name="$(opkg print-architecture 2>/dev/null | awk '$1 == "arch" && $2 != "all" { print $2; exit }' || true)"
     [ -n "$arch_name" ] || arch_name="$(uname -m 2>/dev/null || true)"
     printf '%s\n' "${arch_name:-未知}"
@@ -22618,7 +23220,9 @@ run_unified_install_preflight_check() {
     selfcheck_print_header "安装前一键预检"
     log "环境:   机型=${detected_model:-未知} 架构=${target_arch:-未知}"
 
-    for tool_name in uci opkg curl tar awk df; do
+    local package_tool=opkg
+    uses_apk && package_tool=apk
+    for tool_name in uci "$package_tool" curl tar awk df; do
         unified_preflight_check_tool "$tool_name"
     done
 
@@ -22724,9 +23328,13 @@ run_unified_install_failure_stage_summary() {
     UNIFIED_LAST_FAILED_LINE=''
 
     selfcheck_print_header "安装失败阶段"
-    unified_install_stage_check "opkg update" "$WORKDIR/nradio-plugin-opkg.update.log"
-    unified_install_stage_check "opkg 依赖" "$WORKDIR/nradio-plugin-opkg.install.log"
-    unified_install_stage_check "通用 ipk" "$WORKDIR/nradio-plugin-ipk.install.log"
+    if uses_apk; then
+        [ ! -s /var/log/apk.log ] || unified_install_stage_check "APK 安装" /var/log/apk.log
+    else
+        unified_install_stage_check "opkg update" "$WORKDIR/nradio-plugin-opkg.update.log"
+        unified_install_stage_check "opkg 依赖" "$WORKDIR/nradio-plugin-opkg.install.log"
+        unified_install_stage_check "通用 ipk" "$WORKDIR/nradio-plugin-ipk.install.log"
+    fi
     unified_install_stage_check "$OPENCLASH_DISPLAY_NAME 安装" "$WORKDIR/openclash-install.log"
 
     if [ -n "$UNIFIED_LAST_FAILED_STAGE" ]; then
@@ -22793,9 +23401,13 @@ run_unified_install_log_summary() {
 
     selfcheck_print_header "安装日志摘要"
     unified_install_log_summary_one "$OPENCLASH_DISPLAY_NAME 安装" "$WORKDIR/openclash-install.log"
-    unified_install_log_summary_one "opkg update" "$WORKDIR/nradio-plugin-opkg.update.log"
-    unified_install_log_summary_one "opkg 依赖安装" "$WORKDIR/nradio-plugin-opkg.install.log"
-    unified_install_log_summary_one "通用 ipk 安装" "$WORKDIR/nradio-plugin-ipk.install.log"
+    if uses_apk; then
+        [ ! -s /var/log/apk.log ] || unified_install_log_summary_one "APK 包事务" /var/log/apk.log
+    else
+        unified_install_log_summary_one "opkg update" "$WORKDIR/nradio-plugin-opkg.update.log"
+        unified_install_log_summary_one "opkg 依赖安装" "$WORKDIR/nradio-plugin-opkg.install.log"
+        unified_install_log_summary_one "通用 ipk 安装" "$WORKDIR/nradio-plugin-ipk.install.log"
+    fi
 
     if [ "$UNIFIED_INSTALL_LOG_WARNINGS" -gt 0 ]; then
         set_last_selfcheck_status WARN 0 "$UNIFIED_INSTALL_LOG_WARNINGS"
@@ -22811,6 +23423,15 @@ unified_opkg_hakimi_warn() {
 
 unified_opkg_hakimi_package_check() {
     package_name="$1"
+    if uses_apk; then
+        if package_installed "$package_name"; then
+            log "依赖: $package_name 已装 $(get_installed_package_version "$package_name")"
+        else
+            candidate="$(apk query --from repositories --fields version "$package_name" 2>/dev/null)"
+            [ -n "$candidate" ] && log "依赖: $package_name 可安装 $candidate" || unified_opkg_hakimi_warn "依赖: $package_name 缺少 APK 候选版"
+        fi
+        return 0
+    fi
 
     if opkg status "$package_name" 2>/dev/null | grep -q '^Status: .* installed'; then
         log "依赖:   $package_name = 已安装"
@@ -22832,6 +23453,10 @@ unified_opkg_hakimi_package_check() {
 run_unified_opkg_openclash_readiness_check() {
     UNIFIED_OPKG_HAKIMI_WARNINGS=0
 
+    if uses_apk; then
+        selfcheck_print_header "APK 与 $OPENCLASH_DISPLAY_NAME 安装就绪"
+        log "$(apk --version) / $(get_primary_arch) / kernel $(get_installed_package_version kernel)"
+    else
     selfcheck_print_header "opkg 与 $OPENCLASH_DISPLAY_NAME 安装就绪"
 
     if command -v opkg >/dev/null 2>&1; then
@@ -22881,6 +23506,7 @@ run_unified_opkg_openclash_readiness_check() {
         log "opkg库: status 读取 = 正常"
     else
         unified_opkg_hakimi_warn "opkg库: status 读取 = 异常"
+    fi
     fi
 
     for package_name in dnsmasq-full bash curl ca-bundle ip-full ruby ruby-yaml kmod-tun unzip; do
@@ -22960,6 +23586,17 @@ unified_feed_index_candidate_state() {
 
 run_unified_feed_index_health_check() {
     UNIFIED_FEED_INDEX_WARNINGS=0
+    if uses_apk; then
+        local index_state
+        selfcheck_print_header "APK 固件源与候选包"
+        index_state="$(apk query --from repositories --fields name,version curl 2>&1)" || index_state=""
+        if printf '%s\n' "$index_state" | grep -q '^Version: '; then
+            log "$index_state"; set_last_selfcheck_status PASS 0 0
+        else
+            log "APK 本地索引未提供 curl 候选版本"; set_last_selfcheck_status WARN 0 1
+        fi
+        return 0
+    fi
     selfcheck_print_header "opkg feed 明文索引体检"
 
     if [ ! -f "$FEEDS" ]; then
@@ -24172,9 +24809,7 @@ openclash_dependency_packages() {
 }
 
 openclash_package_installed() {
-    pkg_name="$1"
-    command -v opkg >/dev/null 2>&1 || return 1
-    opkg status "$pkg_name" 2>/dev/null | grep -q '^Status: .* installed'
+    package_installed "$1"
 }
 
 openclash_dependency_status() {
@@ -24336,16 +24971,20 @@ run_openclash_dependency_repair_check() {
     openclash_report_storage_location "$OPENCLASH_DISPLAY_NAME 核心目录" /etc/openclash/core
 
     missing_pkgs=""
-    if command -v opkg >/dev/null 2>&1; then
+    if uses_apk; then
+        log "包管理: APK $(get_primary_arch)"
+    elif command -v opkg >/dev/null 2>&1; then
         log "工具:   opkg = 可用"
     else
         log "工具:   opkg = 缺失"
     fi
 
-    if [ -e "$OPKG_LOCK_FILE" ]; then
-        log "opkg锁: $OPKG_LOCK_FILE = 存在，安装依赖前请确认没有其它安装任务"
-    else
-        log "opkg锁: $OPKG_LOCK_FILE = 未占用"
+    if ! uses_apk; then
+        if [ -e "$OPKG_LOCK_FILE" ]; then
+            log "opkg锁: $OPKG_LOCK_FILE = 存在，安装依赖前请确认没有其它安装任务"
+        else
+            log "opkg锁: $OPKG_LOCK_FILE = 未占用"
+        fi
     fi
 
     for package_name in $(openclash_dependency_packages); do
@@ -24363,7 +25002,7 @@ run_openclash_dependency_repair_check() {
     if [ -n "$missing_pkgs" ]; then
         if confirm_default_yes "检测到 $OPENCLASH_DISPLAY_NAME 依赖缺失:${missing_pkgs}，是否现在更新软件源并安装？"; then
             require_c2000max_storage_ready
-            ensure_opkg_update || die "opkg update 失败，已停止依赖修复"
+            ensure_opkg_update || die "$NRADIO_PACKAGE_FORMAT 索引更新失败，已停止依赖修复"
             ensure_packages $missing_pkgs || die "$OPENCLASH_DISPLAY_NAME 依赖修复失败，仍有软件包缺失"
             repair_changed=1
         else
@@ -24372,7 +25011,7 @@ run_openclash_dependency_repair_check() {
     fi
 
     if openclash_package_installed luci-app-openclash; then
-        oc_ver="$(opkg status luci-app-openclash 2>/dev/null | awk -F': ' '/^Version: /{print $2; exit}' || true)"
+        oc_ver="$(get_installed_package_version luci-app-openclash)"
         log "插件:   luci-app-openclash = 已安装 ${oc_ver:-unknown}"
     else
         log "插件:   luci-app-openclash = 未安装；如需安装本体，请使用 1 > 2"
@@ -26476,7 +27115,145 @@ cleanup_c8_luci_compat_pollution() {
     return 0
 }
 
+openclash_start_file_valid() {
+    local min_size=10240
+    case "$2" in ASN.mmdb|Model.bin) min_size=1048576 ;; esac
+    openclash_file_min_size "$1" "$min_size" || return 1
+    ! head -c 512 "$1" | grep -qiE '<!doctype|<html|<head|<body'
+}
+
+openclash_fetch_start_file() {
+    local name="$1" output="$2" key file bases urls custom source expected actual
+    local checksums="$WORKDIR/openclash/$name.sha256sum"
+    case "$name" in
+        GeoIP.dat|GeoSite.dat)
+            if [ "$name" = GeoIP.dat ]; then key=geoip_custom_url; file=geoip.dat
+            else key=geosite_custom_url; file=geosite.dat; fi
+            bases="https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release https://gh-proxy.com/https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release https://cdn.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release https://fastly.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release"
+            urls="$(build_urls_from_base_list "$file" "$bases")"
+            ;;
+        ASN.mmdb)
+            key=geoasn_custom_url
+            urls="$(build_urls_from_base_list GeoLite2-ASN.mmdb "$OPENCLASH_GEOASN_MIRRORS")"
+            ;;
+        Model.bin)
+            key=lgbm_custom_url
+            urls="$OPENCLASH_MODEL_URLS"
+            ;;
+        *) return 1 ;;
+    esac
+    custom="$(uci -q get "openclash.config.$key" 2>/dev/null || true)"
+    case "$custom" in http://*|https://*) ;; *) custom='' ;; esac
+    set -- "$custom"
+    for source in $urls; do
+        [ "$source" = "$custom" ] || set -- "$@" "$source"
+    done
+    for source in "$@"; do
+        [ -n "$source" ] || continue
+        log "补齐:   $name ← $(extract_url_host "$source")"
+        if ! download_from_urls "$output" --http-ranked "$source" || ! openclash_start_file_valid "$output" "$name"; then
+            log "提示: $name 下载未完成或内容异常，尝试下一来源"
+            continue
+        fi
+        case "$source" in
+            */Loyalsoldier/v2ray-rules-dat*/geoip.dat|*/Loyalsoldier/v2ray-rules-dat*/geosite.dat)
+                download_from_urls "$checksums" --http-ranked "$source.sha256sum" || continue
+                expected="$(awk 'NR==1 {print $1}' "$checksums")"
+                actual="$(sha256sum "$output" | awk '{print $1}')"
+                if [ -z "$actual" ] || [ "$expected" != "$actual" ]; then
+                    log "提示: $name 与同源 SHA256 不一致，尝试下一来源"
+                    continue
+                fi
+                log "校验:   $name SHA256 $actual"
+                ;;
+        esac
+        return 0
+    done
+    return 1
+}
+
+openclash_prepare_start_files() {
+    local name target path candidate source staged small missing=''
+    small="$(uci -q get openclash.config.small_flash_memory 2>/dev/null || true)"
+    for name in GeoIP.dat GeoSite.dat ASN.mmdb Model.bin; do
+        target="/etc/openclash/$name"
+        [ "$small" != 1 ] || target="/tmp/etc/openclash/$name"
+        if openclash_start_file_valid "$target" "$name"; then
+            log "复用:   $target"
+            continue
+        fi
+        # Follow the plugin's existing links, including storage expansion.
+        path="$(openclash_resolve_storage_path "$target")"
+        openclash_ensure_storage_dir "${path%/*}" "$name 目录"
+        case "$name" in
+            GeoIP.dat) candidate=/etc/openclash/geoip.dat ;;
+            GeoSite.dat) candidate=/etc/openclash/geosite.dat ;;
+            ASN.mmdb) candidate=/etc/openclash/GeoLite2-ASN.mmdb ;;
+            Model.bin) candidate="$(openclash_find_model_source_candidate || true)" ;;
+        esac
+        source=''
+        for candidate in "/etc/openclash/$name" "/tmp/etc/openclash/$name" "$candidate"; do
+            if openclash_start_file_valid "$candidate" "$name"; then
+                source="$candidate"
+                break
+            fi
+        done
+        if [ -z "$source" ]; then
+            source="$WORKDIR/openclash/$name"
+            if ! openclash_fetch_start_file "$name" "$source"; then
+                missing="$missing $name"
+                continue
+            fi
+        fi
+        staged="$(mktemp "$path.new.XXXXXX")" || return 1
+        if ! cp "$source" "$staged" || ! cmp -s "$source" "$staged" ||
+           ! chmod 644 "$staged" || ! mv -f "$staged" "$path"; then
+            rm -f "$staged"
+            log "错误: 无法完整写入 $path"
+            return 1
+        fi
+        log "就绪:   $target ($(get_file_size_bytes "$target") bytes)"
+    done
+    [ -z "$missing" ] || { log "未补齐:$missing"; return 1; }
+}
+
+openclash_start_after_prepare() {
+    local selected port previous_start current_start wait_count=0 has_start_log=0
+    selected="$(uci -q get openclash.config.config_path 2>/dev/null || true)"
+    if [ -z "$selected" ] || [ ! -s "$selected" ]; then
+        log "提示: 尚未选中有效配置，导入并选择配置后再启动 $OPENCLASH_DISPLAY_NAME"
+        return 0
+    fi
+    previous_start="$(grep -F 'OpenClash Start Successful!' /tmp/openclash.log 2>/dev/null | tail -n 1)"
+    grep -Fq 'OpenClash Start Successful!' /etc/init.d/openclash && has_start_log=1
+    if [ "$(uci -q get openclash.config.enable 2>/dev/null || true)" = 1 ]; then
+        log "启动文件已齐备，重启 $OPENCLASH_DISPLAY_NAME"
+        /etc/init.d/openclash restart || return 1
+    else
+        log "启动文件已齐备，使用 ${selected##*/} 启动 $OPENCLASH_DISPLAY_NAME"
+        uci -q set openclash.config.enable=1 && uci -q commit openclash || return 1
+        /etc/init.d/openclash start || return 1
+    fi
+    # OpenClash runs check_core_status in the background. It rewrites dnsmasq
+    # AFTER opening the controller, then reports this start in the main log.
+    port="$(uci -q get openclash.config.cn_port 2>/dev/null || true)"
+    while [ "$wait_count" -lt 90 ]; do
+        current_start="$(grep -F 'OpenClash Start Successful!' /tmp/openclash.log 2>/dev/null | tail -n 1)"
+        if { [ "$has_start_log" = 0 ] || { [ -n "$current_start" ] && [ "$current_start" != "$previous_start" ]; }; } &&
+           pidof clash clash_meta mihomo >/dev/null 2>&1 && is_local_port_listening "${port:-9090}"; then
+            log "启动:   $OPENCLASH_DISPLAY_NAME 启动完成，控制端口 ${port:-9090} 已监听"
+            return 0
+        fi
+        [ "$(uci -q get openclash.config.enable 2>/dev/null || true)" = 1 ] || break
+        wait_count=$((wait_count + 1))
+        sleep 1
+    done
+    return 1
+}
+
 install_openclash() {
+    local installed_core_version='' oc_dns_test oc_answer
+    local OPENCLASH_DNS_UPSTREAM_PORT="${OPENCLASH_DNS_UPSTREAM_PORT:-7874}"
     require_c2000max_storage_ready
     require_nradio_oem_appcenter
     cleanup_c8_luci_compat_pollution || die "C8-688 luci-compat 污染清理失败，已停止安装"
@@ -26485,6 +27262,7 @@ install_openclash() {
     log_stage 1 7 "$OPENCLASH_DISPLAY_NAME 镜像探测与安装规划"
     optimize_openclash_cdn_order
     log "下一步将下载 $OPENCLASH_DISPLAY_NAME 安装包并修改系统文件: /etc/config/appcenter 和 $TPL"
+    log "已有可用内核和选中配置时，补齐启动文件后将启动或重启 $OPENCLASH_DISPLAY_NAME。"
     confirm_or_exit "确认继续安装 $OPENCLASH_DISPLAY_NAME 并修改系统吗？"
     version_file="$WORKDIR/openclash/version"
     raw_ipk="$WORKDIR/openclash/openclash.ipk"
@@ -26492,22 +27270,33 @@ install_openclash() {
 
     log_stage 2 7 "下载 $OPENCLASH_DISPLAY_NAME 元数据与安装包"
     log "提示: 正在下载 $OPENCLASH_DISPLAY_NAME 版本文件..."
-    download_openclash_metadata "version" "$version_file" "$OPENCLASH_MIRRORS" package || die "无法从全部镜像获取 $OPENCLASH_DISPLAY_NAME 版本文件"
+    download_openclash_metadata "version" "$version_file" "$OPENCLASH_MIRRORS" || die "无法从全部镜像获取 $OPENCLASH_DISPLAY_NAME 版本文件"
     mirror_base="$LAST_DOWNLOAD_SOURCE"
     last_ver="$(sed -n '1p' "$version_file" | sed 's/^v//g' | tr -d '\r\n')"
     [ -n "$last_ver" ] || die "无法解析 $OPENCLASH_DISPLAY_NAME 版本号"
 
     log "提示: 正在下载 $OPENCLASH_DISPLAY_NAME v$last_ver 安装包..."
+    if uses_apk; then
+        package_rel="luci-app-openclash-${last_ver}.apk"
+        raw_apk="$WORKDIR/openclash/$package_rel"
+        oc_ver="$(get_installed_package_version luci-app-openclash)"
+        if [ "$oc_ver" != "$last_ver" ] || [ ! -s /usr/lib/lua/luci/controller/openclash.lua ]; then
+            fetch_release_asset vernesong/OpenClash "v$last_ver" "$package_rel" "$raw_apk" || die "无法获取 OpenClash $last_ver APK"
+            fixed_apk="$WORKDIR/openclash/openclash-oem.apk"
+            prepare_nradio_apk "$raw_apk" "$fixed_apk" luci-app-openclash || die "OpenClash 的 NROS Lua 依赖适配失败"
+            ensure_full_ip_apk || die "当前软件源无法提供与 ip-tiny 对应的 ip-full"
+            nradio_apk --timeout 20 --cache-predownload add --allow-untrusted "$fixed_apk" || die "OpenClash APK 安装失败"
+        fi
+        if ! ruby -ryaml -e 'YAML.load("nradio: true")' >/dev/null 2>&1; then
+            ensure_packages bash ruby ruby-yaml libyaml ruby-stringio || die "OpenClash Ruby YAML 依赖缺失"
+            ruby -ryaml -e 'YAML.load("nradio: true")' || die "OpenClash 的 YAML 解析器无法运行"
+        fi
+        oc_ver="$(get_installed_package_version luci-app-openclash)"
+        [ "$oc_ver" = "$last_ver" ] || die "OpenClash 已装版本与下载版本不一致"
+        oc_size="$(installed_package_field luci-app-openclash installed-size)"
+    else
     package_rel="luci-app-openclash_${last_ver}_all.ipk"
-    package_urls="$(build_urls_from_base_list "$package_rel" "$OPENCLASH_MIRRORS")"
-    package_probe_min_bytes="$(( (OPENCLASH_PACKAGE_PROBE_BYTES + 1) / 2 ))"
-    rank_hosts_by_partial_download_probe "openclash-package" "$OPENCLASH_DISPLAY_NAME 安装包" "$package_urls" "$OPENCLASH_PACKAGE_PROBE_BYTES" "$package_probe_min_bytes"
-    package_mirrors="$OPENCLASH_MIRRORS"
-    if [ -n "$RANKED_URL_HOSTS" ]; then
-        package_mirrors="$(reorder_urls_by_host_rank "$OPENCLASH_MIRRORS" "$RANKED_URL_HOSTS")"
-        log "提示: $OPENCLASH_DISPLAY_NAME 安装包镜像优先级: $RANKED_URL_HOSTS"
-    fi
-    log "提示: $OPENCLASH_DISPLAY_NAME 安装包下载已放宽慢速判定与总时长限制，慢速网络下可能持续较久，请耐心等待"
+    log "提示: 安装包较大，请耐心等待"
     package_download_max_time_saved="$DOWNLOAD_MAX_TIME"
     package_download_stall_time_saved="$DOWNLOAD_STALL_TIME"
     package_download_stall_speed_saved="$DOWNLOAD_STALL_SPEED"
@@ -26517,14 +27306,14 @@ install_openclash() {
     DOWNLOAD_STALL_SPEED="$OPENCLASH_PACKAGE_STALL_SPEED"
     DOWNLOAD_KEEP_PARTIAL=1
     package_mirror_base=""
-    if download_from_mirrors "$package_rel" "$raw_ipk" "$package_mirrors"; then
+    if download_from_mirrors "$package_rel" "$raw_ipk" "$OPENCLASH_MIRRORS"; then
         package_mirror_base="$LAST_DOWNLOAD_SOURCE"
     fi
-    if [ -z "$package_mirror_base" ]; then
+    if [ -z "$package_mirror_base" ] && [ "$LAST_DOWNLOAD_DNS_ONLY" != 1 ]; then
         log "提示: 首轮 $OPENCLASH_DISPLAY_NAME 安装包下载未完成，正在以更宽松的速度阈值继续重试..."
         DOWNLOAD_STALL_TIME="$OPENCLASH_PACKAGE_RETRY_STALL_TIME"
         DOWNLOAD_STALL_SPEED="$OPENCLASH_PACKAGE_RETRY_STALL_SPEED"
-        if download_from_mirrors "$package_rel" "$raw_ipk" "$package_mirrors"; then
+        if download_from_mirrors "$package_rel" "$raw_ipk" "$OPENCLASH_MIRRORS"; then
             package_mirror_base="$LAST_DOWNLOAD_SOURCE"
         else
             package_mirror_base=""
@@ -26602,6 +27391,7 @@ install_openclash() {
         log "版本:   官方目标 $last_ver；当前安装 $oc_ver"
     fi
     oc_size="$(wc -c < "$fixed_ipk" | tr -d ' ')"
+    fi
     log_stage 5 7 "写入 LuCI、图标与应用商店接入"
     oc_icon_name=""
     if install_openclash_embedded_icon; then
@@ -26621,34 +27411,41 @@ install_openclash() {
     ensure_openclash_swap_setup
     refresh_openclash_appcenter_entry "$oc_ver" "$oc_size" "$oc_icon_name"
     verify_file_exists /usr/lib/lua/luci/controller/openclash.lua "$OPENCLASH_DISPLAY_NAME"
-    log "LuCI:   页面已接入应用商店，登录后可打开插件设置、覆写设置和配置管理。"
     verify_file_exists /usr/lib/lua/luci/view/openclash/nradio_tabs.htm "$OPENCLASH_DISPLAY_NAME 原版页面标签"
 
-    log_stage 7 7 "可选下载 smart 内核并完成最终校验"
+    log_stage 7 7 "检查 smart 内核并补齐启动文件"
     ensure_openclash_core_arch || log "提示: OpenClash 核心更新架构未能同步，继续安装"
-    smart_core_downloaded='0'
-    if confirm_default_yes "是否现在下载 $OPENCLASH_SMART_DISPLAY_NAME？"; then
-        install_openclash_smart_core
-        if [ "${OPENCLASH_SMART_CORE_READY:-0}" = '1' ]; then
-            smart_core_downloaded='1'
-            log "备注:     smart core 已安装到 /etc/openclash/core"
-        fi
-    else
-        log "备注:     已跳过 smart core 下载"
+    if confirm_default_yes "是否下载或更新 $OPENCLASH_SMART_DISPLAY_NAME（同版复用，已有内核仍检查启动文件）？"; then
+        install_openclash_smart_core prepare
+    fi
+    if [ -x /etc/openclash/core/clash_meta ]; then
+        installed_core_version="$(/etc/openclash/core/clash_meta -v 2>/dev/null | awk 'NR==1 {print $3}' || true)"
+        [ -n "$installed_core_version" ] || die "现有内核无法运行，未重启 $OPENCLASH_DISPLAY_NAME"
+        openclash_prepare_start_files || die "启动文件未补齐，未重启 $OPENCLASH_DISPLAY_NAME"
     fi
 
     # 哈基米 DNS 防泄露：fallback/节点域名/机场订阅域名改用加密 DNS 并持久化覆写
-    ensure_hakimi_dns_antileak || die "哈基米 DNS 覆写应用失败，请查看 /tmp/openclash.log"
+    ensure_hakimi_dns_antileak prepare || die "哈基米 DNS 覆写准备失败，请查看 /tmp/openclash.log"
+    if [ -n "$installed_core_version" ]; then
+        openclash_start_after_prepare || die "未确认 $OPENCLASH_DISPLAY_NAME 内核运行，请查看 /tmp/openclash.log"
+        OPENCLASH_DNS_UPSTREAM_PORT="$(uci -q get openclash.config.dns_port 2>/dev/null || printf '%s' "$OPENCLASH_DNS_UPSTREAM_PORT")"
+    fi
     repair_dnsmasq_empty_upstream || die "dnsmasq 上游修复失败"
     install_nradio_cn_dns_split || die "国内 DNS 动态分流接入失败，请查看上方错误"
+    if [ -n "$installed_core_version" ] && pidof clash clash_meta mihomo >/dev/null 2>&1; then
+        for oc_dns_test in www.baidu.com testingcf.jsdelivr.net; do
+            oc_answer="$(resolve_host_records_via_nslookup "$oc_dns_test" ipv4 127.0.0.1 | head -n 1)"
+            log "DNS:    $oc_dns_test → ${oc_answer:-本机未返回 IPv4 地址，请检查 DNS 上游}"
+        done
+    fi
 
     log "安装完成"
     log "插件:   $OPENCLASH_DISPLAY_NAME"
     log "版本:  $oc_ver"
     log "路由:    admin/services/openclash"
-    if [ "$smart_core_downloaded" = '1' ]; then
+    if [ -n "$installed_core_version" ]; then
         log "核心:     $OPENCLASH_SMART_DISPLAY_NAME"
-        log "核心版本: $smart_core_ver"
+        log "核心版本: $installed_core_version"
         log "核心路径: /etc/openclash/core"
     else
         log "核心:     本次未安装新核心"
@@ -26658,6 +27455,37 @@ install_openclash() {
 
 # Refresh the domain list when applying settings. Network/content failures
 # return to the caller's embedded list, never abort the joint settings.
+download_cn_list_via_wan_dns() (
+    url=$1
+    output=$2
+    host=${url#https://}
+    host=${host%%/*}
+    command -v curl >/dev/null && command -v nslookup >/dev/null || return 1
+    # At first installation the local DNS chain may still depend on this list.
+    # Resolve the download host through netifd; TLS still verifies the hostname.
+    servers=$(awk '$1 == "nameserver" && $2 !~ /^127\./ && $2 != "::1" && !seen[$2]++ { print $2 }' \
+        /tmp/resolv.conf.d/resolv.conf.auto /tmp/resolv.conf.auto 2>/dev/null)
+    for server in $servers; do
+        addresses=$(nslookup "$host" "$server" 2>/dev/null | awk '
+            /^Name:/ { answer=1; next }
+            answer && /^Address([[:space:]][0-9]+)?:/ {
+                ip=$NF
+                if (ip ~ /^[0-9.]+$/ && ip !~ /^(0\.|127\.|198\.(18|19)\.)/ && !v4++) print ip
+                else if (ip ~ /^[[:xdigit:]:]+$/ && ip ~ /:/ && ip != "::" && ip != "::1" && !v6++) print "[" ip "]"
+            }')
+        for address in $addresses; do
+            log "正在下载: $host / cn.list（当前线路 DNS）"
+            curl --noproxy '*' --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+                --connect-timeout 5 --max-time 25 --resolve "$host:443:$address" \
+                -o "$output" "$url" && return 0
+        done
+        # Once the host answered, try the next mirror or the normal downloader
+        # instead of retrying the same CDN addresses from every WAN lease.
+        [ -z "$addresses" ] || break
+    done
+    return 1
+)
+
 download_nradio_cn_domains() (
     cn_output="$1"
     cn_raw="${cn_output}.download"
@@ -26672,10 +27500,10 @@ download_nradio_cn_domains() (
     command -v curl >/dev/null 2>&1 || command -v wget >/dev/null 2>&1 ||
         command -v uclient-fetch >/dev/null 2>&1 || return 1
     for cn_url in \
-        'https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.list' \
-        'https://gh-proxy.org/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list' \
+        'https://gh-proxy.com/github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/cn.list' \
+        'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.list' \
         'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.list'; do
-        if download_file "$cn_url" "$cn_raw" && ruby -e '
+        if { download_cn_list_via_wan_dns "$cn_url" "$cn_raw" || download_file "$cn_url" "$cn_raw"; } && ruby -e '
           domains = File.readlines(ARGV[0]).map(&:strip).reject { |line| line.empty? || line.start_with?("#") }
           domains.map! { |line| line.sub(/\A[+*]\./, "").downcase }
           exit 1 if domains.empty? || domains.any? { |name| name !~ /\A[a-z0-9_-]+(?:\.[a-z0-9_-]+)*\z/ }
@@ -26690,6 +27518,44 @@ download_nradio_cn_domains() (
 )
 
 # 国内 DNS 动态分流：只读取当前 WAN DHCP，下发地址不按地区或运营商预设。
+emit_nradio_yaml_reader() {
+    cat <<'NRADIO_YAML_READER'
+require 'yaml'
+module NRadioYaml
+  def self.load(text)
+    stream = YAML.parse_stream(text)
+    return nil if stream.children.empty?
+    raise ArgumentError, '仅支持单个 YAML 文档。' unless stream.children.length == 1
+    # Go configuration files use plain IPv6 and date strings that Psych
+    # otherwise interprets as Ruby symbols or dates.
+    visit = lambda do |node|
+      if node.is_a?(Psych::Nodes::Scalar) && node.tag.nil? && node.plain &&
+         (node.value.start_with?(':') || node.value.match?(/\A\d{4}-\d{2}-\d{2}(?:[Tt ]|\z)/))
+        node.tag = 'tag:yaml.org,2002:str'
+        node.plain = false
+        node.quoted = true
+        node.style = Psych::Nodes::Scalar::DOUBLE_QUOTED
+      end
+      Array(node.children).each { |child| visit.call(child) } if node.respond_to?(:children)
+    end
+    visit.call(stream)
+    YAML.safe_load(stream.to_yaml, permitted_classes: [], permitted_symbols: [], aliases: true)
+  end
+end
+NRADIO_YAML_READER
+}
+
+install_joint_component() (
+    src="$1" dst="$2" mode="$3"
+    if cmp -s "$src" "$dst"; then
+        [ "$(stat -c %a "$dst" 2>/dev/null)" = "$mode" ] || chmod "$mode" "$dst"
+        return $?
+    fi
+    stage=$(mktemp "$dst.XXXXXX") || return 1
+    trap 'rm -f "$stage"' EXIT
+    cp "$src" "$stage" && chmod "$mode" "$stage" && mv -f "$stage" "$dst"
+)
+
 install_nradio_cn_dns_split() (
     [ -x /etc/init.d/AdGuardHome ] && [ -x /etc/init.d/openclash ] || return 0
     if [ "${1:-}" != '--prepare' ]; then
@@ -26699,17 +27565,22 @@ install_nradio_cn_dns_split() (
     fi
     command -v ruby >/dev/null 2>&1 || { log '国内 DNS 动态分流需要 OpenClash 的 ruby/ruby-yaml 依赖'; return 1; }
     mkdir -p /usr/libexec /etc/hotplug.d/iface /etc/init.d || return 1
-    if download_nradio_cn_domains /etc/AdGuardHome-cn-domains.txt.new; then
-        chmod 644 /etc/AdGuardHome-cn-domains.txt.new || return 1
-        mv -f /etc/AdGuardHome-cn-domains.txt.new /etc/AdGuardHome-cn-domains.txt || return 1
-        log '国内域名清单：已采用本次在线下载的数据。'
+    cn_work=$(mktemp -d /tmp/nradio-cn-domains.XXXXXX) || return 1
+    cn_target=/etc/AdGuardHome-cn-domains.txt
+    cn_stage=''
+    trap 'rm -rf "$cn_work"; if [ -n "$cn_stage" ]; then rm -f "$cn_stage"; fi' EXIT
+    trap 'exit 1' HUP INT TERM
+    if download_nradio_cn_domains "$cn_work/domains"; then
+        cn_source='在线清单'
+    elif [ -s "$cn_target" ]; then
+        cp "$cn_target" "$cn_work/domains" || return 1
+        cn_source='上次已保存的清单（本次在线更新失败）'
     else
-        log '国内域名清单：在线更新未完成，使用脚本内置清单继续设置。'
         # Offline fallback for download failures, empty replies or error pages.
         # Source: MetaCubeX/meta-rules-dat, meta/geo/geosite/cn.list (2026-10-25).
         # 110448 suffixes; unpacked SHA256 841437b923b52d75cabefed2845fa2620e70c6962c96081faf32e8331c91ca7e.
         # Ruby's built-in MIME decoding needs no additional Ruby package.
-        if ruby -e 'STDOUT.binmode; STDOUT.write(STDIN.read.unpack("m").first)' <<'NRADIO_CN_DOMAINS_GZIP' | gzip -dc > /etc/AdGuardHome-cn-domains.txt.new; then
+        if ! ruby -e 'STDOUT.binmode; STDOUT.write(STDIN.read.unpack("m").first)' <<'NRADIO_CN_DOMAINS_GZIP' | gzip -dc > "$cn_work/domains"; then
 H4sIAAAAAAACClz9S7PjKhMFiM7rV3wRPa4dQPKMHt24PbijGz3rMZKQLT8k25K3H7++A4mVqM6uc8ILhBCPJEmSJPk//vd/Tdc0L0P7v266xmH83/zs++Gd
 5v9N4+Xzf/7vkebp8pse/4td90jznOb/tdM1/a9/TNf/XYbf9L//5//z///f//X/+//+3z9/xM93GtMfIX7GtPwRQvxchvGcgahxwhjxXr7qZz5OtxKhmkb8
 Jyz/E/5vevpPWNfwq/lpp2uG8uc9jCuQmuOUUISAQgKiEN7Lt361RNTPaoWXjAeyUsp/ElllLT8kZG6dZ9i3wWgplPhpUnrkKCcEXnFS/7w/3xUGLqQLIcRd
@@ -31956,16 +32827,86 @@ lHTxzAeT4YnzfJmvKJ7AisVT4XOdZHmNZ0G0EM8NoKJ4cjCcjiPzPKep5e1AoRs9SNWib/DCnrOQ74WE
 ho881kLWxGPIE2Fg0uZCz0gqBY8WKf4i+eJimBvUIRxQM2M4hjyLBA9DScxmwRgCgoZjxDiLsPDF2OceHgfFhTOOQK1GtmhUFSVgsdJshT4aF0CYYly5CMVt
 o2g520d/YlmNIEaOMWhsfyMVkJj3YDHGqqpYiRhj2p3/H/63w5H6UhUA
 NRADIO_CN_DOMAINS_GZIP
-            chmod 644 /etc/AdGuardHome-cn-domains.txt.new || return 1
-            mv -f /etc/AdGuardHome-cn-domains.txt.new /etc/AdGuardHome-cn-domains.txt || return 1
-        else
             log '国内域名数据写入失败，请检查上方文件系统错误。'
             return 1
         fi
+        cn_source='内置清单（在线更新失败）'
     fi
-    cat > /usr/libexec/nradio-cn-dns-sync.rb.new <<'NRADIO_CN_DNS_SYNC_RUBY' || return 1
-#!/usr/bin/ruby
-require 'yaml'
+    if ! cmp -s "$cn_work/domains" "$cn_target"; then
+        cn_stage=$(mktemp "$cn_target.XXXXXX") || return 1
+        cp "$cn_work/domains" "$cn_stage" && chmod 644 "$cn_stage" && mv -f "$cn_stage" "$cn_target" || return 1
+        cn_stage=''
+    fi
+    log "国内域名清单：已采用$cn_source。"
+    install_nradio_cn_dns_helper "$cn_work/sync.rb" || return 1
+    cat > "$cn_work/hotplug" <<'NRADIO_CN_DNS_HOTPLUG' || return 1
+#!/bin/sh
+case "${ACTION:-}" in
+    ifup|ifupdate|ifdown) ;;
+    *) exit 0 ;;
+esac
+[ -f /etc/AdGuardHome-cn-domains.txt ] || exit 0
+[ ! -x /usr/libexec/nradio-openclash-mwan-watch ] || touch /var/run/nradio-mwan-refresh 2>/dev/null || true
+/usr/bin/ruby /usr/libexec/nradio-cn-dns-sync.rb >/dev/null 2>&1 &
+NRADIO_CN_DNS_HOTPLUG
+    cat > "$cn_work/init" <<'NRADIO_CN_DNS_INIT' || return 1
+#!/bin/sh /etc/rc.common
+START=99
+USE_PROCD=1
+
+start_service() {
+    procd_open_instance
+    procd_set_param command /usr/bin/ruby /usr/libexec/nradio-cn-dns-sync.rb --startup
+    procd_set_param stdout 1
+    procd_set_param stderr 1
+    procd_close_instance
+}
+NRADIO_CN_DNS_INIT
+    install_joint_component "$cn_work/hotplug" /etc/hotplug.d/iface/95-nradio-cn-dns 755 || return 1
+    install_joint_component "$cn_work/init" /etc/init.d/nradio-cn-dns 755 || return 1
+    /etc/init.d/nradio-cn-dns enable || return 1
+    ensure_openclash_core_arch || log '提示: 未取得当前处理器架构，保留已有内核更新选项。'
+    ruby /usr/libexec/nradio-cn-dns-sync.rb --prepare-openclash >/dev/null || [ "$?" = 20 ] || return 1
+    [ "${1:-}" != '--prepare' ] || return 0
+    ruby /usr/libexec/nradio-cn-dns-sync.rb || [ "$?" = 20 ] || return 1
+    log '国内 DNS: 经 AdGuard 过滤后使用当前 WAN DHCP 下发的 DNS；开机、续租和线路事件自动同步。'
+    log '海外 DNS: 沿用 OpenClash；节点分流规则、双线权重与出口设置不变。'
+)
+
+emit_nradio_c5800_wan() {
+    [ "$(detect_current_nradio_model_quiet)" = 'NRadio_C5800-688' ] || return 0
+    cat <<'NRADIO_C5800_WAN'
+# NROS tracks the two address families independently. Missing or transient
+# state (including wanchk's "block") is not evidence of a failed link.
+module C5800Wan
+  def self.status(service, iface)
+    File.read("/var/run/#{service}/iface_state/#{iface}").strip
+  rescue SystemCallError, IOError
+    ''
+  end
+
+  def self.offline?(iface, family)
+    name = iface.to_s
+    return false unless name.match?(/\A[a-zA-Z0-9_-]+\z/)
+    case name
+    when /\A(cpe\d*)(?:_[46])?\z/
+      name = "#{Regexp.last_match(1)}_#{family}"
+    when /\A(wan|wisp)6?\z/
+      name = Regexp.last_match(1) + (family == 6 ? '6' : '')
+    end
+    checker = name.sub(/\A(cpe\d*)_4\z/, '\1')
+    status('mwan3', name) == 'offline' || %w[down failed offline].include?(status('wanchk', checker))
+  end
+end
+NRADIO_C5800_WAN
+}
+
+install_nradio_cn_dns_helper() (
+    {
+        printf '#!/usr/bin/ruby\n' &&
+        emit_nradio_c5800_wan &&
+        emit_nradio_yaml_reader &&
+        cat <<'NRADIO_CN_DNS_SYNC_RUBY'
 
 # OpenWrt ships Psych here without the optional ruby-json package.
 module JSON
@@ -31997,7 +32938,7 @@ OC_TUNING_MODULE = '/etc/openclash/overwrite/nradio-runtime-tuning'.freeze
 
 def read_command(*args)
   value = IO.popen(args, &:read)
-  raise "#{args.first} failed" unless $?.success?
+  raise "#{args.first == 'ip' ? args.join(' ') : args.first} failed" unless $?.success?
   value.strip
 end
 
@@ -32021,20 +32962,26 @@ end
 
 def peer_resolvers
   interfaces = JSON.parse(read_command('ubus', 'call', 'network.interface', 'dump')).fetch('interface')
+  assigned = Hash.new { |by_device, name| by_device[name] = [] }
+  read_command('ip', '-o', 'address', 'show').each_line do |line|
+    fields = line.split
+    next unless %w[inet inet6].include?(fields[2])
+    next unless (fields & %w[tentative dadfailed deprecated]).empty?
+    assigned[fields[1].split('@').first] << fields[3].split('/').first
+  end
   local_ips = interfaces.flat_map do |entry|
     (Array(entry['ipv4-address']) + Array(entry['ipv6-address'])).map { |item| item['address'] }
+  end + assigned.values.flatten
+  routes = { 4 => read_command('ip', '-4', 'route', 'show', 'table', 'all'),
+             6 => optional_command('ip', '-6', 'route', 'show', 'table', 'all') }
+  defaults = routes.transform_values do |output|
+    output.lines.map(&:split).select { |fields| fields.first == 'default' && fields.include?('dev') }
   end
-  routes = read_command('ip', '-4', 'route', 'show', 'table', 'all') + "\n" +
-           optional_command('ip', '-6', 'route', 'show', 'table', 'all')
-  default_devices = routes.lines.filter_map do |line|
-    fields = line.split
-    index = fields.index('dev')
-    fields[index + 1] if fields.first == 'default' && index
-  end
+  default_devices = defaults.values.flatten(1).map { |fields| fields[fields.index('dev') + 1] }
   sources = interfaces.select do |entry|
     device = entry['l3_device'].to_s
     default_route = Array(entry['route']).any? { |route| %w[0.0.0.0 ::].include?(route['target']) && route['mask'].to_i == 0 }
-    entry['up'] && %w[dhcp dhcpv6 pppoe].include?(entry['proto']) &&
+    entry['up'] && device != 'lo' && !%w[wireguard openvpn gre gretap vxlan].include?(entry['proto']) &&
       (default_route || default_devices.include?(device)) &&
       !device.match?(/\A(?:tun|tap|wg|utun|clash|mihomo|tailscale|zt)/i)
   end.map do |entry|
@@ -32045,7 +32992,8 @@ def peer_resolvers
         next [] unless section.match?(/\A[a-zA-Z0-9_-]+\z/)
         optional_command('uci', '-q', 'get', 'network.' + section + '.dns').split
       end
-      peer = Array(entry['dns-server']) - configured
+      peer = Array(entry['dns-server'])
+      peer -= configured unless entry['proto'] == 'static'
     end
     paths = {}
     [4, 6].each do |family|
@@ -32055,17 +33003,16 @@ def peer_resolvers
       addresses += interfaces.select { |item| item['up'] && item['l3_device'] == device }
                              .flat_map { |item| Array(item["ipv#{family}-address"]) }
       address = addresses.find do |item|
-        resolver?(item['address']) && (!item.key?('preferred') || item['preferred'].to_i > 0) &&
+        assigned[device].include?(item['address']) && resolver?(item['address']) &&
+          (!item.key?('preferred') || item['preferred'].to_i > 0) &&
           (!item.key?('valid') || item['valid'].to_i > 0)
       end
       next unless address
       default = Array(entry['route']).find do |route|
         route['target'] == (family == 4 ? '0.0.0.0' : '::') && route['mask'].to_i == 0
       end
-      fallback = routes.lines.map(&:split).find do |fields|
-        fields.first == 'default' && fields.include?('dev') &&
-          fields[fields.index('dev') + 1] == device &&
-          (fields.include?('via') ? fields[fields.index('via') + 1].include?(':') == (family == 6) : family == 4)
+      fallback = defaults.fetch(family).find do |fields|
+        fields[fields.index('dev') + 1] == device
       end
       next unless default || fallback
       gateway = default && default['nexthop']
@@ -32073,8 +33020,22 @@ def peer_resolvers
       gateway = nil if %w[0.0.0.0 ::].include?(gateway)
       paths[family.to_s] = { 'device' => device, 'gateway' => gateway, 'source' => address['address'] }
     end
-    { 'interface' => entry['interface'], 'paths' => paths,
-      'dns' => peer.select { |ip| resolver?(ip) && !local_ips.include?(ip) } }
+    # A lease may advertise IPv6 DNS before this WAN has an IPv6 default.
+    # The next interface event picks it up when that family's path is ready.
+    reachable = peer.select do |ip|
+      resolver?(ip) && !local_ips.include?(ip) && paths.key?(ip.include?(':') ? '6' : '4')
+    end
+    { 'interface' => entry['interface'], 'paths' => paths, 'dns' => reachable }
+  end
+  if defined?(C5800Wan)
+    healthy = sources.map do |entry|
+      usable = entry['dns'].group_by { |ip| ip.include?(':') ? 6 : 4 }.flat_map do |family, servers|
+        C5800Wan.offline?(entry['interface'], family) ? [] : servers
+      end
+      entry.merge('dns' => usable)
+    end
+    # Never empty the domestic map solely because all trackers are restarting.
+    sources = healthy if healthy.any? { |entry| !entry['dns'].empty? }
   end
   all_dns = sources.flat_map { |entry| entry['dns'] }.uniq.sort
   # A WAN may hand out its gateway as DNS. Keep every current peer resolver,
@@ -32098,7 +33059,6 @@ def synchronize_dns_interfaces(dns, sources)
     owners = sources.select do |entry|
       entry['dns'].include?(server) && entry['paths'][family.to_s]
     end
-    raise "peer DNS #{server} has no active WAN address/default route" if owners.empty?
     # A CPE gateway may advertise itself as a resolver. A host route here
     # also matches the factory aggregation control traffic to that address.
     # Keep the resolver, but let the native routes reach the gateway.
@@ -32191,14 +33151,19 @@ def api(path, body = nil)
 end
 
 def write_changed(path, text, mode = 0600)
+  pending = path + '.new' if path == UPSTREAM_FILE
   return false if File.file?(path) && File.binread(path) == text.b
-  File.open(path + '.new', 'wb', mode) do |file|
+  pending ||= path + '.new'
+  File.open(pending, 'wb', mode) do |file|
     file.write(text)
     file.flush
     file.fsync
   end
-  File.rename(path + '.new', path)
+  File.rename(pending, path)
   true
+ensure
+  # All callers hold the DNS sync lock, including the unchanged-file path.
+  File.unlink(pending) if pending && File.file?(pending)
 end
 
 def configure_core_settings
@@ -32226,40 +33191,89 @@ def configure_core_settings
   end
 end
 
+# Only follow leases for the exact list previously written by this preset.
+# A plain UDP address alone does not identify a managed resolver.
+def managed_udp_servers
+  return [] unless File.file?(OC_TUNING_MODULE)
+  text = File.read(OC_TUNING_MODULE)
+  saved = text[/^# nradio-udp: ([0-9a-fA-F:. ]+)$/, 1]
+  return saved.split if saved
+  previous = NRadioYaml.load(text.sub(/\A\[YAML\]\s*/, ''))
+  return [] unless previous.is_a?(Hash) && previous['dns'].is_a?(Hash)
+  Array(previous.dig('dns', 'nameserver')).map { |ip| ip.to_s.sub(/\A\[(.+)\]:53\z/, '\1') }
+rescue Psych::Exception, ArgumentError, SystemCallError
+  [] # Unknown ownership: never rewrite the user's DNS list.
+end
+
+def synchronize_wan_nameservers(dns)
+  return false unless optional_command('uci', '-q', 'get', 'openclash.config.enable_custom_dns') == '1'
+  raw = optional_command('ubus', 'call', 'uci', 'get', '{"config":"openclash","type":"dns_servers"}')
+  return false if raw.empty?
+  rows = JSON.parse(raw).fetch('values', {}).values.select do |row|
+    row['group'] == 'nameserver' && row.fetch('enabled', '1') == '1'
+  end.sort_by { |row| row.fetch('.index') }
+  return false if rows.empty?
+  plain = rows.all? do |row|
+    row['type'] == 'udp' && resolver?(row['ip']) && ['', '53'].include?(row['port'].to_s) &&
+      row.all? do |key, value|
+        key.start_with?('.') || %w[group type enabled ip port].include?(key) ||
+          ['', '0', 'Disable'].include?(value)
+      end
+  end
+  return false unless plain
+  managed = managed_udp_servers
+  return false unless rows.map { |row| row['ip'] } == managed
+  return true if managed == dns
+
+  dns.each_with_index do |ip, index|
+    row = rows[index]
+    if row
+      next if row['ip'] == ip
+      section = 'openclash.' + row.fetch('.name')
+    else
+      section = 'openclash.' + read_command('uci', 'add', 'openclash', 'dns_servers')
+      { 'type' => 'udp', 'group' => 'nameserver', 'enabled' => '1' }.each do |key, value|
+        read_command('uci', 'set', section + '.' + key + '=' + value)
+      end
+    end
+    read_command('uci', 'set', section + '.ip=' + ip)
+  end
+  rows.drop(dns.length).reverse_each { |row| read_command('uci', 'delete', 'openclash.' + row.fetch('.name')) }
+  read_command('uci', 'commit', 'openclash')
+  true
+end
+
 def synchronize_openclash(dns, prepare: false)
   source = optional_command('uci', '-q', 'get', 'openclash.config.config_path')
   return { 'changed' => false, 'reason' => 'no selected YAML' } unless File.file?(source)
   runtime = File.join('/etc/openclash', File.basename(source))
   path = !prepare && File.file?(runtime) ? runtime : source
-  config = YAML.load_file(path)
-  # Use an existing automatic proxy group; never invent a node/group or bind
-  # the whole core to one WAN. Keep all business rules and selected nodes.
+  config = NRadioYaml.load(File.read(path))
+  # Preserve each profile's DNS egress. The first automatic group may be an
+  # unused or expired provider, unrelated to the user's selected traffic policy.
   groups = Array(config['proxy-groups'])
-  group = %w[smart url-test fallback load-balance].filter_map do |kind|
-    groups.find do |item|
-      item['type'] == kind && !(Array(item['proxies']) & %w[DIRECT REJECT REJECT-DROP]).any?
+  profile = path == source ? config : NRadioYaml.load(File.read(source))
+  profile_dns = profile.fetch('dns', {}) || {}
+  # Rule and proxy providers must be downloadable before their own rules or
+  # nodes exist. Extract hostnames only; provider URLs can contain credentials.
+  provider_hosts = %w[rule-providers proxy-providers].flat_map do |section|
+    (profile[section] || {}).values.filter_map do |provider|
+      next unless provider.is_a?(Hash)
+      host = provider['url'].to_s[%r{\Ahttps?://(?:[^/@?#]+@)?([a-z0-9.-]+)(?=[:/?#]|\z)}i, 1]
+      host.downcase if host && host.include?('.') && !ipv4?(host)
     end
-  end.first
+  end.uniq
   dns_patch = {}
   unless dns.empty?
     endpoints = dns.map { |ip| ip.include?(':') ? '[' + ip + ']:53' : ip }
-    dns_patch = { 'default-nameserver' => endpoints, 'proxy-server-nameserver' => endpoints,
-                  'direct-nameserver' => endpoints }
-    if group
-      dns_patch['nameserver'] = %w[https://dns.google/dns-query https://cloudflare-dns.com/dns-query]
-                               .map { |url| url + '#' + group['name'] }
-      # DIRECT describes a data connection, not the destination's country.
-      # Keep domestic resolution on current peer DNS while foreign DIRECT
-      # names use the same encrypted resolver as other foreign lookups.
-      # Reuse the installed database; never download data during settings.
-      if File.file?('/etc/openclash/GeoSite.dat')
-        policy = config.fetch('dns', {}).fetch('nameserver-policy', {}).dup
-        policy['geosite:cn'] = endpoints
-        dns_patch['nameserver-policy'] = policy
-        dns_patch['direct-nameserver'] = dns_patch['nameserver']
-        dns_patch['direct-nameserver-follow-policy'] = true
-      end
+    dns_patch['nameserver'] = endpoints if synchronize_wan_nameservers(dns)
+    %w[default-nameserver proxy-server-nameserver].each do |key|
+      dns_patch[key] = profile_dns.fetch(key, endpoints)
     end
+    declared = profile_dns.fetch('nameserver-policy', {}) || {}
+    policy = provider_hosts.to_h { |host| [host, declared.fetch(host, endpoints)] }
+    policy['geosite:cn'] = declared.fetch('geosite:cn', endpoints) if File.file?('/etc/openclash/GeoSite.dat')
+    dns_patch['nameserver-policy'] = policy unless policy.empty?
   end
   # Do not send DirectHostResolver back to AdGuard: its overseas upstream
   # uses the core DNS listener and can return fake IPs. Client DNS still
@@ -32274,37 +33288,86 @@ def synchronize_openclash(dns, prepare: false)
   # Append to blacklist mode only; preserve whitelist/rule-mode semantics.
   single_label_real = config.fetch('dns', {}).fetch('fake-ip-filter-mode', 'blacklist') == 'blacklist'
   module_dns = dns_patch.dup
-  module_dns['fake-ip-filter+'] = ['*'] if single_label_real
+  real_names = ['*'] + provider_hosts
+  module_dns['fake-ip-filter+'] = real_names if single_label_real
   patch['dns'] = module_dns unless module_dns.empty?
   read_command('mkdir', '-p', File.dirname(OC_TUNING_MODULE))
-  module_changed = write_changed(OC_TUNING_MODULE, "[YAML]\n" + YAML.dump(patch).sub(/\A---\s*\n/, ''), 0644)
+  module_text = "[YAML]\n" + YAML.dump(patch).sub(/\A---\s*\n/, '')
+  if dns.empty?
+    # Preserve ownership across ifdown/ifup, without adding an inactive resolver.
+    owned = managed_udp_servers
+    module_text << "# nradio-udp: #{owned.join(' ')}\n" if !owned.empty? && owned.all? { |ip| resolver?(ip) }
+  end
+  module_changed = write_changed(OC_TUNING_MODULE, module_text, 0644)
   section = 'openclash.nradio_runtime_tuning'
   entries = { section => 'config_overwrite', section + '.name' => 'nradio-runtime-tuning',
               section + '.type' => 'file', section + '.enable' => '1',
-              section + '.order' => '-10001', section + '.config' => 'all' }
+              section + '.order' => '-10001' }
   uci_changed = false
   entries.each do |key, value|
     next if optional_command('uci', '-q', 'get', key) == value
     read_command('uci', 'set', key + '=' + value)
     uci_changed = true
   end
+  # OpenClash uses config_list_foreach. A scalar 'all' looks identical
+  # to a one-item list in uci get, but is skipped on the next core start.
+  scope = section + '.config'
+  raw = optional_command('ubus', 'call', 'uci', 'get',
+                         '{"config":"openclash","section":"nradio_runtime_tuning","option":"config"}')
+  current = raw.empty? ? nil : JSON.parse(raw)['value']
+  # If rpcd is still starting, preserve an existing scope until the next sync.
+  unless current == ['all'] || (current.nil? && optional_command('uci', '-q', 'get', scope) == 'all')
+    optional_command('uci', '-q', 'delete', scope)
+    read_command('uci', 'add_list', scope + '=all')
+    uci_changed = true
+  end
   read_command('uci', 'commit', 'openclash') if uci_changed
-  result = { 'changed' => module_changed, 'proxy_group' => group && group['name'], 'dns' => dns,
-             'direct_dns' => dns_patch['direct-nameserver'] }
-  warn 'OpenClash: no automatic proxy group; existing overseas DNS preserved' unless group
-  warn 'OpenClash: no current peer DNS; existing DNS preserved' if dns.empty?
+  result = { 'changed' => module_changed, 'dns' => dns }
   return result if prepare || !File.file?(runtime)
   before = YAML.dump(config)
   config['dns'] ||= {}
-  config['dns'].merge!(dns_patch)
+  # Remove the previous installer's exact pair of group-bound DoH endpoints
+  # from the live config. Other DNS overrides keep their existing values.
+  %w[nameserver direct-nameserver].each do |key|
+    first, second, *rest = Array(config['dns'][key])
+    legacy = first.to_s.match(%r{\Ahttps://dns\.google/dns-query#(.+)\z})
+    next unless legacy && rest.empty? && second == 'https://cloudflare-dns.com/dns-query#' + legacy[1]
+    if key == 'direct-nameserver'
+      follow = 'direct-nameserver-follow-policy'
+      if profile_dns.key?(follow)
+        config['dns'][follow] = profile_dns[follow]
+      else
+        config['dns'].delete(follow)
+      end
+    end
+    if profile_dns.key?(key)
+      config['dns'][key] = profile_dns[key]
+    elsif key == 'nameserver'
+      fallback = Array(profile_dns['default-nameserver'])
+      fallback = dns if fallback.empty?
+      config['dns'][key] = fallback unless fallback.empty?
+    else
+      config['dns'].delete(key)
+    end
+  end
+  config['dns'].merge!(dns_patch) do |key, current, value|
+    key == 'nameserver-policy' && current.is_a?(Hash) ? current.merge(value) : value
+  end
   if single_label_real
-    config['dns']['fake-ip-filter'] = (Array(config['dns']['fake-ip-filter']) + ['*']).uniq
+    config['dns']['fake-ip-filter'] = (Array(config['dns']['fake-ip-filter']) + real_names).uniq
   end
   if optional_command('uci', '-q', 'get', 'openclash.nradio_postinstall_dns.enable') == '1'
     config['mode'] = 'rule'
     config['ipv6'] = true
     config['dns'].merge!('enable' => true, 'ipv6' => true,
                          'listen' => '0.0.0.0:' + optional_command('uci', '-q', 'get', 'openclash.config.dns_port'))
+    # A firewall reload applies the UCI pool to interception only. The
+    # running Fake-IP resolver needs the same pool to answer AAAA queries.
+    if config['dns']['enhanced-mode'] == 'fake-ip' &&
+       optional_command('uci', '-q', 'get', 'openclash.config.en_mode').start_with?('fake-ip')
+      pool = optional_command('uci', '-q', 'get', 'openclash.config.fakeip_range6')
+      config['dns']['fake-ip-range6'] = pool unless pool.empty? || pool == '0'
+    end
   end
   groups.each { |item| item['collectdata'] = false if item['type'] == 'smart' }
   text = YAML.dump(config)
@@ -32317,7 +33380,9 @@ def synchronize_openclash(dns, prepare: false)
   write_changed(runtime, text, File.stat(runtime).mode & 0o777)
   # Apply the existing running YAML through the core API; do not stop/restart
   # OpenClash, rebuild its firewall or clear established connections.
-  return result.merge('changed' => true, 'reloaded' => false) if optional_command('pidof', 'clash').empty?
+  if optional_command('pidof', 'clash', 'clash_meta', 'mihomo').empty?
+    return result.merge('changed' => true, 'reloaded' => false)
+  end
   port = optional_command('uci', '-q', 'get', 'openclash.config.cn_port')
   port = '9090' if port.empty?
   secret = config['secret'].to_s
@@ -32337,12 +33402,20 @@ def synchronize_openclash(dns, prepare: false)
   result.merge('changed' => true, 'reloaded' => true)
 end
 
+# Reuse the map only after AdGuard acknowledged this exact generation.
+# Routes and core settings are still reconciled on every lease event.
+def file_generation(path)
+  stat = File.stat(path)
+  [stat.ino, stat.size, stat.mtime.to_i, stat.mtime.nsec]
+rescue Errno::ENOENT
+  nil
+end
+
 def synchronize(config_path = nil)
   dns, sources = peer_resolvers
   # Reconcile even when the DNS list is unchanged: leases can change device,
   # source address or gateway, and lost WAN routes must not survive ifdown.
   interfaces_changed = synchronize_dns_interfaces(dns, sources)
-  raise 'no active WAN peer-provided resolver' if dns.empty?
   begin
     oc_state = synchronize_openclash(dns)
   rescue StandardError => error
@@ -32352,18 +33425,31 @@ def synchronize(config_path = nil)
     system('logger', '-t', TAG, error.message)
     oc_state = { 'error' => error.message }
   end
-  domains = File.readlines(DOMAIN_FILE).map(&:strip).reject { |line| line.empty? || line.start_with?('#') }
-  raise 'domestic domain list is empty' if domains.empty?
   # During joint settings AdGuard is stopped. Configure its existing YAML
   # directly; dashboard login and HTTP startup are not prerequisites.
-  config = config_path && YAML.load_file(config_path)
+  config = config_path && NRadioYaml.load(File.read(config_path))
   current = config_path ? config.fetch('dns') : JSON.parse(api('dns_info'))
   defaults = Array(current['upstream_dns']).reject { |line| line.start_with?('[/') }
   raise 'existing OpenClash DNS upstream missing' if defaults.empty?
+  stamp = '/var/run/nradio-adguard-map.state'
+  bootstrap = dns.empty? ? Array(current['bootstrap_dns']) : dns
+  settings_match = current['upstream_dns_file'] == UPSTREAM_FILE &&
+                   current['bootstrap_dns'] == bootstrap && current['upstream_mode'] == 'parallel'
+  state = { 'interfaces_changed' => interfaces_changed, 'openclash' => oc_state, 'dns' => dns, 'sources' => sources }
+  # Capture the input versions before reading: a concurrent list replacement
+  # must invalidate this generation, even if it arrives during the API call.
+  inputs = [1, dns, defaults, file_generation(DOMAIN_FILE), file_generation(SCOPED_FILE)]
+  signature = JSON.generate([inputs, file_generation(UPSTREAM_FILE)])
+  if settings_match && File.size?(UPSTREAM_FILE) && File.file?(stamp) && File.read(stamp) == signature
+    puts JSON.generate(state.merge('changed' => false))
+    return
+  end
+  domains = File.readlines(DOMAIN_FILE).map(&:strip).reject { |line| line.empty? || line.start_with?('#') }
+  raise 'domestic domain list is empty' if domains.empty?
   scoped = File.file?(SCOPED_FILE) ? File.readlines(SCOPED_FILE).map(&:strip).grep(/\A\[\//) : []
   # Existing scoped resolvers run AFTER AdGuard filtering. Domestic names always
   # follow the current peer DNS, including a more specific old DNS exception.
-  domestic = domains.each_with_object({}) { |domain, set| set[domain] = true }
+  domestic = scoped.empty? ? {} : domains.each_with_object({}) { |domain, set| set[domain] = true }
   endpoints = dns.map { |ip| ip.include?(':') ? '[' + ip + ']:53' : ip }.join(' ')
   scoped = scoped.flat_map do |line|
     match = line.match(%r{\A\[/(.+)/\](.+)\z})
@@ -32374,32 +33460,22 @@ def synchronize(config_path = nil)
       # Local names and dnsmasq ipset/nftset exceptions must retain their local
       # resolver. Other domestic scoped upstreams still follow the current WAN.
       local_dns = match[2].split.all? { |endpoint| ['127.0.0.1:53', '[::1]:53'].include?(endpoint) }
-      cn = !local_dns && parts.each_index.any? { |i| domestic[parts[i..-1].join('.')] }
+      cn = !dns.empty? && !local_dns && parts.each_index.any? { |i| domestic[parts[i..-1].join('.')] }
       "[/#{domain}/]#{cn ? endpoints : match[2]}"
     end
   end
-  upstreams = defaults + domains.each_slice(80).map { |group| "[/#{group.join('/')}/]#{endpoints}" } + scoped
+  domestic_rules = dns.empty? ? [] : domains.each_slice(80).map { |group| "[/#{group.join('/')}/]#{endpoints}" }
+  upstreams = defaults + domestic_rules + scoped
   generated = "# Generated from current WAN DHCP DNS; no region or carrier DNS is preset.\n" + upstreams.join("\n") + "\n"
-  file_changed = !File.file?(UPSTREAM_FILE) || File.binread(UPSTREAM_FILE) != generated
-  if !file_changed && current['upstream_dns_file'] == UPSTREAM_FILE && current['bootstrap_dns'] == dns && current['upstream_mode'] == 'parallel'
-    puts JSON.generate('changed' => false, 'interfaces_changed' => interfaces_changed, 'openclash' => oc_state, 'dns' => dns, 'sources' => sources)
-    return
-  end
-  if file_changed
-    File.open(UPSTREAM_FILE + '.new', 'wb', 0644) do |file|
-      file.write(generated)
-      file.flush
-      file.fsync
-    end
-    File.rename(UPSTREAM_FILE + '.new', UPSTREAM_FILE)
-  end
+  File.unlink(stamp) if File.file?(stamp)
+  write_changed(UPSTREAM_FILE, generated, 0644)
   # AdGuard limits API bodies to 64 KiB; keep the domain map in its native file.
   # Race the current DHCP resolvers so one lost reply cannot hold all retries.
   # The default overseas endpoint remains the existing OpenClash resolver.
   # Include the file even for a mode-only change: AdGuard v0.107.79 saves
   # upstream_mode alone without rebuilding its running DNS proxy.
   if config_path
-    current.merge!('upstream_dns_file' => UPSTREAM_FILE, 'bootstrap_dns' => dns, 'upstream_mode' => 'parallel')
+    current.merge!('upstream_dns_file' => UPSTREAM_FILE, 'bootstrap_dns' => bootstrap, 'upstream_mode' => 'parallel')
     mode = File.stat(config_path).mode & 0o777
     File.open(config_path + '.new', 'wb', mode) do |file|
       file.write(YAML.dump(config))
@@ -32408,10 +33484,15 @@ def synchronize(config_path = nil)
     end
     File.rename(config_path + '.new', config_path)
   else
-    api('dns_config', 'upstream_dns_file' => UPSTREAM_FILE, 'bootstrap_dns' => dns, 'upstream_mode' => 'parallel')
+    api('dns_config', 'upstream_dns_file' => UPSTREAM_FILE, 'bootstrap_dns' => bootstrap, 'upstream_mode' => 'parallel')
+    begin
+      write_changed(stamp, JSON.generate([inputs, file_generation(UPSTREAM_FILE)]))
+    rescue SystemCallError => error
+      warn "无法缓存 DNS 同步状态：#{error.message}"
+    end
   end
   system('logger', '-t', TAG, "Updated domestic DNS from DHCP: #{dns.join(' ')}")
-  puts JSON.generate('changed' => true, 'interfaces_changed' => interfaces_changed, 'openclash' => oc_state, 'dns' => dns, 'sources' => sources, 'domains' => domains.length)
+  puts JSON.generate(state.merge('changed' => true, 'domains' => domains.length))
 end
 
 attempts = ARGV.include?('--startup') ? 24 : 1
@@ -32419,9 +33500,17 @@ attempts.times do |attempt|
   begin
     File.open('/var/run/nradio-cn-dns.lock', File::RDWR | File::CREAT, 0600) do |lock|
       # Read the live lease after obtaining the lock. Release it before retrying.
-      unless lock.flock(File::LOCK_EX | File::LOCK_NB)
-        warn '等待正在运行的国内 DNS 同步完成...'
-        raise '无法获取国内 DNS 同步锁' unless lock.flock(File::LOCK_EX)
+      acquired = 16.times.any? do
+        next true if lock.flock(File::LOCK_EX | File::LOCK_NB)
+        sleep 0.25
+        false
+      end
+      unless acquired
+        # Coalesce interface events. The watcher retries after the owner exits.
+        File.write('/var/run/nradio-cn-dns.retry', "1\n")
+        raise '国内 DNS 正在同步' if ARGV.include?('--startup')
+        warn '国内 DNS 正在同步，已安排重试。'
+        exit 20
       end
       if %w[--tune --prepare-openclash].include?(ARGV[0])
         configure_core_settings
@@ -32443,55 +33532,133 @@ attempts.times do |attempt|
   end
 end
 NRADIO_CN_DNS_SYNC_RUBY
-    chmod 700 /usr/libexec/nradio-cn-dns-sync.rb.new || return 1
-    mv -f /usr/libexec/nradio-cn-dns-sync.rb.new /usr/libexec/nradio-cn-dns-sync.rb || return 1
-    cat > /etc/hotplug.d/iface/95-nradio-cn-dns <<'NRADIO_CN_DNS_HOTPLUG' || return 1
-#!/bin/sh
-case "${ACTION:-}" in
-    ifup|ifupdate|ifdown) ;;
-    *) exit 0 ;;
-esac
-[ -f /etc/AdGuardHome-cn-domains.txt ] || exit 0
-/usr/bin/ruby /usr/libexec/nradio-cn-dns-sync.rb >/dev/null 2>&1 &
-NRADIO_CN_DNS_HOTPLUG
-    cat > /etc/init.d/nradio-cn-dns <<'NRADIO_CN_DNS_INIT' || return 1
-#!/bin/sh /etc/rc.common
-START=99
-USE_PROCD=1
+    } > "$1" || return 1
+    install_joint_component "$1" /usr/libexec/nradio-cn-dns-sync.rb 700
+)
 
-start_service() {
-    procd_open_instance
-    procd_set_param command /usr/bin/ruby /usr/libexec/nradio-cn-dns-sync.rb --startup
-    procd_set_param stdout 1
-    procd_set_param stderr 1
-    procd_close_instance
-}
-NRADIO_CN_DNS_INIT
-    chmod 755 /etc/hotplug.d/iface/95-nradio-cn-dns /etc/init.d/nradio-cn-dns || return 1
-    /etc/init.d/nradio-cn-dns enable || return 1
-    ensure_openclash_core_arch || log '提示: 未取得当前处理器架构，保留已有内核更新选项。'
-    ruby /usr/libexec/nradio-cn-dns-sync.rb --prepare-openclash || return 1
-    [ "${1:-}" != '--prepare' ] || return 0
-    ruby /usr/libexec/nradio-cn-dns-sync.rb || return 1
-    log '国内 DNS: 经 AdGuard 过滤后使用当前 WAN DHCP 下发的 DNS；开机、续租和线路事件自动同步。'
-    log '海外 DNS: 沿用 OpenClash；节点分流规则、双线权重与出口设置不变。'
+configure_joint_querylog_storage() (
+    [ -x /etc/init.d/AdGuardHome ] && [ -x /etc/init.d/openclash ] || return 0
+    config=$(uci -q get 'AdGuardHome.@AdGuardHome[0].configpath') || config=''
+    workdir=$(uci -q get 'AdGuardHome.@AdGuardHome[0].workdir') || workdir=''
+    {
+        emit_nradio_yaml_reader && cat <<'NRADIO_JOINT_QUERYLOG'
+config, workdir = ARGV
+settings = File.file?(config) ? NRadioYaml.load(File.read(config)) : {}
+configured = settings.to_h.dig('querylog', 'dir_path').to_s
+dir = File.expand_path(configured.empty? ? 'data' : configured, workdir)
+target = dir
+mounts = %w[/mnt/app_data /mnt/storage/data]
+managed = (mounts + ['/tmp']).map { |base| File.join(base, 'nradio-adguard-querylog') }
+root_devices = ['/', '/overlay'].select { |p| File.directory?(p) }.map { |p| File.stat(p).dev }
+if managed.include?(dir) || (dir == File.expand_path('data', workdir) && root_devices.include?(File.stat(workdir).dev))
+  mounted = File.readlines('/proc/mounts').map(&:split)
+  base = mounts.find do |path|
+    mounted.any? { |source, point, _, opts| point == path && source.start_with?('/dev/') && opts.split(',').include?('rw') } &&
+      !root_devices.include?(File.stat(path).dev) && File.writable?(path)
+  end
+  target = File.join(base || '/tmp', 'nradio-adguard-querylog')
+  Dir.mkdir(target, 0700) unless File.exist?(target)
+  raise '查询日志目录无效' unless File.directory?(target) && !File.symlink?(target)
+end
+
+cleanup = <<~'QUERYLOG_CLEANER'
+ARGV.each do |directory|
+  next unless File.directory?(directory)
+  Dir.children(directory).each do |name|
+    dated = name.match?(/\Aquerylog\.json(?:\.1)?-\d{8}(?:\.gz)?\z/)
+    next unless dated || %w[querylog.json querylog.json.1].include?(name)
+    path = File.join(directory, name)
+    begin
+      stat = File.lstat(path)
+      next unless stat.file? && stat.nlink == 1
+      if dated
+        File.unlink(path)
+        warn "已删除旧轮转查询日志 #{path}（#{stat.size / 1024} KiB）。"
+      elsif stat.size > 512 * 1024
+        File.open(path, File::WRONLY | File::NOFOLLOW) do |f|
+          current = f.stat
+          f.truncate(0) if current.file? && current.nlink == 1 && current.size > 512 * 1024
+        end
+        warn "已清理查询日志 #{path}（#{stat.size / 1024} KiB）。"
+      end
+    rescue Errno::ENOENT
+      # AdGuard may rotate the file while the preset runs.
+    end
+  end
+end
+QUERYLOG_CLEANER
+raise '查询日志清理失败' unless system('ruby', '-e', cleanup, '--', *[dir, target].uniq)
+# stdout passes only a changed directory to the existing AdGuard stop/write/start path.
+puts target unless target == dir
+
+helper = '/usr/libexec/nradio-adguard-querylog.rb'
+text = "ARGV << #{target.dump} if ARGV.empty?\n" + cleanup
+unless File.file?(helper) && File.binread(helper) == text.b
+  Dir.mkdir(File.dirname(helper), 0755) unless File.directory?(File.dirname(helper))
+  tmp = helper + ".#{Process.pid}.new"
+  begin
+    File.open(tmp, 'wb', 0600) { |f| f.write(text); f.flush; f.fsync }
+    File.rename(tmp, helper)
+  ensure
+    File.unlink(tmp) if File.file?(tmp)
+  end
+end
+cron = IO.popen(['crontab', '-l'], &:read)
+raise '无法读取已有计划任务' unless $?.success? || !File.exist?('/etc/crontabs/root')
+tag = '# nradio-adguard-querylog'
+entry = "*/5 * * * * /usr/bin/ruby #{helper} #{tag}\n"
+entries = cron.lines.reject { |line| line.rstrip.end_with?(tag) }
+entries[-1] += "\n" if entries.last && !entries.last.end_with?("\n")
+updated = entries.join + entry
+if updated != cron
+  IO.popen(['crontab', '-'], 'w') { |io| io.write(updated) }
+  raise '查询日志轮转计划写入失败' unless $?.success?
+end
+legacy = '/etc/logrotate.d/adguardhome-querylog'
+if File.file?(legacy)
+  header, *options = File.readlines(legacy).map(&:strip)
+  if header.to_s.end_with?('/querylog.json.1" {') && options.include?('size 512k') && options.include?('rotate 0')
+    File.unlink(legacy)
+  end
+end
+warn "查询日志将移至 #{target}，每 5 分钟清理超过 512 KiB 的日志。" if target != dir
+NRADIO_JOINT_QUERYLOG
+    } | ruby - "${config:-/etc/AdGuardHome.yaml}" "${workdir:-/usr/bin/AdGuardHome}"
 )
 
 # 联合配置模块：国内双栈绕过、过滤后动态DNS；外网探测只报告结果，不切换节点。
 apply_openclash_adguard_preset() (
-    local enable_mwan=false
-    if [ "$(detect_current_nradio_model_quiet)" = 'NRadio_C5800-688' ]; then
-        enable_mwan=true
+    # The settings menu can run alongside the package installer. Serialize
+    # only other writers of this preset and keep the lock out of its services.
+    if command -v flock >/dev/null 2>&1; then
+        exec 8>>/var/run/nradio-joint-preset.lock || return 1
+        if ! flock -n 8; then
+            log '联合设置正在运行，保留当前任务。'
+            return 20
+        fi
     fi
-    log "正在应用 OpenClash + AdGuard 联合设置..."
-    if [ "${1:-}" != '--install-mwan' ]; then
-        install_nradio_cn_dns_split --prepare || return $?
+    run_openclash_adguard_preset "$@" 8>&-
+)
+
+run_openclash_adguard_preset() (
+    joint_rb=$(mktemp /tmp/nradio-joint-preset.XXXXXX) || return 1
+    trap 'rm -f "$joint_rb"' EXIT
+    # Only 1 > 11 adds the other TNC endpoints used by both Douyin APKs.
+    joint_tnc="$NRADIO_ADG_EXCEPTIONS @@|tnc0-aliec2.zijieapi.com| @@|tnc0-alisc1.zijieapi.com| @@|tnc3-alisc1.zijieapi.com| @@|tnc3-bjlgy.zijieapi.com|"
+    # Refresh only an existing joint DNS helper during a C5800 multi-WAN repair.
+    # Reuse the staging file before rendering the preset. Keep lists and UCI intact.
+    if [ "${1:-}" = '--install-mwan' ] && [ -f /usr/libexec/nradio-cn-dns-sync.rb ] &&
+       [ "$(detect_current_nradio_model_quiet)" = 'NRadio_C5800-688' ]; then
+        install_nradio_cn_dns_helper "$joint_rb" || log '运营商 DNS 同步器更新失败，保留原版本。'
     fi
-    mkdir -p /usr/libexec || return 1
     {
-        printf 'NRADIO_JOINT_MWAN_ENABLED = %s\n' "$enable_mwan" &&
+        emit_nradio_c5800_wan &&
+        printf 'NRADIO_ANTIAD_URL = "%s"\nNRADIO_ANTIAD_OLD_URL = "%s"\nNRADIO_ANTIAD_ID = %s\nNRADIO_TNC_RULES = %%w[%s].freeze\n' \
+            "$NRADIO_ANTIAD_URL" "$NRADIO_ANTIAD_OLD_URL" "$NRADIO_ANTIAD_ID" "$joint_tnc" &&
+        emit_nradio_yaml_reader &&
         cat <<'NRADIO_JOINT_PRESET_RUBY'
-require 'yaml'
+
+NRADIO_ADG_EXCEPTIONS = (NRADIO_TNC_RULES + ['@@|api.installer.xiaomi.com|']).freeze
 
 class PresetError < StandardError; end
 
@@ -32499,23 +33666,7 @@ module PresetData
   module_function
 
   def yaml(text)
-    # Go YAML writes bare IPv6 `::1/128`; Psych treats ':' as a Ruby Symbol.
-    # Mark only untagged colon/date scalars as strings, then use safe_load.
-    document = YAML.parse_stream(text)
-    return nil if document.children.empty?
-    raise PresetError, '仅支持单个 YAML 文档。' unless document.children.length == 1
-    visit = lambda do |node|
-      if node.is_a?(Psych::Nodes::Scalar) && node.tag.nil? && node.plain &&
-         (node.value.start_with?(':') || node.value.match?(/\A\d{4}-\d{2}-\d{2}(?:[Tt ]|\z)/))
-        node.tag = 'tag:yaml.org,2002:str'
-        node.plain = false
-        node.quoted = true
-        node.style = Psych::Nodes::Scalar::DOUBLE_QUOTED
-      end
-      Array(node.children).each { |child| visit.call(child) } if node.respond_to?(:children)
-    end
-    visit.call(document)
-    YAML.safe_load(document.to_yaml, permitted_classes: [], permitted_symbols: [], aliases: true)
+    NRadioYaml.load(text)
   rescue StandardError
     raise PresetError, 'YAML/JSON 无法解析；请检查语法。'
   end
@@ -32632,7 +33783,52 @@ module PresetData
     end
     filtering['protection_enabled'] = true
     filtering['filtering_enabled'] = true
+    rules = adguard_rules(c['user_rules'])
+    c['user_rules'] = rules if rules
+    entry, desired = antiad_filter(c)
+    if entry
+      entry.merge!(desired)
+    elsif desired && (Array(c['filters']) + Array(c['whitelist_filters'])).none? { |f| f['id'].to_s == NRADIO_ANTIAD_ID.to_s }
+      (c['filters'] ||= []) << desired.merge('id' => NRADIO_ANTIAD_ID)
+    end
     c
+  end
+
+  # Keep comments, duplicates and ordering in existing user rules intact.
+  def adguard_rules(rules, exceptions = NRADIO_ADG_EXCEPTIONS)
+    rules = [] if rules.nil?
+    return unless rules.is_a?(Array) && rules.all? { |line| line.is_a?(String) }
+    rules + (exceptions - rules.map(&:strip))
+  end
+
+  # Match only the shipped ID + URL pairs. A user's list may reuse a default
+  # ID or have the same display name as one of the bundled lists.
+  BUNDLED_FILTERS = {
+    '1' => %w[https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt],
+    '2' => %w[https://adaway.org/hosts.txt https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt],
+    '3' => %w[https://hosts-file.net/ad_servers.txt],
+    '4' => %w[https://www.malwaredomainlist.com/hostslist/hosts.txt],
+    '1575018007' => %w[https://raw.githubusercontent.com/vokins/yhosts/master/data/tvbox.txt],
+    '1575618240' => %w[https://hosts.nfz.moe/full/hosts],
+    '1575618241' => %w[https://hosts.nfz.moe/basic/hosts],
+    '1575618242' => %w[http://sbc.io/hosts/hosts],
+    '1575618243' => %w[http://sbc.io/hosts/alternates/fakenews-gambling-porn-social/hosts],
+    NRADIO_ANTIAD_ID.to_s => [NRADIO_ANTIAD_OLD_URL]
+  }.freeze
+
+  def antiad_filter(settings)
+    return unless settings.is_a?(Hash)
+    %w[filters whitelist_filters].each do |key|
+      list = settings[key]
+      return unless list.nil? || (list.is_a?(Array) && list.all? { |f| f.is_a?(Hash) })
+    end
+    return if Array(settings['whitelist_filters']).any? { |f| [NRADIO_ANTIAD_URL, NRADIO_ANTIAD_OLD_URL].include?(f['url']) }
+    filters = Array(settings['filters'])
+    entry = filters.find { |f| f['url'] == NRADIO_ANTIAD_URL }
+    entry ||= filters.find { |f| f['id'].to_s == NRADIO_ANTIAD_ID.to_s && f['url'] == NRADIO_ANTIAD_OLD_URL }
+    name = entry && entry['name'].to_s
+    name = 'anti-AD' if name.to_s.empty? || name == 'anti-AD(Adblock+neohosts+yhosts+cjxlist+adhlist)'
+    [entry, { 'url' => NRADIO_ANTIAD_URL, 'name' => name, 'enabled' => true }]
   end
 
   def adguard_scoped_servers(values, dns_port, upstream_port)
@@ -32689,14 +33885,21 @@ module PresetData
 end
 
 class NRadioPreset
+  PHONE_FILTER = 'https://bufanche.com/downloads/privacy-blocklist/adguard-A.txt'.freeze
   MODULE_NAME = 'nradio-postinstall-dns'.freeze
   MODULE_SECTION = 'nradio_postinstall_dns'.freeze
+  DNS_READY = '/var/run/nradio-adg-ready'.freeze
+  DNS_RETRY = '/var/run/nradio-adg-retry'.freeze
+  DNS_APPLY = '/var/run/nradio-adg-apply'.freeze
+  FW_RETRY = '/var/run/nradio-oc-firewall-retry'.freeze
+  DNS_REPAIR = '/var/run/nradio-dnsmasq-repair'.freeze
+  ADG_START = '/var/run/nradio-adg-start'.freeze
   DNS_PROBE = <<'DNS_PROBE_LUA'
 local n = require "nixio"
 local host = arg[2] or "127.0.0.1"
 local s = n.socket(host:find(":", 1, true) and "inet6" or "inet", "dgram")
 if not s then os.exit(1) end
-s:setsockopt("socket", "rcvtimeo", 3)
+s:setsockopt("socket", "rcvtimeo", tonumber(arg[5]) or 3)
 if not s:connect(host, tonumber(arg[1])) then s:close(); os.exit(1) end
 local labels = {}
 for label in (arg[3] or "www.baidu.com"):gmatch("[^.]+") do
@@ -32711,7 +33914,32 @@ if not r or #r < 12 or r:byte(1) ~= 78 or r:byte(2) ~= 82 or
    r:byte(3) < 128 or r:byte(4) % 16 ~= 0 or r:byte(7) * 256 + r:byte(8) == 0 then
   os.exit(1)
 end
-io.write("ready")
+-- A CNAME alone, an empty reply or a filtered null address is not an A/AAAA answer.
+local function skipname(pos)
+  while pos <= #r do
+    local len = r:byte(pos)
+    if len == 0 then return pos + 1 end
+    if len >= 192 then return pos + 2 end
+    if len > 63 then break end
+    pos = pos + len + 1
+  end
+  os.exit(1)
+end
+if r:sub(5,6) ~= q:sub(5,6) or r:sub(13,#q):lower() ~= q:sub(13):lower() then os.exit(1) end
+local pos = #q + 1
+for i = 1, r:byte(7) * 256 + r:byte(8) do
+  pos = skipname(pos)
+  if pos + 9 > #r then break end
+  local len = r:byte(pos+8) * 256 + r:byte(pos+9)
+  local bytes = r:sub(pos+10,pos+9+len)
+  if r:sub(pos,pos+3) == string.char(0,qtype,0,1) and #bytes == len and
+     len == (qtype == 1 and 4 or 16) and bytes ~= string.rep(string.char(0),len) then
+    io.write("ready")
+    return
+  end
+  pos = pos + 10 + len
+end
+os.exit(1)
 DNS_PROBE_LUA
 
   def initialize(args)
@@ -32719,9 +33947,13 @@ DNS_PROBE_LUA
     while (arg = args.shift)
       case arg
       when '--apply' then @options[:mode] = 'apply'
+      when '--check' then @options[:mode] = 'check'
       when '--refresh-cpe-dns' then @options[:mode] = 'refresh-cpe-dns'
       when '--install-mwan' then @options[:mode] = 'install-mwan'
+      when '--douyin-only' then @options[:mode] = 'douyin-only'
+      when '--adguard-phone-privacy' then @options[:mode] = 'phone-privacy'
       when '--refresh-mwan' then @options[:mode] = 'refresh-mwan'
+      when '--resume-dns' then @options[:mode] = 'resume-dns'
       when '--mwan-status' then @options[:mode] = 'mwan-status'
       when '--yaml', '--password-file', '--adguard-user', '--lan-zone', '--timeout'
         value = args.shift
@@ -32796,12 +34028,21 @@ DNS_PROBE_LUA
     args = ['curl', '-sS', '--noproxy', '*', '--connect-timeout', '5', '--max-time', timeout.to_s,
             '-X', method, '-w', "\n%{http_code}"]
     args += ['-H', 'Authorization: Bearer ' + auth] if auth && !auth.empty?
-    args += ['-u', basic] if basic
     args += ['-H', 'Cookie: ' + cookie] if cookie && !cookie.empty?
     args << '-i' if headers
-    args += ['-H', 'Content-Type: application/json', '--data-binary', '@-'] if data
+    input = data && PresetData.json(data)
+    args += ['-H', 'Content-Type: application/json'] if data
+    if basic
+      # Keep the local AdGuard credential out of curl's process arguments.
+      args += ['--config', '-']
+      config = "header = \"Authorization: Basic #{[basic].pack('m0')}\"\n"
+      config << "data-binary = #{PresetData.json(input)}\n" if data
+      input = config
+    elsif data
+      args += ['--data-binary', '@-']
+    end
     args << url
-    out, ok = capture(*args, input: data && PresetData.json(data))
+    out, ok = capture(*args, input: input)
     body, _, status = out.rpartition("\n")
     [status.to_i, body, ok]
   end
@@ -32812,26 +34053,179 @@ DNS_PROBE_LUA
     PresetData.yaml(body)
   end
 
-  def dns_ready(port, host = '127.0.0.1', domain = 'www.baidu.com', qtype = 1)
-    out, ok = capture('lua', '-', port.to_s, host, domain, qtype.to_s, input: DNS_PROBE)
+  def dns_ready(port, host = '127.0.0.1', domain = 'www.baidu.com', qtype = 1, timeout = 3)
+    out, ok = capture('lua', '-', port.to_s, host, domain, qtype.to_s, timeout.to_s, input: DNS_PROBE)
     ok && out == 'ready'
   end
 
+  def pending(message)
+    @pending = true
+    log '[待确认] ' + message
+  end
+
+  def try_lock(lock)
+    12.times do
+      return true if lock.flock(File::LOCK_EX | File::LOCK_NB)
+      sleep 0.25
+    end
+    false
+  end
+
+  # A PID and an unrelated port 554 socket do not identify a DNS server.
+  def adguard_owner
+    port = ':%04X' % @adg_dns_port
+    pids = capture('pidof', 'AdGuardHome').first.split.grep(/\A\d+\z/)
+    return if pids.empty?
+    sockets = %w[udp tcp].map do |proto|
+      [proto, proto + '6'].flat_map do |table|
+        path = '/proc/net/' + table
+        next [] unless File.readable?(path)
+        File.foreach(path).filter_map do |line|
+          fields = line.split
+          next unless fields[1].to_s.match?(/\A0+#{port}\z/)
+          next if proto == 'tcp' && fields[3] != '0A'
+          "socket:[#{fields[9]}]"
+        end
+      end
+    end
+    pids.find do |pid|
+      fds = Dir.glob("/proc/#{pid}/fd/*").filter_map { |fd| File.readlink(fd) rescue nil }
+      sockets.all? { |inodes| !(fds & inodes).empty? }
+    end
+  rescue SystemCallError
+    nil
+  end
+
+  def resolver_responds?(port, host = '127.0.0.1')
+    %w[www.baidu.com www.qq.com www.google.com].any? { |domain| dns_ready(port, host, domain, 1, 1) }
+  end
+
+  def prepare_dns_cutover
+    @verified_pid = nil
+    pid = adguard_owner
+    return false unless pid && resolver_responds?(@adg_dns_port)
+    ipv6 = File.readable?('/proc/net/if_inet6') &&
+           File.foreach('/proc/net/if_inet6').any? { |line| line.start_with?('00000000000000000000000000000001 ') }
+    return false if ipv6 && !resolver_responds?(@adg_dns_port, '::1')
+    return false unless adguard_owner == pid
+    @verified_pid = pid
+    true
+  end
+
   def recover_dns
-    # A failed installation must never turn filtering into an optional bypass.
-    # Before cutover, dnsmasq still has its original upstream. Pointing it at
-    # AdGuard here can cause an outage when AdGuard setup was the failed stage.
-    return unless @dns_cutover_started && @dnsmasq && @adg_dns_port
-    upstream = '127.0.0.1#' + @adg_dns_port.to_s
-    d = @dnsmasq.first
-    list(d + '.server', [upstream])
-    set(d + '.port', 53)
-    set(d + '.noresolv', 1)
-    command('uci', 'commit', 'dhcp')
-    command('/etc/init.d/dnsmasq', 'restart')
-    warn(dns_ready(53) ? '[DNS] 保持AdGuard过滤链：' + upstream : '[DNS] AdGuard链尚未恢复；保留过滤路径，不改接OpenClash或运营商DNS。')
+    return unless @dns_cutover_started
+    File.write(DNS_RETRY, "1\n")
+    # Never force an unverified upstream during error recovery.
+    return unless prepare_dns_cutover
+    ensure_dnsmasq(false)
   rescue PresetError, SystemCallError, IOError => e
     warn '[DNS] 恢复失败：' + e.message
+  end
+
+  def clear_flag(path)
+    File.unlink(path) if File.file?(path)
+  rescue Errno::ENOENT
+    nil
+  end
+
+  def ensure_dnsmasq(changed)
+    running = capture('pidof', 'dnsmasq')[1]
+    if !changed && running && resolver_responds?(53)
+      clear_flag(DNS_REPAIR)
+      return true
+    end
+    return false unless @verified_pid && adguard_owner == @verified_pid
+    # Retry probes, not service restarts, while the same failure persists.
+    return false if !changed && File.file?(DNS_REPAIR) && File.read(DNS_REPAIR).strip == @verified_pid
+    File.write(DNS_REPAIR, @verified_pid + "\n")
+    command('/etc/init.d/dnsmasq', 'restart')
+    sleep 0.3
+    return false unless resolver_responds?(53)
+    clear_flag(DNS_REPAIR)
+    true
+  rescue PresetError => error
+    warn '[DNS] ' + error.message
+    false
+  end
+
+  def activate_dns(changed)
+    healthy = ensure_dnsmasq(changed)
+    unless @verified_pid && adguard_owner == @verified_pid
+      defer_dns
+      pending 'AdGuard 正在重启，后台将恢复接管。'
+      return
+    end
+    if changed || File.file?(DNS_APPLY) || !File.file?(DNS_READY) || File.read(DNS_READY).strip != @verified_pid
+      write_file(DNS_READY, @verified_pid + "\n")
+      begin
+        command('/etc/firewall.nradio-adg-dns')
+      rescue PresetError => error
+        clear_flag(DNS_READY)
+        File.write(DNS_RETRY, "1\n")
+        pending "DNS 重定向待重试：#{error.message}"
+        return
+      end
+    end
+    if healthy
+      clear_flag(DNS_RETRY)
+    else
+      File.write(DNS_RETRY, "1\n")
+      pending 'dnsmasq 重启后仍未应答，后台将复查。' if @options[:mode] == 'apply'
+    end
+  end
+
+  def defer_dns
+    File.write(DNS_RETRY, "1\n")
+    # Do not drop a working filter on transient loss of the external network.
+    if File.file?(DNS_READY) && File.read(DNS_READY).strip != adguard_owner
+      clear_flag(DNS_READY)
+      capture('/etc/firewall.nradio-adg-dns', '0')
+    end
+  end
+
+  # Only the watcher retries. Firewall and service hooks never wait for DNS.
+  def resume_dns
+    File.open('/var/run/nradio-joint-preset.lock', File::RDWR | File::CREAT, 0600) do |lock|
+      unless lock.flock(File::LOCK_EX | File::LOCK_NB)
+        File.write(DNS_RETRY, "1\n")
+        return
+      end
+      @oc = 'openclash.config'
+      @adg = 'AdGuardHome.AdGuardHome'
+      @adg_dns_port = 554
+      @fw4 = capture('sh', '-c', 'command -v fw4')[1]
+      reconcile_firewall if File.file?(FW_RETRY)
+      applying = File.file?(DNS_APPLY)
+      # Do not re-probe DNS on every firewall-only retry.
+      return if File.file?(FW_RETRY) && !applying && !File.file?(DNS_RETRY) && File.file?(DNS_READY)
+      managed = get(@adg + '.nradio_client_dns') == '1' && get(@adg + '.redirect') == 'redirect'
+      unless get(@adg + '.enabled') == '1' && (applying || managed)
+        [DNS_APPLY, DNS_RETRY, DNS_READY, DNS_REPAIR, ADG_START].each { |path| clear_flag(path) }
+        return
+      end
+      unless prepare_dns_cutover
+        defer_dns
+        # Give procd a full cycle before a single recovery start. Never
+        # restart a running filter because a WAN lookup timed out.
+        if !capture('pidof', 'AdGuardHome')[1] && capture('/etc/init.d/AdGuardHome', 'enabled')[1]
+          if !File.file?(ADG_START)
+            File.write(ADG_START, "wait\n")
+          elsif File.read(ADG_START).strip == 'wait'
+            File.write(ADG_START, "started\n")
+            command('/etc/init.d/AdGuardHome', 'start')
+          end
+        end
+        return
+      end
+      clear_flag(ADG_START)
+      if applying
+        preflight
+        configure_cpe_refresh
+        cutover
+      else
+        activate_dns(false)
+      end
+    end
   end
 
   def wait_for(label)
@@ -32934,7 +34328,7 @@ ADG_SCOPED_OWNER
         'metric' => get('mwan3.' + member + '.metric', '1').to_i
       }
     end
-    ports = names.each_with_index.filter_map do |name, index|
+    ports = names.filter_map do |name|
 
       next if get('mwan3.' + name + '.enabled', '1') != '1'
       next if get('mwan3.' + name + '.family', 'ipv4') != 'ipv' + family.to_s
@@ -32942,10 +34336,14 @@ ADG_SCOPED_OWNER
       next unless item && item['up'] && !Array(item["ipv#{family}-address"]).empty?
       device = item['l3_device'].to_s
       next unless default_devices.include?(device)
-      state_path = '/var/run/mwan3/iface_state/' + name
-      next if File.file?(state_path) && File.read(state_path).strip != 'online'
-      { 'interface' => name, 'device' => device, 'mark' => '0x%x' % ((index + 1) * 256) }.merge(members.fetch(name, {}))
-    end.uniq { |p| p['device'] }
+      if defined?(C5800Wan)
+        next if C5800Wan.offline?(name, family)
+      else
+        state_path = '/var/run/mwan3/iface_state/' + name
+        next if File.file?(state_path) && File.read(state_path).strip != 'online'
+      end
+      { 'interface' => name, 'device' => device }.merge(members.fetch(name, {}))
+    end
     # Older/single-WAN firmware may not install mwan3 at all.
     unless present
       ports = interfaces.filter_map do |i|
@@ -32966,18 +34364,27 @@ ADG_SCOPED_OWNER
     ports = state['ports']
     label = ports.length == 1 ? '单出口' : ports.length == 2 ? '双出口' : ports.length.to_s + ' 个出口'
     log '上网模式：' + state['mode'] + '；在线 IPv' + state['family'].to_s + ' ' + label + '：' + ports.map { |p| p['interface'] + '/' + p['device'] }.join('、')
-    log '客户端/MAC 分流需单独适配：Mihomo 重建连接不携带原客户端 MAC，不能据此宣称原客户端固定出口生效。' if state['client_split']
+    log 'Mihomo 重建连接后不保留客户端 MAC，请核对固定出口。' if state['client_split']
   end
 
   def refresh_mwan_family(state)
     ipt = state['family'] == 6 ? 'ip6tables' : 'iptables'
     restore = state['family'] == 6 ? 'ip6tables-restore' : 'iptables-restore'
     output, iptables_ok = capture(ipt, '-w', '5', '-t', 'mangle', '-S', 'OUTPUT')
-    report_mwan(state) if NRADIO_JOINT_MWAN_ENABLED
+    report_mwan(state)
     return unless iptables_ok
     rules = output.lines.map(&:strip).select { |l| l.start_with?('-A OUTPUT ') }
     ours = rules.select { |l| l.end_with?(' -j nradio_clash_mwan') }
-    position = rules.reject { |l| ours.include?(l) }.index { |l| l.end_with?(' -j mwan3_hook') }
+    other_rules = rules - ours
+    position = other_rules.index { |l| l.end_with?(' -j mwan3_hook') }
+    # NROS installs both native hooks. Recover a missing OUTPUT hook only
+    # when the matching native PREROUTING hook and policy are still active.
+    missing_output = state['present'] && !position && !state['ports'].empty? &&
+      capture(ipt, '-w', '5', '-t', 'mangle', '-C', 'PREROUTING',
+              '-m', 'mark', '!', '--mark', '0x163', '-j', 'mwan3_hook')[1]
+    if missing_output
+      position = other_rules.index { |l| l.end_with?(' -j openclash_output') } || other_rules.length
+    end
     enabled = false
     if state['present'] && position
       native, native_ok = capture(ipt, '-w', '5', '-t', 'mangle', '-S', 'mwan3_hook')
@@ -33002,7 +34409,7 @@ ADG_SCOPED_OWNER
         text = "*mangle\n" + ours.map { |l| l.sub(/\A-A /, '-D ') }.join("\n") + "\nCOMMIT\n"
         raise PresetError, '多线出口旧接入移除失败。' unless capture(restore, '-w', '5', '--noflush', input: text)[1]
       end
-      log '出口适配：当前没有可接入的 IPv' + state['family'].to_s + ' mwan3/Mihomo 链，沿用系统路由。' if NRADIO_JOINT_MWAN_ENABLED
+      log "IPv#{state['family']} 出口：系统路由"
       return
     end
     chain = [
@@ -33014,21 +34421,44 @@ ADG_SCOPED_OWNER
     # Established packets already recover their WAN mark in native mwan3_hook.
     # Avoid repeating CONNMARK restore/save for every bulk-transfer packet.
     jump = '-m conntrack --ctstate NEW -m owner --uid-owner ' + owner[0] + ' --gid-owner ' + owner[1] + ' -m comment --comment nradio-openclash-mwan -j nradio_clash_mwan'
+    jumps = [jump]
+    if @uu_gid
+      jumps << '-m conntrack --ctstate NEW -m owner --gid-owner ' + @uu_gid + ' -m comment --comment nradio-uu-mwan -j nradio_clash_mwan'
+    end
     installed, = capture(ipt, '-w', '5', '-t', 'mangle', '-S', 'nradio_clash_mwan')
     installed_rules = installed.lines.map(&:strip).select { |l| l.start_with?('-A ') }
-    if ours == ['-A OUTPUT ' + jump] && rules.index(ours.first) == position && installed_rules == chain
-      log '出口适配：已接入当前 mwan3 策略；已有连接保持原出口。'
+    if !missing_output && ours == jumps.map { |j| '-A OUTPUT ' + j } && rules[position, jumps.length] == ours && installed_rules == chain
+      log "IPv#{state['family']} 出口：mwan3，已有连接保留原出口"
       return
     end
     text = ["*mangle", ':nradio_clash_mwan - [0:0]', '-F nradio_clash_mwan'] + chain
     text += ours.map { |l| l.sub(/\A-A /, '-D ') }
-    text += ['-I OUTPUT ' + (position + 1).to_s + ' ' + jump, 'COMMIT']
+    text << ('-I OUTPUT ' + (position + 1).to_s + ' -j mwan3_hook') if missing_output
+    jumps.reverse_each { |j| text << '-I OUTPUT ' + (position + 1).to_s + ' ' + j }
+    text << 'COMMIT'
     raise PresetError, 'Mihomo 多线出口规则写入失败。' unless capture(restore, '-w', '5', '--noflush', input: text.join("\n") + "\n")[1]
-    log '出口适配：Mihomo 新连接已接入固件当前策略，权重与优先级由 LuCI 设置。'
+    log "IPv#{state['family']} 出口：沿用 mwan3 权重和优先级"
   end
 
-  # Native NROS IPv6 overlap routes by source prefix when NAT6 is off. Insert
-  # only at its default-policy boundary, after existing fixed-exit rules.
+  # C5800 NROS can emit either weighted MARK rules or prefix-only rules for
+  # the same policy name. Defer to native balancing and to unknown layouts.
+  def c5800_prefix_policy?(policy, marks)
+    return false unless get('firewall.@defaults[0].ipv6_nat') == '0' || get('luci.main.ipv6_nat_disabled') == '1'
+    chain = 'mwan3_policy_' + policy
+    raw, ok = capture('ip6tables', '-w', '5', '-t', 'mangle', '-S', chain)
+    return false unless ok
+    prefixes = raw.lines.filter_map do |line|
+      next unless line.start_with?("-A #{chain} ")
+      return false if line.include?('--probability') || line.include?('-m statistic')
+      mark = line[%r{ -j MARK --set-xmark (0x[0-9a-f]+/0x[0-9a-f]+)\s*$}i, 1]
+      next unless marks.include?(mark)
+      return false unless line.match?(%r{ -s [0-9a-f:]+/[1-9]\d*\s}i)
+      mark
+    end
+    (marks - prefixes).empty?
+  end
+
+  # Insert after fixed-exit rules, immediately before the native default.
   def refresh_ipv6_overlap(state)
     chain = 'nradio_mwan6'
     nat_chain = 'nradio_mwan6_nat'
@@ -33045,10 +34475,22 @@ ADG_SCOPED_OWNER
     members = state['ports'].select { |port| port['weight'].to_i > 0 }
     metric = members.map { |port| port['metric'] }.min
     active = members.select { |port| port['metric'] == metric }
-    enabled = position && !active.empty? && get('nradio_multiwan.main.enabled') != '1'
+    enabled = position && active.length >= 2 && active.map { |p| p['device'] }.uniq.length == active.length &&
+              get('nradio_multiwan.main.enabled') != '1'
+    if enabled
+      mask = native[position][%r{--mark 0x0/(0x[0-9a-f]+)\b}i, 1]
+      marks = active.to_h do |port|
+        name = port['interface']
+        rules_out, = capture('ip6tables', '-w', '5', '-t', 'mangle', '-S', 'mwan3_iface_out_' + name)
+        mark = rules_out[%r{--comment "?#{Regexp.escape(name)}"? -j MARK --set-xmark (0x[0-9a-f]+/#{Regexp.escape(mask.to_s)})\s*$}i, 1]
+        [name, mark]
+      end
+      enabled = mask && marks.values.all? && marks.values.uniq.length == active.length &&
+                c5800_prefix_policy?(state['policy'], marks.values)
+    end
     post, nat_ok = capture('ip6tables', '-w', '5', '-t', 'nat', '-S', 'POSTROUTING')
     nat_jumps = post.lines.map(&:strip).select { |line| line.end_with?(' -j ' + nat_chain) }
-    unless enabled
+    unless enabled && nat_ok
       unless ours.empty?
         text = "*mangle\n" + ours.map { |line| line.sub(/\A-A /, '-D ') }.join("\n") + "\nCOMMIT\n"
         raise PresetError, 'IPv6叠加旧接入移除失败。' unless capture('ip6tables-restore', '-w', '5', '--noflush', input: text)[1]
@@ -33059,12 +34501,11 @@ ADG_SCOPED_OWNER
       end
       return
     end
-    raise PresetError, 'IPv6跨线路叠加缺少NAT表，未切换分类规则。' unless nat_ok
     # Forwarding statistics can replace skb->mark after route lookup. The WAN
     # selection survives in connmark; NAT must match that saved selection.
-    nat_rules = state['ports'].map do |port|
+    nat_rules = active.map do |port|
       raise PresetError, 'WAN设备名无效。' unless port['device'].match?(/\A[a-zA-Z0-9_.:-]+\z/)
-      '-A ' + nat_chain + ' -o ' + port['device'] + ' -m connmark --mark ' + port['mark'] + '/0xff00 -j MASQUERADE'
+      '-A ' + nat_chain + ' -o ' + port['device'] + ' -m connmark --mark ' + marks.fetch(port['interface']) + ' -j MASQUERADE'
     end
     installed_nat, = capture('ip6tables', '-w', '5', '-t', 'nat', '-S', nat_chain)
     nat_jump = '-A POSTROUTING -m comment --comment nradio-ipv6-overlap -j ' + nat_chain
@@ -33076,14 +34517,14 @@ ADG_SCOPED_OWNER
     end
     remaining = active.sum { |port| port['weight'] }
     balance = active.map do |port|
-      line = '-A ' + chain + ' -m mark --mark 0x0/0xff00'
+      line = '-A ' + chain + ' -m mark --mark 0x0/' + mask
       if port['weight'] < remaining
         line += ' -m statistic --mode random --probability ' + ('%.11f' % (port['weight'].to_f / remaining))
       end
       remaining -= port['weight']
-      line + ' -m comment --comment nradio-wan-' + port['interface'] + ' -j MARK --set-xmark ' + port['mark'] + '/0xff00'
+      line + ' -m comment --comment nradio-wan-' + port['interface'] + ' -j MARK --set-xmark ' + marks.fetch(port['interface'])
     end
-    jump = '-A mwan3_rules -m mark --mark 0x0/0xff00 -m comment --comment nradio-ipv6-overlap -j ' + chain
+    jump = '-A mwan3_rules -m mark --mark 0x0/' + mask + ' -m comment --comment nradio-ipv6-overlap -j ' + chain
     installed, = capture('ip6tables', '-w', '5', '-t', 'mangle', '-S', chain)
     # xt_statistic quantizes probabilities; compare their effective values.
     normalize = lambda do |lines|
@@ -33099,56 +34540,365 @@ ADG_SCOPED_OWNER
     log 'IPv6默认新连接按当前在线WAN权重分配：' + active.map { |port| port['interface'] + '=' + port['weight'].to_s }.join('、')
   end
 
+  def refresh_mwan_binding
+    oc = sections('openclash', 'openclash').first
+    return unless oc && get(oc + '.enable') == '1'
+    binding = oc + '.interface_name'
+    if get(binding, '0') != '0'
+      set(binding, 0)
+      command('uci', 'commit', 'openclash')
+    end
+    pids, = capture('pidof', 'clash', 'clash_meta', 'mihomo')
+    return if pids.strip.empty?
+    runtime = File.join('/etc/openclash', File.basename(get(oc + '.config_path')))
+    return unless File.file?(runtime)
+    # The DNS synchronizer can also write this generated YAML and reload the core.
+    File.open('/var/run/nradio-cn-dns.lock', File::RDWR | File::CREAT, 0600) do |lock|
+      unless try_lock(lock)
+        File.write('/var/run/nradio-mwan-refresh', "1\n")
+        return
+      end
+      original = File.read(runtime)
+      return unless original.match?(/^interface-name:/)
+      config = PresetData.yaml(original)
+      return if config['interface-name'].to_s.empty?
+      config.delete('interface-name')
+      mode = File.stat(runtime).mode & 0o777
+      write_file(runtime, YAML.dump(config), mode)
+      port = get(oc + '.cn_port', '9090')
+      code, _, ok = http("http://127.0.0.1:#{port}/configs?force=false", method: 'PUT',
+                        data: { 'path' => runtime }, auth: config['secret'].to_s, timeout: 30)
+      unless ok && [200, 204].include?(code)
+        write_file(runtime, original, mode)
+        raise PresetError, "OpenClash 接口解绑热加载失败（HTTP #{code}）。"
+      end
+      log 'OpenClash 已解除固定出口，新连接沿用原厂策略。'
+    end
+  end
+
+  def refresh_ipv4_tproxy_rule
+    raw, ok = capture('ip', '-N', '-4', 'rule', 'show')
+    return unless ok
+    rules = raw.lines.filter_map do |line|
+      match = line.strip.match(/\A(\d+):\s+from all fwmark (0x[0-9a-f]+)(?:\/0xffffffff)? lookup (\d+)(?: proto (\d+))?\z/i)
+      match.captures if match
+    end
+    ours, native = rules.partition { |pref, _, _, proto| pref == '99' && proto == '186' }
+    # Derive the mark from the live fw3 chain and the table from OpenClash.
+    # A local default route is required. TUN and inactive backends manage their own tables.
+    chain, = capture('iptables', '-w', '3', '-t', 'mangle', '-S', 'openclash')
+    mark = chain[/ -j TPROXY .*?--tproxy-mark (0x[0-9a-f]+)\/0xffffffff\b/i, 1]
+    table = File.read('/etc/init.d/openclash')[/^PROXY_ROUTE_TABLE=["']?(0x[0-9a-f]+|\d+)\b/i, 1] if mark && File.file?('/etc/init.d/openclash')
+    desired = []
+    if table
+      pair = [mark.downcase, Integer(table).to_s]
+      routes, found = capture('ip', '-4', 'route', 'show', 'table', pair.last)
+      if found && routes.match?(/^local (?:default|0\.0\.0\.0\/0) dev lo\b/) && native.none? { |r| r[1, 2] == pair }
+        desired << pair
+      end
+    end
+    current = ours.map { |r| r[1, 2] }
+    { 'add' => desired - current, 'del' => current - desired }.each do |action, pairs|
+      pairs.each do |fwmark, lookup|
+        command('ip', '-4', 'rule', action, 'pref', '99', 'fwmark', fwmark, 'table', lookup, 'protocol', '186')
+      end
+    end
+  end
+
+  def prepare_uu_owner
+    path = '/etc/init.d/uuplugin'
+    return unless File.file?(path) && File.executable?('/usr/sbin/uuplugin')
+    service = File.read(path)
+    start = /^\s*procd_set_param command \/usr\/sbin\/uuplugin\b[^\n]*$/
+    return unless service.match?(start)
+    group_line = 'procd_set_param group nradio-uu'
+    return if service.match?(/^\s*procd_set_param group /) && !service.include?(group_line)
+    gid = File.read('/etc/group')[/^nradio-uu:[^:]*:(\d+):/, 1]
+    unless gid
+      command('sh', '-c', '. /lib/functions.sh && group_add_next nradio-uu')
+      gid = File.read('/etc/group')[/^nradio-uu:[^:]*:(\d+):/, 1]
+    end
+    return unless gid && gid.to_i > 0
+    @uu_gid = gid
+    unless service.include?(group_line)
+      mode = File.stat(path).mode & 0o777
+      write_file(path, service.sub(start) { |line| line + "\n\t" + group_line }, mode)
+      File.chmod(mode, path)
+    end
+    pids, = capture('pidof', 'uuplugin')
+    pids.split.any? do |pid|
+      status = File.read('/proc/' + pid + '/status') rescue ''
+      actual = status[/^Gid:\s+\d+\s+(\d+)/, 1]
+      actual && actual != gid
+    end
+  end
+
+  def refresh_uu_proxy_bypass
+    return unless @uu_gid
+    %w[iptables ip6tables].each do |ipt|
+      %w[nat mangle].each do |table|
+        args = [ipt, '-w', '5', '-t', table]
+        rules, ok = capture(*args, '-S', 'openclash_output')
+        next unless ok
+        match = ['-m', 'owner', '--gid-owner', @uu_gid, '-m', 'comment', '--comment', 'nradio-uu-direct', '-j', 'RETURN']
+        next if rules.lines.map(&:strip).include?('-A openclash_output ' + match.join(' '))
+        command(*args, '-I', 'openclash_output', '1', *match)
+      end
+    end
+  end
+
+  def active_uu_dns_clients
+    return {} unless File.directory?('/sys/class/net/tun163') && capture('pidof', 'uuplugin')[1]
+    rules, ok = capture('iptables', '-w', '5', '-t', 'nat', '-S', 'PREROUTING')
+    raise PresetError, '读取 UU DNS 转发规则失败。' unless ok
+    clients = {}
+    rules.each_line do |rule|
+      next unless rule.include?(' -p udp ') && rule.include?(' --dport 53 -j DNAT ')
+      src = rule[/ -s ([\d.]+)\/32 /, 1]
+      dev = rule[/ -i ([\w.-]+) /, 1]
+      next unless src && dev && rules.include?("-s #{src}/32 -i #{dev} -j RETURN")
+      neighbor, = capture('ip', '-4', 'neigh', 'show', 'to', src, 'dev', dev)
+      mac = neighbor[/\blladdr ([0-9a-f:]{17})\b/i, 1]
+      if !mac && File.file?('/tmp/dhcp.leases')
+        lease = File.foreach('/tmp/dhcp.leases').find { |l| l.split[2] == src }
+        mac = lease.split[1] if lease
+      end
+      mac = nil unless mac.to_s.match?(/\A(?:[0-9a-f]{2}:){5}[0-9a-f]{2}\z/i)
+      next unless mac
+      neighbors, = capture('ip', '-6', 'neigh', 'show', 'dev', dev)
+      ips = neighbors.lines.filter_map { |l| l.split.first if l.include?('lladdr ' + mac + ' ') }
+      clients['nradio-uu-' + mac.delete(':').downcase] = ([src] + ips).uniq.sort
+    end
+    clients
+  end
+
+  def refresh_uu_ipv6_probe_dns(clients)
+    # UU answers AAAA with NODATA on its IPv4 DNS redirect. For the two
+    # IPv6-only probes, let the console query the router's normal DNS socket.
+    # NOTRACK in both directions selects individual messages before NAT, even
+    # when other DNS questions share the same UDP source port.
+    ipt = ['iptables', '-w', '5', '-t', 'raw']
+    raw, ok = capture(*ipt, '-S')
+    return unless ok
+    tag = 'nradio-uu-ipv6-dns'
+    ours = raw.lines.map(&:strip).select { |line| line.start_with?('-A ') && line.include?(tag) }
+    desired = []
+    unless clients.empty?
+      return unless capture('iptables', '-m', 'u32', '-h')[1] && capture('iptables', '-j', 'CT', '-h')[1]
+      %w[ctest-ipv6.p01.ctest.srv.nintendo.net api-ipv6.p01.lp1.ctest.srv.nintendo.net].each do |host|
+        question = host.split('.').map { |label| label.bytesize.chr + label }.join + "\0\0\x1c\0\x01"
+        # u32 reads network-order words, with the UDP header at the variable
+        # IPv4 IHL. The last word overlaps to stay within the DNS question.
+        offsets = (0..question.bytesize-4).step(4).to_a | [question.bytesize - 4]
+        words = offsets.map { |i| '0>>22&0x3c@%d=0x%08x' % [20 + i, question.byteslice(i, 4).unpack1('N')] }
+        match = words.each_slice(8).flat_map { |tests| ['-m', 'u32', '--u32', tests.join('&&')] }
+        clients.each do |name, ids|
+          mac = name.delete_prefix('nradio-uu-').scan(/../).join(':')
+          ids.grep(/\A[\d.]+\z/).each do |src|
+            target = match + ['-m', 'comment', '--comment', tag, '-j', 'CT', '--notrack']
+            desired << ['PREROUTING', '-s', src, '-m', 'mac', '--mac-source', mac,
+                        '-m', 'addrtype', '--dst-type', 'LOCAL', '-p', 'udp', '--dport', '53'] + target
+            desired << ['OUTPUT', '-d', src, '-p', 'udp', '--sport', '53'] + target
+          end
+        end
+      end
+    end
+    return if ours.length == desired.length && desired.all? { |args| capture(*ipt, '-C', *args)[1] }
+    update = ['*raw'] + ours.map { |line| line.sub(/\A-A /, '-D ') }
+    desired.each { |chain, *args| update << "-I #{chain} 1 " + args.join(' ') }
+    update << 'COMMIT'
+    raise PresetError, 'UU IPv6 检测域名 DNS 规则写入失败。' unless capture('iptables-restore', '-w', '5', '--noflush', input: update.join("\n") + "\n")[1]
+  end
+
+  def refresh_uu_dns
+    pid, running = capture('pidof', 'AdGuardHome')
+    return unless running
+    desired = active_uu_dns_clients
+    refresh_uu_ipv6_probe_dns(desired)
+    @options[:user] = get('AdGuardHome.AdGuardHome.dashboard_user', 'admin')
+    @password = get('AdGuardHome.AdGuardHome.dashboard_password')
+    @adg_http_port = get('AdGuardHome.AdGuardHome.httpport', '3000')
+    return if @password.empty?
+    # The joint DNS synchronizer already validates WAN leases and assigns each
+    # peer resolver its own route. Reuse its effective bootstrap addresses.
+    upstream_file = '/etc/AdGuardHome-cn-isp-upstreams.conf'
+    signature = [pid.strip, File.stat(upstream_file).ino, File.mtime(upstream_file).to_i, desired] if File.file?(upstream_file)
+    cache = '/var/run/nradio-uu-dns.state'
+    return if signature && File.file?(cache) && File.read(cache) == PresetData.json(signature)
+    rows = Array(adguard_api('clients')['clients'])
+    managed, others = rows.partition { |row| row['name'].to_s.match?(/\Anradio-uu-[a-f0-9]{12}\z/) }
+    upstreams = desired.empty? ? [] : Array(adguard_api('dns_info')['bootstrap_dns'])
+    return if !desired.empty? && upstreams.empty?
+    desired.each do |name, ids|
+      old = managed.find { |client| client['name'] == name }
+      # NUD can evict an idle console before its next DNS query. Keep addresses
+      # learned in this UU session unless another active client claims them.
+      other_ids = desired.reject { |n, _| n == name }.values.flatten + others.flat_map { |client| Array(client['ids']) }
+      previous_v6 = old ? Array(old['ids']).select { |id| id.include?(':') } : []
+      ids = ((ids + previous_v6).uniq - other_ids).sort
+      next if ids.empty?
+      next if old && Array(old['ids']).sort == ids && old['upstreams'] == upstreams
+      data = (old || { 'use_global_settings' => true, 'use_global_blocked_services' => true }).merge(
+        'name' => name, 'ids' => ids, 'upstreams' => upstreams)
+      old ? adguard_api('clients/update', 'name' => name, 'data' => data) : adguard_api('clients/add', data)
+    end
+    managed.each { |row| adguard_api('clients/delete', 'name' => row['name']) unless desired.key?(row['name']) }
+    write_file(cache, PresetData.json(signature)) if signature
+  end
+
+  def refresh_uu_return_path
+    # UU accepts a second TCP connection from its TUN peer. Its SYN-ACK can
+    # inherit a WAN connmark even though both ends belong to the same tunnel.
+    raw, ok = capture('ip', '-N', '-4', 'rule', 'show', 'pref', '89')
+    return unless ok
+    current = raw.lines.filter_map do |line|
+      match = line.match(/\A89:\s+from ([\d.]+) to ([\d.\/]+) iif lo lookup 254 suppress_prefixlength 0 proto 186\s*\z/)
+      match.captures if match
+    end
+    desired = []
+    if File.directory?('/sys/class/net/tun163') && capture('pidof', 'uuplugin')[1]
+      routes, found = capture('ip', '-4', 'route', 'show', 'table', 'main', 'dev', 'tun163', 'proto', 'kernel', 'scope', 'link')
+      return unless found
+      routes.each_line do |line|
+        prefix, *fields = line.split
+        src = fields.index('src')
+        desired << [fields[src + 1], prefix] if src && prefix.match?(/\A[\d.]+(?:\/\d+)?\z/)
+      end
+    end
+    { 'add' => desired.uniq - current, 'del' => current - desired }.each do |action, pairs|
+      pairs.each do |src, prefix|
+        command('ip', '-4', 'rule', action, 'pref', '89', 'from', src, 'to', prefix, 'iif', 'lo',
+                'lookup', 'main', 'suppress_prefixlength', '0', 'protocol', '186')
+      end
+    end
+  end
+
   def refresh_mwan
     lock = File.open('/var/run/nradio-openclash-mwan.lock', File::RDWR | File::CREAT, 0600)
-    return unless lock.flock(File::LOCK_EX)
+    unless try_lock(lock)
+      File.write('/var/run/nradio-mwan-refresh', "1\n")
+      return
+    end
+    restart_uu = prepare_uu_owner
+    refresh_ipv4_tproxy_rule
+    refresh_uu_return_path
+    refresh_uu_proxy_bypass
     [4, 6].each do |family|
-      state = NRADIO_JOINT_MWAN_ENABLED ? mwan_state(family) : { 'family' => family, 'ports' => [] }
-      refresh_ipv6_overlap(state) if family == 6
+      state = mwan_state(family)
+      if family == 6 && defined?(C5800Wan)
+        begin
+          refresh_ipv6_overlap(state)
+        rescue PresetError, SystemCallError, IOError => error
+          File.write('/var/run/nradio-mwan-refresh', "1\n")
+          log 'IPv6 叠加待重试：' + error.message
+        end
+      end
       refresh_mwan_family(state)
+    end
+    refresh_mwan_binding
+    command('/etc/init.d/uuplugin', 'restart') if restart_uu
+    begin
+      refresh_uu_dns
+    rescue PresetError => error
+      File.write('/var/run/nradio-mwan-refresh', "1\n")
+      pending "UU DNS 待重试：#{error.message}"
     end
   ensure
     lock.close if lock
   end
 
   def install_mwan
-    unless NRADIO_JOINT_MWAN_ENABLED
-      service = '/etc/init.d/nradio-openclash-mwan'
-      if File.executable?(service)
-        capture(service, 'disable')
-        capture(service, 'stop')
-        begin
-          refresh_mwan
-        rescue PresetError, SystemCallError, IOError => e
-          warn '[出口适配] 旧联动规则清理未完成：' + e.message
-        end
-      end
-      return
-    end
-    write_file('/usr/libexec/nradio-openclash-mwan-watch', <<'MWAN_WATCH', 0700)
-#!/bin/sh
+    header = "#!/bin/sh\nc5800=#{defined?(C5800Wan) ? 1 : 0}\n"
+    write_file('/usr/libexec/nradio-openclash-mwan-watch', header + <<'MWAN_WATCH', 0700)
 # Re-evaluate only when LuCI config, native policy, routes or core PID changes.
 last=''
+last_health=''
+last_pids='initial'
+idle=0
 while :; do
+    # Hotplug and firewall events wake the next cycle. Keep UU discovery at
+    # 10 s, but avoid full table dumps on every quiet single-router cycle.
+    pids=$(pidof clash clash_meta mihomo uuplugin AdGuardHome dnsmasq 2>/dev/null)
+    if [ "$c5800" = 1 ]; then
+        # Track named interfaces, not individual DNS/ping probe results.
+        health=$(grep -H . /var/run/mwan3/iface_state/* /var/run/wanchk/iface_state/cpe* \
+            /var/run/wanchk/iface_state/wan* /var/run/wanchk/iface_state/wisp* 2>/dev/null)
+        if [ "$health" != "$last_health" ]; then
+            idle=0
+            if [ -s /etc/AdGuardHome-cn-domains.txt ] && [ -f /usr/libexec/nradio-cn-dns-sync.rb ] &&
+               [ "$(uci -q get AdGuardHome.AdGuardHome.enabled)" = 1 ]; then
+                touch /var/run/nradio-cn-dns.retry
+            fi
+            last_health=$health
+        fi
+    fi
+    if [ -f /var/run/nradio-cn-dns.retry ]; then
+        rm -f /var/run/nradio-cn-dns.retry
+        if ruby /usr/libexec/nradio-cn-dns-sync.rb >/dev/null; then
+            touch /var/run/nradio-adg-retry
+        elif [ "$(uci -q get AdGuardHome.AdGuardHome.enabled)" = 1 ]; then
+            touch /var/run/nradio-cn-dns.retry
+        fi
+    fi
+    if [ "$pids" != "$last_pids" ]; then touch /var/run/nradio-adg-retry; fi
+    if [ -f /var/run/nradio-adg-retry ] ||
+       [ -f /var/run/nradio-adg-apply ] || [ -f /var/run/nradio-oc-firewall-retry ]; then
+        ruby /usr/libexec/nradio-joint-preset.rb --resume-dns || touch /var/run/nradio-adg-retry
+    fi
+    if [ "$idle" -gt 0 ] && [ "$pids" = "$last_pids" ] &&
+       [ ! -e /var/run/nradio-mwan-refresh ] && [ ! -d /sys/class/net/tun163 ]; then
+        idle=$((idle - 1))
+        sleep 10
+        continue
+    fi
+    force=0
+    if [ -f /var/run/nradio-mwan-refresh ]; then
+        force=1
+        rm -f /var/run/nradio-mwan-refresh
+    fi
+    last_pids=$pids
+    idle=2
     current=$({
-        cat /etc/config/network /etc/config/mwan3 /etc/config/dividing /etc/config/openclash 2>/dev/null
+        printf '%s\n' "$pids"
+        cksum /etc/config/network /etc/config/mwan3 /etc/config/dividing /etc/config/openclash 2>/dev/null
         ip -4 route show table all 2>/dev/null
+        ip -4 rule show 2>/dev/null
+        if [ -f /etc/init.d/uuplugin ]; then
+            cksum /etc/init.d/uuplugin
+            ls -i /etc/AdGuardHome-cn-isp-upstreams.conf 2>/dev/null
+            iptables -w 2 -t nat -S PREROUTING 2>/dev/null | grep 'dport 53 -j DNAT'
+            iptables -w 2 -t raw -S 2>/dev/null | grep 'nradio-uu-ipv6-dns'
+            if [ -d /sys/class/net/tun163 ]; then
+                ip neigh show | sed -n 's/^\(.* lladdr [[:xdigit:]:]*\) .*/\1/p' | sort
+            fi
+            for table in nat mangle; do
+                iptables -w 2 -t "$table" -S openclash_output 2>/dev/null | grep -E '^-N|nradio-uu-direct'
+                ip6tables -w 2 -t "$table" -S openclash_output 2>/dev/null | grep -E '^-N|nradio-uu-direct'
+            done
+        fi
         ip -6 route show table all 2>/dev/null | sed 's/ expires [0-9]*sec//g'
 
         iptables -w 2 -t mangle -S OUTPUT 2>/dev/null
+        iptables -w 2 -t mangle -S openclash 2>/dev/null
         iptables -w 2 -t mangle -S mwan3_rules 2>/dev/null
         ip6tables -w 2 -t mangle -S OUTPUT 2>/dev/null
         ip6tables -w 2 -t mangle -S mwan3_rules 2>/dev/null
+        if [ "$c5800" = 1 ]; then
+            printf '%s\n' "$health"
+            cksum /etc/config/firewall /etc/config/luci 2>/dev/null
+            ip6tables -w 2 -t mangle -S 2>/dev/null | grep -e '^-A mwan3_iface_out_' -e '^-A mwan3_policy_'
+        else
+            ip6tables -w 2 -t mangle -S 2>/dev/null | grep '^-A mwan3_iface_out_'
+        fi
         ip6tables -w 2 -t mangle -S nradio_mwan6 2>/dev/null
         ip6tables -w 2 -t nat -S POSTROUTING 2>/dev/null
         ip6tables -w 2 -t nat -S nradio_mwan6_nat 2>/dev/null
 
         cat /var/run/mwan3/iface_state/* 2>/dev/null
-        pidof clash clash_meta mihomo 2>/dev/null
     })
-    if [ "$current" != "$last" ]; then
+    if [ "$current" != "$last" ] || [ "$force" = 1 ]; then
         result=$(ruby /usr/libexec/nradio-joint-preset.rb --refresh-mwan 2>&1)
-        if [ "$?" = 0 ]; then last=$current; fi
+        if [ "$?" = 0 ]; then last=$current; else idle=0; fi
         logger -t nradio-clash-mwan "$result"
     fi
     sleep 10
@@ -33165,16 +34915,29 @@ start_service() {
     procd_close_instance
 }
 service_triggers() {
-    procd_add_reload_trigger network mwan3 dividing openclash
+    procd_add_reload_trigger network mwan3 dividing openclash firewall
 }
 reload_service() {
     ruby /usr/libexec/nradio-joint-preset.rb --refresh-mwan
 }
 MWAN_INIT
-    refresh_mwan
     command('/etc/init.d/nradio-openclash-mwan', 'enable')
-    command('/etc/init.d/nradio-openclash-mwan', 'restart')
-    log '自动适配已启用：LuCI 保存模式/权重、线路上下线或防火墙重建后，最长约 10 秒重新识别。'
+    begin
+      refresh_mwan
+    ensure
+      command('/etc/init.d/nradio-openclash-mwan', 'restart')
+    end
+  end
+
+  def load_adguard_access
+    @password = ENV['ADGUARD_PASSWORD'].to_s.dup
+    pass_file = @options[:password] || ENV['ADGUARD_PASSWORD_FILE']
+    @password = File.read(pass_file).sub(/\r?\n\z/, '') if pass_file
+    @password = get(@adg + '.dashboard_password') if @password.empty?
+    @options[:user] ||= get(@adg + '.dashboard_user', 'admin')
+    @options[:user] = 'admin' if @options[:user].empty?
+    @adg_http_port = get(@adg + '.httpport', '3000').to_i
+    @adg_http_port = 3000 unless (1..65535).cover?(@adg_http_port)
   end
 
   def preflight
@@ -33203,12 +34966,6 @@ MWAN_INIT
       raise PresetError, 'YAML 缺少节点或节点订阅。'
     end
     dump = PresetData.yaml(command('ubus', 'call', 'network.interface', 'dump'))
-    default_devices = command('ip', '-4', 'route', 'show', 'table', 'all').lines.filter_map do |line|
-      fields = line.split
-      index = fields.index('dev')
-      fields[index + 1] if fields.first == 'default' && index
-    end
-    @servers = PresetData.wan_dns(dump, default_devices)
     @oc_dns_port = get(@oc + '.dns_port', '7874').to_i
     raise PresetError, 'OpenClash DNS 端口无效或与 dnsmasq 冲突。' unless (1..65535).include?(@oc_dns_port) && @oc_dns_port != 53
     @adg_dns_port = 554
@@ -33265,12 +35022,7 @@ MWAN_INIT
     end
     @scoped_dns.uniq!
     @initialized = Array(@adg_config['users']).any? { |u| u.is_a?(Hash) && !u['password'].to_s.empty? }
-    @password = ENV['ADGUARD_PASSWORD'].to_s
-    pass_file = @options[:password] || ENV['ADGUARD_PASSWORD_FILE']
-    @password = File.read(pass_file).sub(/\r?\n\z/, '') if pass_file
-    @password = get(@adg + '.dashboard_password') if @password.empty?
-    @options[:user] ||= get(@adg + '.dashboard_user', 'admin')
-    @options[:user] = 'admin' if @options[:user].empty?
+    load_adguard_access
     if !@initialized && @password.empty?
       raise PresetError, 'AdGuard 尚未初始化，请先完成其首次账户设置。'
     end
@@ -33280,19 +35032,16 @@ MWAN_INIT
     @api_port = get(@oc + '.cn_port', '9090').to_i
     @api_port = 9090 if @api_port <= 0
     @api_secret = get(@oc + '.dashboard_password')
-    @adg_http_port = get(@adg + '.httpport', '3000').to_i
-    @adg_http_port = 3000 if @adg_http_port <= 0
-    log 'YAML：' + @source
-    log '链路：终端IPv4/IPv6的TCP/UDP 53 → AdGuard :' + @adg_dns_port.to_s + '（保留真实来源）→ 国内动态运营商DNS / 海外Mihomo :' + @oc_dns_port.to_s
-    log '保留节点、分流规则、嗅探与双线设置；开启国内IPv4/IPv6绕过及海外IPv6代理。'
-    log 'AdGuard 数据目录：' + @new_workdir
-    log 'AdGuard 过滤列表、缓存与日志策略：沿用用户设置'
-    log '域名专用DNS在AdGuard过滤后处理：' + @scoped_dns.length.to_s + '条；国内匹配项跟随动态运营商DNS。'
-    log(@initialized ? 'AdGuard 已有账户与过滤列表保留。' : 'AdGuard 将通过首次初始化接口创建账户。')
+    return if @options[:mode] == 'check'
+    log '配置：' + @source
+    log '将初始化 AdGuard 账户。' unless @initialized
   end
 
   def write_file(path, text, mode = 0o600)
-    return if File.file?(path) && File.read(path) == text
+    if File.file?(path) && File.read(path) == text
+      File.chmod(mode, path) if (mode & 0100) != 0 && !File.executable?(path)
+      return
+    end
     # New output is staged, never a copy of the old config. No backups are made.
     tmp = File.join(File.dirname(path), '.nradio-new-' + Process.pid.to_s)
     raise PresetError, '配置暂存文件已存在。' if File.exist?(tmp) || File.symlink?(tmp)
@@ -33339,7 +35088,7 @@ MWAN_INIT
         entries = cidr_lines(cached, family)
         source = 'Clang已有缓存（在线更新未完成）'
         if entries.empty?
-          log '[待确认] Clang IPv' + family.to_s + '在线更新未完成且无可读缓存，保留当前运行集合；继续应用DNS设置。'
+          pending "国内 IPv#{family} 网段无可用更新或缓存，保留运行集合。"
           next
         end
       end
@@ -33379,6 +35128,8 @@ MWAN_INIT
     # UCI and the YAML block already carry these switches. Legacy [General]
     # evaluation misinterprets anonymous UCI section names as shell assignments.
     header = "[YAML]\n"
+    @module['interface-name'] = ''
+    set(@oc + '.interface_name', 0)
     write_file('/etc/openclash/overwrite/' + MODULE_NAME, header + PresetData.module_yaml(@module))
     write_file(@hook, @clean_hook, File.stat(@hook).mode & 0o777) if @hook_text && @hook_text != @clean_hook
     # Retire only the earlier preset module; unrelated modules remain registered.
@@ -33404,34 +35155,88 @@ MWAN_INIT
     if get(@oc + '.en_mode', 'fake-ip').start_with?('fake-ip')
       pool = get(@oc + '.fakeip_range6')
       pool = @config.dig('dns', 'fake-ip-range6').to_s if pool.empty? || pool == '0'
-      pool = '2001:2::1/64' if pool.empty?
+      # Keep dnsmasq rebind protection. Match the core and interception pool
+      # when a private Fake-IP range would be discarded on the local 53 path.
+      if pool.match?(/\Af[cd][0-9a-f]{2}:/i) && get(@dnsmasq.first + '.rebind_protection', '1') == '1'
+        pool = '2001:2::1/64'
+        @pool_changed = true
+        log 'IPv6 Fake-IP 改用 2001:2::1/64，保留 DNS 重绑定保护。'
+      end
+      pool = '2001:2::1/64' if pool.empty? || pool == '0'
       set(@oc + '.fakeip_range6', pool)
-      @private_fake6 = pool.match?(/\Af[cd]/i)
+      cache = @adg_config['dns'] || {}
+      if cache['cache_enabled'] != false && (cache['cache_ttl_min'].to_i > 0 || cache['cache_optimistic'] == true)
+        log 'AdGuard 设置了最低 TTL 或乐观缓存，请核对 Fake-IP 缓存时效。'
+      end
     end
     command('uci', 'commit', 'openclash')
   end
 
+  def openclash_firewall_ready?
+    if @fw4
+      rules, ok = capture('nft', 'list', 'chain', 'inet', 'fw4', 'mangle_prerouting')
+      return ok && rules.include?('jump openclash_mangle_v6')
+    end
+    return false unless capture('ip6tables', '-w', '5', '-t', 'mangle', '-C', 'PREROUTING', '-j', 'openclash')[1]
+    # With UDP proxy disabled, plain Fake-IP intentionally intercepts only its virtual subnet.
+    return true if get(@oc + '.enable_udp_proxy', '1') == '0' && !get(@oc + '.en_mode').match?(/-(?:mix|tun)\z/)
+    chains = ['openclash']
+    chains << 'openclash_output' if get(@oc + '.router_self_proxy', '1') == '1'
+    chains.all? do |chain|
+      raw, ok = capture('iptables', '-w', '5', '-t', 'mangle', '-S', chain)
+      rules = raw.lines.map(&:strip)
+      bypass = rules.index("-A #{chain} -m set --match-set localnetwork dst -j RETURN")
+      intercept = rules.index { |line| line.match?(/ -j (?:TPROXY|MARK) /) && !line.include?(' -d ') }
+      ok && bypass && intercept && bypass < intercept
+    end
+  end
+
   def start_openclash
     command('/etc/init.d/openclash', 'enable')
-    # Reapplying settings must not tear down working proxy connections.
-    running, = capture('pidof', 'clash', 'clash_meta', 'mihomo')
-    command('/etc/init.d/openclash', 'start') if running.strip.empty?
-    # Enabling IPv6 in UCI does not create its firewall chains while the core
-    # is already running. Ask OpenClash to rebuild only its firewall rules.
-    ipv6_chain = lambda do
-      if @fw4
-        capture('nft', 'list', 'chain', 'inet', 'fw4', 'openclash_mangle_v6')[1]
+    # Firewall installation is asynchronous. Never hold the owner lock
+    # while waiting for OpenClash to finish creating its chains.
+    File.open('/var/run/nradio-openclash-mwan.lock', File::RDWR | File::CREAT, 0600) do |lock|
+      if try_lock(lock)
+        running, = capture('pidof', 'clash', 'clash_meta', 'mihomo')
+        if running.strip.empty?
+          command('/etc/init.d/openclash', 'start')
+        elsif @pool_changed || !openclash_firewall_ready?
+          command('/etc/init.d/openclash', 'reload', 'manual')
+        end
+        clear_flag(FW_RETRY)
       else
-        capture('ip6tables', '-w', '5', '-t', 'mangle', '-S', 'openclash')[1]
+        File.write(FW_RETRY, "start\n")
       end
-    end
-    unless ipv6_chain.call
-      log 'OpenClash IPv6 接管链缺失，按插件原生方式重建防火墙规则。'
-      command('/etc/init.d/openclash', 'reload', 'manual')
-      wait_for('OpenClash IPv6 接管规则生成') { ipv6_chain.call }
     end
     @api_port = get(@oc + '.cn_port', @api_port.to_s).to_i
     @api_secret = get(@oc + '.dashboard_password', @api_secret)
+  rescue PresetError => error
+    # Retry the service request once, then observe asynchronous rule creation.
+    File.write(FW_RETRY, @options[:mode] == 'apply' ? "start\n" : "rules\n")
+    pending error.message
+  end
+
+  def reconcile_firewall
+    return clear_flag(FW_RETRY) unless get(@oc + '.enable') == '1'
+    if File.file?(FW_RETRY) && File.read(FW_RETRY).strip == 'start'
+      if @options[:mode] == 'apply'
+        pending 'OpenClash 正在调整出口，后台将更新防火墙。'
+        return
+      end
+      @pool_changed = true
+      start_openclash
+      return if File.file?(FW_RETRY)
+    end
+    if openclash_firewall_ready?
+      sync_openclash_bypass
+      clear_flag(FW_RETRY)
+    else
+      File.write(FW_RETRY, "rules\n")
+      pending 'OpenClash 防火墙尚未就绪，后台将补齐绕过规则。' if @options[:mode] == 'apply'
+    end
+  rescue PresetError, SystemCallError => error
+    File.write(FW_RETRY, "rules\n")
+    pending "防火墙待重试：#{error.message}"
   end
 
   def bootstrap_adguard
@@ -33455,13 +35260,28 @@ MWAN_INIT
     end
   end
 
+  def sync_dns(*args)
+    # Keep stderr (lock waits and reload diagnostics) out of the JSON stream.
+    output = IO.popen(['ruby', '/usr/libexec/nradio-cn-dns-sync.rb', *args], &:read)
+    if $?.exitstatus == 20
+      @split_state = { 'dns' => [] }
+      pending '动态 DNS 同步排队中。'
+      return
+    end
+    raise PresetError, '动态 DNS 同步失败。' unless $?.success?
+    @split_state = PresetData.yaml(output)
+    core = @split_state['openclash'] || {}
+    pending 'Mihomo 热加载未完成，等待下次同步。' if core['error'] || core['reloaded'] == false
+  end
+
   def configure_adguard
     write_file(@scoped_path, @scoped_dns.join("\n") + "\n")
+    querylog_dir = ENV['NRADIO_QUERYLOG_DIR'].to_s
     # Existing dual-stack listeners can be configured through AdGuard's native
     # API. Only a changed listening socket / unavailable API needs file setup.
     listeners = Array(@adg_config.dig('dns', 'bind_hosts'))
     running, = capture('pidof', 'AdGuardHome')
-    if !running.strip.empty? && @adg_config.dig('dns', 'port') == @adg_dns_port &&
+    if querylog_dir.empty? && !running.strip.empty? && @adg_config.dig('dns', 'port') == @adg_dns_port &&
        %w[0.0.0.0 ::].all? { |host| listeners.include?(host) }
       begin
         current = adguard_api('dns_info')
@@ -33471,29 +35291,26 @@ MWAN_INIT
                     'local_ptr_upstreams' => (Array(current['local_ptr_upstreams']) + ['127.0.0.1:53']).uniq }
         adguard_api('dns_config', desired) unless desired.all? { |k, v| current[k] == v }
         adguard_api('protection', 'enabled' => true, 'duration' => 0) unless current['protection_enabled']
-        filtering = adguard_api('filtering/status')
-        adguard_api('filtering/config', 'enabled' => true, 'interval' => filtering['interval']) unless filtering['enabled']
       rescue PresetError => error
-        log 'AdGuard API暂不可用，使用现有配置文件应用设置：' + error.message
+        log 'AdGuard API 不可用，改用配置文件：' + error.message
       else
-        sync_output = command('ruby', '/usr/libexec/nradio-cn-dns-sync.rb')
-        @split_state = PresetData.yaml(sync_output)
+        sync_adguard_rules
+        sync_dns
         command('/etc/init.d/AdGuardHome', 'enable')
         @password.clear
-        log 'AdGuard运行中热更新完成，终端DNS接管保持连续。'
         return
       end
     end
     command('/etc/init.d/AdGuardHome', 'stop')
     begin
       config = PresetData.yaml(File.read(@adg_path))
-      write_file(@scoped_path, @scoped_dns.join("\n") + "\n")
+      unless querylog_dir.empty?
+        config['querylog'] ||= {}
+        config['querylog']['dir_path'] = querylog_dir
+      end
       write_file(@adg_path, YAML.dump(PresetData.adguard_hash(config, @adg_dns_port, @oc_dns_port)))
       @stage = '写入国内动态DNS与域名专用DNS'
-      sync_output = IO.popen(['ruby', '/usr/libexec/nradio-cn-dns-sync.rb', '--config', @adg_path],
-                            err: [:child, :out], &:read)
-      raise PresetError, '动态DNS写入失败：' + sync_output.strip unless $?.success?
-      @split_state = PresetData.yaml(sync_output)
+      sync_dns('--config', @adg_path)
       configure_dns_capture
       unless @password.empty?
         set(@adg + '.dashboard_user', @options[:user])
@@ -33503,9 +35320,135 @@ MWAN_INIT
       command('/etc/init.d/AdGuardHome', 'enable')
     ensure
       # A write error must not leave an otherwise working AdGuard stopped.
-      command('/etc/init.d/AdGuardHome', 'start')
+      begin
+        command('/etc/init.d/AdGuardHome', 'start')
+      rescue PresetError => error
+        pending error.message
+      end
     end
     @password.clear
+  end
+
+  def merge_adguard_rules(exceptions)
+    status = adguard_api('filtering/status')
+    rules = PresetData.adguard_rules(status['user_rules'], exceptions) if status.is_a?(Hash) && status.key?('user_rules')
+    raise PresetError, 'AdGuard 未返回完整的自定义规则，保留原设置。' unless rules
+    if rules != status['user_rules']
+      adguard_api('filtering/set_rules', 'rules' => rules)
+    end
+    status
+  end
+
+  # Optional list updates must never trigger the stop/start fallback above.
+  def sync_adguard_rules
+    status = merge_adguard_rules(NRADIO_ADG_EXCEPTIONS)
+    if status['enabled'] == false
+      adguard_api('filtering/config', 'enabled' => true, 'interval' => status['interval'])
+    end
+  rescue PresetError, SystemCallError, IOError => error
+    log 'AdGuard 规则更新未完成，继续 DNS 设置。' + error.message
+  end
+
+  # Live repair never toggles protection, changes subscriptions or restarts DNS.
+  def sync_douyin
+    @stage = '抖音调度域名'
+    @adg = 'AdGuardHome.AdGuardHome'
+    load_adguard_access
+    merge_adguard_rules(NRADIO_TNC_RULES)
+    NRADIO_TNC_RULES.each do |rule|
+      host = rule[3...-1]
+      # The matcher can lag the saved rule list briefly.
+      matched = 2.times.any? do |attempt|
+        sleep 1 if attempt > 0
+        result = adguard_api('filtering/check_host?name=' + host)
+        log "#{host} #{result['reason']}"
+        result['reason'].to_s.start_with?('NotFiltered') &&
+          Array(result['rules']).any? { |r| r.is_a?(Hash) && r['text'] == rule }
+      end
+      pending "#{host} 未确认精确放行。" unless matched
+    end
+    exit 20 if @pending
+  ensure
+    @password.clear if @password.is_a?(String) && !@password.frozen?
+  end
+
+  # Both setup paths converge here once AdGuard is serving DNS. Keep the old
+  # lists until the subscription manager confirms that anti-AD has rules.
+  def sync_antiad
+    load_adguard_access
+    status = adguard_api('filtering/status')
+    entry, desired = PresetData.antiad_filter(status)
+    return log '订阅列表异常或 anti-AD 与允许列表冲突，保留原设置。' unless desired && status.key?('filters')
+    if entry.nil?
+      adguard_api('filtering/add_url', 'name' => 'anti-AD', 'url' => NRADIO_ANTIAD_URL, 'whitelist' => false)
+    elsif desired.any? { |key, value| entry[key] != value }
+      adguard_api('filtering/set_url', 'url' => entry['url'], 'data' => desired, 'whitelist' => false)
+    end
+    3.times do |attempt|
+      sleep 1 if attempt > 0
+      status = adguard_api('filtering/status')
+      entry, = PresetData.antiad_filter(status)
+      if status['enabled'] && entry && entry['url'] == NRADIO_ANTIAD_URL && entry['enabled'] && entry['rules_count'].to_i > 0
+        status['filters'].each do |f|
+          next unless PresetData::BUNDLED_FILTERS.fetch(f['id'].to_s, []).include?(f['url'])
+          adguard_api('filtering/remove_url', 'url' => f['url'], 'whitelist' => false)
+        end
+        return log "DNS 黑名单：anti-AD，#{entry['rules_count']} 条。"
+      end
+    end
+    log 'anti-AD 尚未加载，保留原黑名单。'
+  rescue StandardError => error
+    log 'anti-AD 订阅同步未完成：' + error.message
+  ensure
+    @password.clear if @password.is_a?(String) && !@password.frozen?
+  end
+
+  # Use AdGuard's own subscription manager. It downloads and validates the
+  # list without rewriting other filters, user rules, DNS or firewall policy.
+  def phone_filter(status)
+    unless status.is_a?(Hash) && status.key?('filters') &&
+           %w[filters whitelist_filters].all? { |k| status[k].nil? || (status[k].is_a?(Array) && status[k].all? { |f| f.is_a?(Hash) }) }
+      raise PresetError, '无法读取 AdGuard 订阅列表。'
+    end
+    match = ->(f) { f['url'].to_s.strip.split(/[?#]/, 2).first.to_s.sub(/\Ahttp:/, 'https:') == PHONE_FILTER }
+    if Array(status['whitelist_filters']).any?(&match)
+      raise PresetError, '该地址已用于允许列表，保留原设置。'
+    end
+    Array(status['filters']).find(&match)
+  end
+
+  def sync_phone_privacy
+    @adg ||= 'AdGuardHome.AdGuardHome'
+    load_adguard_access
+    status = adguard_api('filtering/status')
+    entry = phone_filter(status)
+    added = entry.nil?
+    if added
+      adguard_api('filtering/add_url', 'name' => '手机隐私保护 A 级（不翻车）',
+                  'url' => PHONE_FILTER, 'whitelist' => false)
+      status = adguard_api('filtering/status')
+      entry = phone_filter(status)
+    end
+    raise PresetError, '未读到新订阅。' unless entry
+    return log '手机隐私保护 A 级已停用，保留原设置。' unless entry['enabled']
+    return log '手机隐私保护 A 级已订阅，AdGuard 过滤未开启。' unless status['enabled']
+    log "手机隐私保护 A 级，订阅 ID #{entry['id']}，#{entry['rules_count'].to_i} 条。"
+    return unless @options[:mode] == 'phone-privacy'
+    %w[a.fxltsbl.com typdm.tydevice.com dm.wo.com.cn].each do |host|
+      path = 'filtering/check_host?name=' + host
+      result = adguard_api(path)
+      # The list can appear in /status before the new DNS matcher is live.
+      if added && result['reason'] == 'NotFilteredNotFound'
+        sleep 1
+        result = adguard_api(path)
+      end
+      ids = Array(result['rules']).map { |r| r['filter_list_id'] }.compact.uniq
+      log "#{host} #{result['reason']} #{ids.join(',')}"
+    end
+  rescue StandardError => e
+    log '手机隐私订阅暂未确认，保留现有设置。' + e.message
+  ensure
+    @password.clear if @password.is_a?(String) && !@password.frozen?
   end
 
   def adguard_api(path, data = nil)
@@ -33518,23 +35461,32 @@ MWAN_INIT
 
   def firewall_section(name, type, values)
     section = 'firewall.' + name
+    return if get(section) == type && values.all? { |k, v| get(section + '.' + k) == Array(v).join(' ') }
     delete(section)
     set(section, type)
     values.each { |k, v| v.is_a?(Array) ? list(section + '.' + k, v) : set(section + '.' + k, v) }
   end
 
   def configure_dns_capture
-    delete('firewall.nradio_dns_capture')
-    delete('firewall.nradio_dns6_capture')
-    firewall_section('nradio_adg_capture', 'include',
-                     'type' => 'script', 'path' => '/etc/firewall.nradio-adg-dns', 'reload' => '1', 'enabled' => '1')
-    body = "#!/bin/sh\n# NRadio source-preserving DNS capture; no probes.\nset -e\n"
+    return if @capture_installed
+    body = "#!/bin/sh\n# No DNS or WAN waits on the boot/firewall path.\nset -e\n"
     body += "PORT=#{@adg_dns_port}\nLAN_DEVICES='#{@lan_devices.join(' ')}'\n"
     body += <<'ADG_CAPTURE'
+touch /var/run/nradio-mwan-refresh 2>/dev/null || true
 active=0
+ready=/var/run/nradio-adg-ready
 if [ "${1:-1}" != 0 ] && [ "$(uci -q get AdGuardHome.AdGuardHome.enabled)" = 1 ] &&
-   [ "$(uci -q get AdGuardHome.AdGuardHome.redirect)" = redirect ]; then
-    active=1
+   [ "$(uci -q get AdGuardHome.AdGuardHome.redirect)" = redirect ] &&
+   [ "$(uci -q get AdGuardHome.AdGuardHome.nradio_client_dns)" = 1 ]; then
+    owner=''
+    if [ -s "$ready" ]; then read -r owner < "$ready" || owner=''; fi
+    case "$owner" in
+        ''|*[!0-9]*) ;;
+        *) case " $(pidof AdGuardHome 2>/dev/null || true) " in *" $owner "*) active=1 ;; esac ;;
+    esac
+    if [ "$active" = 0 ]; then touch /var/run/nradio-adg-retry 2>/dev/null || true; fi
+else
+    rm -f "$ready"
 fi
 # Keep router-originated DNS behind AdGuard when LAN port-53 capture is active.
 # Domain-specific servers do not provide a default resolver.
@@ -33638,6 +35590,7 @@ ADG_REDIRECT_POPUP
         write_file(popup_path, popup, File.stat(popup_path).mode & 0o777)
       end
     end
+    @capture_installed = true
   end
 
   def sync_openclash_bypass
@@ -33707,31 +35660,42 @@ ADG_REDIRECT_POPUP
   end
 
   def cutover
+    unless @verified_pid && adguard_owner == @verified_pid
+      defer_dns
+      pending 'AdGuard 状态已变化，保留原 DNS。'
+      return
+    end
     sections('firewall', 'rule').each do |s|
       delete(s) if s.match?(/\Afirewall\.nradio_(?:dot_block|ipv6_bypass)(?:_\d+)?\z/)
     end
     configure_dns_capture
+    delete('firewall.nradio_dns_capture')
+    delete('firewall.nradio_dns6_capture')
+    firewall_section('nradio_adg_capture', 'include',
+                     'type' => 'script', 'path' => '/etc/firewall.nradio-adg-dns', 'reload' => '1', 'enabled' => '1')
     set(@adg + '.nradio_client_dns', 1)
     set(@adg + '.redirect', 'redirect')
     command('uci', 'commit', 'AdGuardHome')
     d = @dnsmasq.first
     @dns_cutover_started = true
-    list(d + '.server', @dnsmasq_servers)
-    set(d + '.noresolv', 1)
-    set(d + '.localuse', 1)
-    set(d + '.port', 53)
-    set(d + '.filter_aaaa', 0)
-    set(d + '.rebind_protection', 0) if @private_fake6
+    values = { 'noresolv' => 1, 'localuse' => 1, 'port' => 53, 'filter_aaaa' => 0 }
+    changed = get(d + '.server').split != @dnsmasq_servers
+    list(d + '.server', @dnsmasq_servers) if changed
+    values.each do |key, value|
+      next if get(d + '.' + key) == value.to_s
+      set(d + '.' + key, value)
+      changed = true
+    end
     set(@oc + '.dnsmasq_server', @dnsmasq_servers.join(' '))
     set(@oc + '.dnsmasq_noresolv', 1)
     command('uci', 'commit', 'openclash')
-    command('uci', 'commit', 'dhcp')
+    command('uci', 'commit', 'dhcp') if changed
     command('uci', 'commit', 'firewall')
-    sync_openclash_bypass
     # The managed include is applied directly; a full firewall reload would
     # remove OpenClash/mwan hooks and create an unnecessary traffic interruption.
-    command('/etc/firewall.nradio-adg-dns')
-    command('/etc/init.d/dnsmasq', 'restart')
+    activate_dns(changed)
+    clear_flag(DNS_APPLY)
+    @dns_cutover_started = false
   end
 
   def proxy_path?(proxies, name, seen = [])
@@ -33751,7 +35715,8 @@ ADG_REDIRECT_POPUP
   end
 
   def report_paths
-    log '国内DNS来自当前线路：' + Array(@split_state && @split_state['dns']).join('、')
+    servers = Array(@split_state['dns'])
+    servers.empty? ? pending('当前线路未提供可用的运营商 DNS。') : log('国内 DNS：' + servers.join('、'))
     %w[china_ip_route china_ip6_route].each do |set_name|
       if @fw4
         text, ok = capture('nft', 'list', 'set', 'inet', 'fw4', set_name)
@@ -33760,18 +35725,32 @@ ADG_REDIRECT_POPUP
         text, ok = capture('ipset', 'list', set_name, '-terse')
         ready = ok && text[/Number of entries:\s*(\d+)/, 1].to_i > 0
       end
-      log(ready ? set_name + '：国内地址集合已加载。' : '[待处理] ' + set_name + '缺失或为空，不能确认国内业务已绕过核心。')
+      pending set_name + ' 缺失或为空，国内绕过未确认。' unless ready
     end
-    [['127.0.0.1', 'IPv4'], ['::1', 'IPv6']].each do |host, label|
-      [['国内A', 'www.baidu.com', 1], ['国内AAAA', 'www.baidu.com', 28],
-       ['海外A', 'www.google.com', 1], ['海外AAAA', 'www.google.com', 28]].each do |kind, domain, qtype|
-        ready = dns_ready(53, host, domain, qtype)
-        log(label + ' DNS入口 / ' + kind + (ready ? '：收到DNS应答。' : '：[待确认] 未取得有效DNS应答。'))
+    # Probe both local stacks concurrently and report only missing replies.
+    probes = [['国内 A', 'www.baidu.com', 1], ['国内 AAAA', 'www.baidu.com', 28],
+              ['海外 A', 'www.google.com', 1], ['海外 AAAA', 'www.google.com', 28]]
+    jobs = probes.map do |kind, domain, qtype|
+      probe = lambda do
+        [['127.0.0.1', 'IPv4'], ['::1', 'IPv6']].filter_map do |host, label|
+          label + ' ' + kind unless dns_ready(53, host, domain, qtype)
+        end
       end
+      begin
+        Thread.new(&probe)
+      rescue ThreadError, NotImplementedError
+        probe.call
+      end
+    end
+    missing = jobs.flat_map { |job| job.is_a?(Thread) ? job.value : job }
+    if missing.empty?
+      log '本机双栈 DNS：国内外 A / AAAA 查询均有应答。'
+    else
+      pending '本机 DNS 缺少有效应答：' + missing.join('、')
     end
     runtime = api('/configs')
     unless runtime['mode'].to_s.downcase == 'rule' && runtime['ipv6'] == true
-      log '[待处理] 核心实际模式或IPv6与联合设置不一致，请检查其他覆写模块。'
+      pending 'Mihomo 未处于规则模式或未启用 IPv6，请检查覆写。'
     end
     rules = Array(api('/rules')['rules'])
     # A TCP/443 catch-all can precede MATCH,DIRECT. Inspect that actual HTTPS
@@ -33782,42 +35761,58 @@ ADG_REDIRECT_POPUP
     end || {})['proxy']
     proxies = api('/proxies')['proxies'] || {}
     unless target && proxy_path?(proxies, target)
-      log '[待确认] 现有HTTPS兜底策略没有可确认的代理链；保留用户规则和所选节点。'
+      selected = proxies.dig(target, 'now')
+      if proxies.dig(selected || target, 'type').to_s.downcase == 'direct'
+        log 'HTTPS 兜底直连：' + [target, selected].compact.uniq.join(' → ')
+      else
+        pending '未确认 HTTPS 兜底代理链，保留当前节点。'
+      end
       return
     end
     probe_url = 'https://www.gstatic.com/generate_204'
     result = api('/proxies/' + url_component(target) + '/delay?timeout=8000&url=' + url_component(probe_url))
     if result['delay'].is_a?(Numeric) && result['delay'] >= 0
-      log '现有HTTPS兜底策略「' + target + '」沿当前代理链完成探测，耗时' + result['delay'].to_s + 'ms。'
+      log "HTTPS 兜底：#{target}，#{result['delay']} ms"
     else
-      log '[待确认] 海外默认代理链未完成HTTPS探测；配置保留，不切换节点或直连兜底。'
+      pending 'HTTPS 探测无延迟结果，保留当前节点。'
     end
-    log '上述结果仅对应DNS与代理链探测，不代表手机平台评论等业务已经恢复。'
   rescue StandardError => e
-    log '[待确认] 路径探测未完成：' + e.message + '；不因外网探测失败改写规则或旁路AdGuard。'
+    pending '路径探测未完成：' + e.message
   end
 
   def apply
     @changed = true
-    @stage = 'OpenClash 配置与国内IP网段热更新'
+    @stage = 'OpenClash 与国内网段'
     log @stage
     configure_openclash
     refresh_cn_routes
     start_openclash
-    @stage = 'AdGuard 国内外DNS分流'
+    @stage = 'AdGuard DNS 分流'
     log @stage
     bootstrap_adguard
     configure_adguard
     @stage = 'DNS 与防火墙切换'
-    log @stage
-    configure_cpe_refresh
-    cutover
+    configure_dns_capture
+    File.write(DNS_APPLY, "1\n")
+    if prepare_dns_cutover
+      configure_cpe_refresh
+      cutover
+    else
+      defer_dns
+      pending 'AdGuard 尚未确认可解析，保留原 DNS，后台自动重试。'
+    end
+    @stage = '多线适配'
+    reconcile_firewall
     install_mwan
     report_paths
-    log '配置已应用：国内双栈绕过、AdGuard过滤与动态DNS、海外按原规则代理；实际探测结果见上方。'
+    sync_antiad
+    log "联合设置已应用。终端 DNS → AdGuard :#{@adg_dns_port}，海外上游 Mihomo :#{@oc_dns_port}。" unless @pending
   end
 
   def run
+    return sync_douyin if @options[:mode] == 'douyin-only'
+    return sync_phone_privacy if @options[:mode] == 'phone-privacy'
+    return resume_dns if @options[:mode] == 'resume-dns'
     if %w[install-mwan refresh-mwan mwan-status].include?(@options[:mode])
       raise PresetError, '请以 root 运行。' unless Process.uid == 0
       case @options[:mode]
@@ -33832,7 +35827,9 @@ ADG_REDIRECT_POPUP
       return
     end
     preflight
+    return if @options[:mode] == 'check'
     apply
+    exit 20 if @pending
   rescue PresetError, SystemCallError, IOError => e
     warn '[失败] ' + @stage + '：' + e.message
     recover_dns if @changed
@@ -33847,9 +35844,21 @@ rescue PresetError => e
   exit 1
 end
 NRADIO_JOINT_PRESET_RUBY
-    } > /usr/libexec/nradio-joint-preset.rb.new || return 1
-    chmod 700 /usr/libexec/nradio-joint-preset.rb.new || return 1
-    mv -f /usr/libexec/nradio-joint-preset.rb.new /usr/libexec/nradio-joint-preset.rb || return 1
+    } > "$joint_rb" || return 1
+    if [ "${1:-}" = '--adguard-phone-privacy' ] || [ "${1:-}" = '--douyin-only' ]; then
+        ruby "$joint_rb" "$1"
+        return $?
+    fi
+    if [ "${1:-}" != '--install-mwan' ]; then
+        log 'OpenClash + AdGuard 联合设置'
+        # Check the selected profile before touching logs, cron or UCI.
+        ruby "$joint_rb" "$@" --check || return $?
+        NRADIO_QUERYLOG_DIR=$(configure_joint_querylog_storage) || log '查询日志轮转未完整应用，继续设置。'
+        export NRADIO_QUERYLOG_DIR
+        install_nradio_cn_dns_split --prepare || return $?
+    fi
+    mkdir -p /usr/libexec || return 1
+    install_joint_component "$joint_rb" /usr/libexec/nradio-joint-preset.rb 700 || return 1
     ruby /usr/libexec/nradio-joint-preset.rb --apply "$@" || return $?
 )
 
@@ -39903,7 +41912,6 @@ local configpath=uci:get("AdGuardHome","AdGuardHome","configpath") or "/etc/AdGu
 local binpath=uci:get("AdGuardHome","AdGuardHome","binpath") or "/usr/bin/AdGuardHome/AdGuardHome"
 local httpport=uci:get("AdGuardHome","AdGuardHome","httpport") or "3000"
 m = Map("AdGuardHome", "AdGuardHome")
-m.description = translate("运行状态、统计读取、路径与维护选项集中管理。")
 m:section(SimpleSection).template  = "AdGuardHome/AdGuardHome_status"
 
 s = m:section(TypedSection, "AdGuardHome")
@@ -40551,19 +42559,57 @@ normalize_adguard_yaml_defaults() {
     fi
 
     adg_defaults_tmp="$WORKDIR/adguard-defaults.$$"
-    awk -v template_user="$adg_template_user" '
-        function print_antiad_filter() {
-            print "filters:"
-            print "  - enabled: true"
-            print "    url: https://cdn.jsdelivr.net/gh/privacy-protection-tools/anti-AD/anti-ad-easylist.txt"
-            print "    name: anti-AD"
-            print "    id: 1577113202"
+    awk -v template_user="$adg_template_user" -v new_url="$NRADIO_ANTIAD_URL" \
+        -v old_url="$NRADIO_ANTIAD_OLD_URL" -v default_id="$NRADIO_ANTIAD_ID" \
+        -v exceptions="$NRADIO_ADG_EXCEPTIONS" '
+        function print_antiad_filter(pad) {
+            print pad "- enabled: true"
+            print pad "  url: " new_url
+            print pad "  name: anti-AD"
+            print pad "  id: " default_id
         }
 
         BEGIN {
-            in_users = 0
-            in_filters = 0
-            saw_filters = 0
+            n = split(exceptions, rules, " ")
+            filter_pad = rule_pad = "  "
+        }
+
+        # Scan first: AdGuard may write the id after the URL, and Ruby may
+        # emit unindented sequences. Never replace a whole subscription list.
+        FNR == NR {
+            if (/^[^[:space:]#-]/) {
+                section = $1
+                item = 0
+            }
+            if (section == "filters:" || section == "whitelist_filters:") {
+                if (section == "filters:") saw_filters = 1
+                if (index($0, new_url)) has_new = 1
+                if (/^[[:space:]]*-[[:space:]]/) {
+                    item = FNR
+                    if (section == "filters:") filter_pad = substr($0, 1, index($0, "-") - 1)
+                }
+                if (item && section == "filters:") {
+                    v = $0
+                    sub(/^[[:space:]]*(-[[:space:]]*)?/, "", v)
+                    sub(/[[:space:]]+#.*/, "", v)
+                    gsub(/["\047[:space:]]/, "", v)
+                    if (v == "id:" default_id) default_item = item
+                    if (v == "url:" old_url) old_line[item] = FNR
+                }
+            }
+            if (section == "user_rules:") {
+                saw_rules = 1
+                if (/^[[:space:]]*-[[:space:]]/) {
+                    rule_pad = substr($0, 1, index($0, "-") - 1)
+                    v = $0
+                    sub(/^[[:space:]]*-[[:space:]]*/, "", v)
+                    sub(/[[:space:]]+#.*/, "", v)
+                    sub(/[[:space:]]+$/, "", v)
+                    gsub(/^["\047]|["\047]$/, "", v)
+                    seen[v] = 1
+                }
+            }
+            next
         }
 
         /^users:[[:space:]]*\[[[:space:]]*\]/ { next }
@@ -40590,7 +42636,7 @@ normalize_adguard_yaml_defaults() {
             next
         }
 
-        /^[[:space:]]*session_ttl:[[:space:]]*/ {
+        /^session_ttl:[[:space:]]*/ {
             if (!saw_session_ttl) {
                 print "session_ttl: 720h"
                 saw_session_ttl = 1
@@ -40600,7 +42646,7 @@ normalize_adguard_yaml_defaults() {
 
         /^auth_attempts:[[:space:]]*/ {
             if (!saw_auth_attempts) {
-                print "auth_attempts: 0"
+                print
                 saw_auth_attempts = 1
             }
             next
@@ -40608,42 +42654,69 @@ normalize_adguard_yaml_defaults() {
 
         /^block_auth_min:[[:space:]]*/ {
             if (!saw_block_auth_min) {
-                print "block_auth_min: 0"
+                print
                 saw_block_auth_min = 1
             }
             next
         }
 
-        /^filters:[[:space:]]*$/ {
-            print_antiad_filter()
-            saw_filters = 1
-            in_filters = 1
+        !has_new && default_item && FNR == old_line[default_item] {
+            pos = index($0, old_url)
+            if (pos) $0 = substr($0, 1, pos - 1) new_url substr($0, pos + length(old_url))
+        }
+
+        /^filters:[[:space:]]*(\[[[:space:]]*\])?[[:space:]]*(#.*)?$/ && template_user && !has_new && !default_item {
+            sub(/^filters:[[:space:]]*\[[[:space:]]*\]/, "filters:")
+            print
+            print_antiad_filter(filter_pad)
             next
         }
 
-        in_filters {
-            if ($0 ~ /^[^[:space:]#-][^:]*:[[:space:]]*/) {
-                in_filters = 0
-                print
+        /^user_rules:[[:space:]]*\[.*\][[:space:]]*(#.*)?$/ {
+            # Keep inline lists inline, including an explicit empty list.
+            endpos = match($0, /\][[:space:]]*(#.*)?$/)
+            head = substr($0, 1, endpos - 1)
+            for (i = 1; i <= n; i++) {
+                if (index(head, "\"" rules[i] "\"") || index(head, "\047" rules[i] "\047")) continue
+                # BusyBox awk 会把 head 后跟括号当作函数调用。
+                sep = (head ~ /\[[[:space:]]*$/ ? "" : ", ")
+                head = head sep "\"" rules[i] "\""
             }
+            print head substr($0, endpos)
+            next
+        }
+
+        /^user_rules:[[:space:]]*(null|~)?[[:space:]]*(#.*)?$/ {
+            sub(/^user_rules:[[:space:]]*(null|~)/, "user_rules:")
+            print
+            for (i = 1; i <= n; i++) if (!seen[rules[i]]) print rule_pad "- \"" rules[i] "\""
             next
         }
 
         { print }
 
         END {
-            if (!saw_filters) {
-                print_antiad_filter()
+            if (!saw_filters && !has_new) {
+                print "filters:"
+                print_antiad_filter("  ")
+            }
+            if (!saw_rules) {
+                print "user_rules:"
+                for (i = 1; i <= n; i++) print "  - \"" rules[i] "\""
             }
         }
-    ' "$yaml_file" > "$adg_defaults_tmp" || {
+    ' "$yaml_file" "$yaml_file" > "$adg_defaults_tmp" || {
         rm -f "$adg_defaults_tmp" 2>/dev/null || true
+        log "提示:     $yaml_file 默认规则未写入，保留原配置并继续"
         return 0
     }
 
     if ! cmp -s "$adg_defaults_tmp" "$yaml_file" 2>/dev/null; then
         backup_file "$yaml_file"
-        mv "$adg_defaults_tmp" "$yaml_file" || rm -f "$adg_defaults_tmp" 2>/dev/null || true
+        chmod 600 "$adg_defaults_tmp" && mv "$adg_defaults_tmp" "$yaml_file" || {
+            rm -f "$adg_defaults_tmp" 2>/dev/null || true
+            log "提示:     无法更新 $yaml_file，保留原配置并继续"
+        }
     else
         rm -f "$adg_defaults_tmp" 2>/dev/null || true
     fi
@@ -40808,7 +42881,13 @@ ensure_adguard_dns_yaml_file() {
         return 1
     }
 
-    if cmp -s "$adg_dns_yaml_tmp" "$yaml_file" 2>/dev/null; then
+    # AdGuard serializes the same DNS fields in a different order on startup.
+    if cmp -s "$adg_dns_yaml_tmp" "$yaml_file" 2>/dev/null || {
+        command -v ruby >/dev/null 2>&1 && {
+            emit_nradio_yaml_reader &&
+            printf '%s\n' 'exit(NRadioYaml.load(File.read(ARGV[0])) == NRadioYaml.load(File.read(ARGV[1])) ? 0 : 1)'
+        } | ruby - "$yaml_file" "$adg_dns_yaml_tmp" >/dev/null 2>&1
+    }; then
         rm -f "$adg_dns_yaml_tmp" 2>/dev/null || true
         return 0
     fi
@@ -41147,7 +43226,12 @@ ensure_adguard_openclash_dns_chain() {
         if [ "$adg_dns_runtime_changed" = '1' ] || ! is_local_port_listening "$adg_dns_port"; then
             [ -x /etc/init.d/AdGuardHome ] || { restore_adguard_dns_transaction; return 1; }
             /etc/init.d/AdGuardHome restart >/dev/null 2>&1 || { restore_adguard_dns_transaction; return 1; }
-            sleep 2
+            # A large domain list can take more than two seconds to load.
+            local adg_start_wait=0
+            while ! is_local_port_listening "$adg_dns_port" && [ "$adg_start_wait" -lt 30 ]; do
+                sleep 1
+                adg_start_wait=$((adg_start_wait + 1))
+            done
             is_local_port_listening "$adg_dns_port" || { restore_adguard_dns_transaction; return 1; }
         fi
         if [ "$adg_dnsmasq_changed" = '1' ]; then
@@ -41167,6 +43251,19 @@ ensure_adguard_openclash_dns_chain() {
 
 # 哈基米 DNS 防泄露：fallback、节点域名解析、机场订阅域名全部改用加密 DNS，
 # 并通过 openclash 自定义覆写脚本持久化（订阅重载后自动重新应用）。
+hakimi_encrypted_dns_ready() {
+    {
+        emit_nradio_yaml_reader && cat <<'NRADIO_CHECK_ENCRYPTED_DNS'
+dns = NRadioYaml.load(File.read(ARGV.fetch(0))).fetch('dns', {})
+ok = %w[fallback proxy-server-nameserver].all? do |key|
+  servers = Array(dns[key])
+  !servers.empty? && servers.all? { |server| server.to_s.match?(%r{\A(?:https|tls|quic):}) }
+end
+exit(ok ? 0 : 1)
+NRADIO_CHECK_ENCRYPTED_DNS
+    } | ruby - "$1"
+}
+
 ensure_hakimi_dns_antileak() {
     local hook_path config_path tmp_hook
     [ "$(uci -q get openclash.nradio_postinstall_dns.enable 2>/dev/null || true)" != '1' ] || return 0
@@ -41189,12 +43286,14 @@ ensure_hakimi_dns_antileak() {
             }
         }
     ' "$hook_path" > "$tmp_hook" 2>/dev/null
-    cat >> "$tmp_hook" <<'EOF_NRADIO_DNS_ANTILEAK'
+    cat >> "$tmp_hook" <<'NRADIO_DNS_ANTILEAK_HEADER'
 # nradio-dns-antileak:begin
 ruby -ryaml - "$1" >> /tmp/openclash.log 2>&1 <<'NRADIO_DNS_ANTILEAK_RUBY'
+NRADIO_DNS_ANTILEAK_HEADER
+    emit_nradio_yaml_reader >> "$tmp_hook" || return 1
+    cat >> "$tmp_hook" <<'EOF_NRADIO_DNS_ANTILEAK'
 begin
-  require 'yaml'
-  config = YAML.load_file(ARGV.fetch(0))
+  config = NRadioYaml.load(File.read(ARGV.fetch(0)))
   dns = config['dns'] ||= {}
   dns['fallback'] = ['https://dns.google/dns-query', 'tls://1.1.1.1']
   dns['proxy-server-nameserver'] = ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query']
@@ -41219,6 +43318,7 @@ EOF_NRADIO_DNS_ANTILEAK
     chmod 755 "$hook_path" 2>/dev/null || true
     rm -f "$tmp_hook"
     log "DNS:    已写入哈基米 DNS 防泄露覆写（fallback/节点/机场域名改用加密 DNS）"
+    [ "${1:-}" != prepare ] || return 0
 
     config_path="$(uci -q get openclash.config.config_path 2>/dev/null || true)"
     if [ -z "$config_path" ] || ! is_openclash_runtime_present; then
@@ -41227,11 +43327,11 @@ EOF_NRADIO_DNS_ANTILEAK
     fi
     config_path="/etc/openclash/${config_path##*/}"
     [ -f "$config_path" ] || { log "DNS:    当前运行配置尚未生成，覆写将在下次启动应用"; return 0; }
-    if ! ruby -ryaml -e 'c=YAML.load_file(ARGV[0])["dns"]; fb=c["fallback"]; pn=c["proxy-server-nameserver"]; exit((fb && !fb.empty? && fb.all?{|s| s.to_s =~ /\A(https|tls|quic):/}) && (pn && !pn.empty? && pn.all?{|s| s.to_s =~ /\A(https|tls|quic):/}) ? 0 : 1)' "$config_path" 2>/dev/null; then
+    if ! hakimi_encrypted_dns_ready "$config_path" 2>/dev/null; then
         log "DNS:    正在对当前配置 ${config_path##*/} 应用加密 DNS 覆写..."
         /etc/init.d/openclash restart >/dev/null 2>&1 || return 1
         is_openclash_runtime_present || return 1
-        ruby -ryaml -e 'c=YAML.load_file(ARGV[0])["dns"]; fb=c["fallback"]; pn=c["proxy-server-nameserver"]; exit((fb && !fb.empty? && fb.all?{|s| s.to_s =~ /\A(https|tls|quic):/}) && (pn && !pn.empty? && pn.all?{|s| s.to_s =~ /\A(https|tls|quic):/}) ? 0 : 1)' "$config_path" 2>/dev/null || return 1
+        hakimi_encrypted_dns_ready "$config_path" 2>/dev/null || return 1
         log "DNS:    当前运行配置的加密 DNS 覆写已生效"
     else
         log "DNS:    哈基米 DNS 防泄露配置已生效，无需重载"
@@ -41262,7 +43362,6 @@ read_adguard_primary_user_from_config() {
 
 ensure_adguard_dashboard_auth_defaults() {
     dashboard_user="$(uci -q get AdGuardHome.AdGuardHome.dashboard_user 2>/dev/null || true)"
-    dashboard_password="$(uci -q get AdGuardHome.AdGuardHome.dashboard_password 2>/dev/null || true)"
     adg_dashboard_changed='0'
 
     if [ -z "$dashboard_user" ] || [ "$dashboard_user" = 'root' ]; then
@@ -41274,61 +43373,6 @@ ensure_adguard_dashboard_auth_defaults() {
     if [ "$adg_dashboard_changed" = '1' ]; then
         uci commit AdGuardHome >/dev/null 2>&1 || true
     fi
-
-    # 账号密码由 1 > 4 结尾的引导一次性设置（写 3000 并同步 UCI），此处不再重复询问
-    if [ -z "$dashboard_password" ]; then
-        log "备注:     AdGuardHome 应用商店页已可读取本地运行态与监听；如需同步 3000 原版统计，将由后续引导统一设置账号密码"
-    fi
-}
-
-# 引导设置 3000 仪表盘账号密码：账号默认 admin，密码由用户输入。
-# 通过 AdGuardHome 首次配置接口 /control/install/configure 写入，
-# 密码哈希由 AdGuardHome 内部生成，再用实际登录和会话读取确认。
-adg_dashboard_login_ok() {
-    local _u="$1" _p="$2" _cookie _body _out _status _port
-    _port="$(uci -q get AdGuardHome.AdGuardHome.httpport 2>/dev/null || true)"
-    case "$_port" in ''|*[!0-9]*) _port='3000';; esac
-    _cookie="$(mktemp /tmp/adg_login_ck.XXXXXX 2>/dev/null || true)"
-    _body="$(mktemp /tmp/adg_login_bd.XXXXXX 2>/dev/null || true)"
-    [ -n "$_cookie" ] && [ -n "$_body" ] || { rm -f "$_cookie" "$_body" 2>/dev/null || true; return 1; }
-    printf '{"name":"%s","password":"%s"}\n' \
-        "$(printf '%s' "$_u" | sed 's/\\/\\\\/g; s/"/\\"/g')" \
-        "$(printf '%s' "$_p" | sed 's/\\/\\\\/g; s/"/\\"/g')" > "$_body" 2>/dev/null || { rm -f "$_cookie" "$_body" 2>/dev/null || true; return 1; }
-    chmod 600 "$_body" 2>/dev/null || true
-    _out="$(wget -q --save-cookies="$_cookie" --keep-session-cookies --header='Content-Type: application/json' --post-file="$_body" -O - "http://127.0.0.1:$_port/control/login" 2>/dev/null)" || {
-        rm -f "$_cookie" "$_body" 2>/dev/null || true
-        return 1
-    }
-    case "$_out" in
-        *OK*) ;;
-        *) rm -f "$_cookie" "$_body" 2>/dev/null || true; return 1 ;;
-    esac
-    _status="$(wget -q --load-cookies="$_cookie" -O - "http://127.0.0.1:$_port/control/status" 2>/dev/null)" || {
-        rm -f "$_cookie" "$_body" 2>/dev/null || true
-        return 1
-    }
-    rm -f "$_cookie" "$_body" 2>/dev/null || true
-    [ -n "$_status" ]
-}
-
-adg_dashboard_wait_login() {
-    local _u="$1" _p="$2" _port _seconds=0 _attempts=0
-    _port="$(uci -q get AdGuardHome.AdGuardHome.httpport 2>/dev/null || true)"
-    case "$_port" in ''|*[!0-9]*) _port='3000';; esac
-    while [ "$_seconds" -lt 60 ]; do
-        if wget -q -S -O /dev/null "http://127.0.0.1:$_port/control/status" 2>&1 | grep -q 'HTTP/'; then
-            # 核心刚监听时鉴权可能尚未就绪；间隔重试，保留完整 60 秒窗口
-            while [ "$_attempts" -lt 3 ]; do
-                adg_dashboard_login_ok "$_u" "$_p" && return 0
-                _attempts=$((_attempts + 1))
-                [ "$_attempts" -lt 3 ] || return 2
-                sleep 30
-            done
-        fi
-        sleep 1
-        _seconds=$((_seconds + 1))
-    done
-    return 1
 }
 
 adg_guide_pid_running() {
@@ -41372,30 +43416,35 @@ guide_adguard_dashboard_account() {
     old_dash_user="$dash_user"
     old_dash_pass="$dash_pass"
 
-    # 已验证的非默认账号密码可复用；admin/admin 必须进入设密引导
+    # 保留已设置的非默认账号，不发起登录请求。
     if [ "${NRADIO_ADG_FORCE_DASHBOARD_GUIDE:-0}" != '1' ] &&
        [ -n "$dash_pass" ] &&
        { [ "$dash_user" != 'admin' ] || [ "$dash_pass" != 'admin' ]; } &&
-       [ -z "$(uci -q get AdGuardHome.AdGuardHome.hashpass 2>/dev/null || true)" ] &&
-       adg_dashboard_login_ok "$dash_user" "$dash_pass"; then
-        log "备注:     3000 仪表盘账号密码与设置一致，跳过重新引导"
+       [ -z "$(uci -q get AdGuardHome.AdGuardHome.hashpass 2>/dev/null || true)" ]; then
+        log "备注:     保留已保存的 3000 仪表盘账号密码，跳过重新引导"
         return 0
     fi
 
-    if ! confirm_default_yes "是否现在引导设置 3000 仪表盘账号密码（写入 AdGuardHome）？"; then
-        log "备注:     已跳过 3000 仪表盘账号密码引导；弹窗如需读取统计，请在基础设置页填写与 3000 登录页一致的账号密码"
-        return 0
-    fi
+    printf '是否现在引导设置 3000 仪表盘账号密码（写入 AdGuardHome）？ [Y/n]: '
+    ui_read_line || return 1
+    case "$UI_READ_RESULT" in
+        n|N|no|NO)
+            log "备注:     已跳过 3000 仪表盘账号密码引导"
+            return 0
+            ;;
+    esac
 
-    prompt_with_default "仪表盘账号（默认 admin）" "admin"
-    dash_user="$PROMPT_RESULT"
+    printf '仪表盘账号 [admin]: '
+    ui_read_line || return 1
+    dash_user="$UI_READ_RESULT"
     [ -n "$dash_user" ] || dash_user='admin'
-    ui_read_secret "仪表盘密码（至少 8 位，不会显示）: " || return 1
-    dash_pass="$UI_READ_RESULT"
-    if [ "${#dash_pass}" -lt 8 ]; then
-        log "提示:     密码至少 8 位，本次引导已取消，可重新运行 1 > 4"
-        return 1
-    fi
+    while :; do
+        ui_read_secret "仪表盘密码（至少 8 位，不会显示）: " || return 1
+        dash_pass="$UI_READ_RESULT"
+        UI_READ_RESULT=''
+        [ "${#dash_pass}" -ge 8 ] && break
+        log "密码不足 8 位，请重新输入。"
+    done
 
     adg_port="$(uci -q get AdGuardHome.AdGuardHome.httpport 2>/dev/null || true)"
     case "$adg_port" in ''|*[!0-9]*) adg_port='3000';; esac
@@ -41551,37 +43600,22 @@ guide_adguard_dashboard_account() {
             return 1
         fi
     fi
-    /etc/init.d/AdGuardHome start >/dev/null 2>&1 || true
-
-    guide_rc=1
-    if adg_dashboard_wait_login "$dash_user" "$dash_pass"; then
-        if uci set AdGuardHome.AdGuardHome.dashboard_user="$dash_user" >/dev/null 2>&1 &&
-           uci set AdGuardHome.AdGuardHome.dashboard_password="$dash_pass" >/dev/null 2>&1 &&
-           uci commit AdGuardHome >/dev/null 2>&1 &&
-           [ "$(uci -q get AdGuardHome.AdGuardHome.dashboard_user 2>/dev/null)" = "$dash_user" ] &&
-           [ "$(uci -q get AdGuardHome.AdGuardHome.dashboard_password 2>/dev/null)" = "$dash_pass" ]; then
-            ensure_adguard_openclash_dns_chain || true
-            if adg_dashboard_wait_login "$dash_user" "$dash_pass"; then
-                rm -f "$configpath.pre-firstrun" "$backup_yaml" 2>/dev/null
-                log "备注:     3000 仪表盘密码已由核心生成哈希，后台账号密码已同步（账号 $dash_user）"
-                return 0
-            fi
-            guide_rc=3
-        else
-            guide_rc=2
-        fi
-    else
-        guide_rc=$?
-        [ "$guide_rc" -eq 2 ] && guide_rc=4
+    # 核心已生成并写入 users。同步 LuCI 后直接启动，不用登录结果决定是否保留新配置。
+    if uci set AdGuardHome.AdGuardHome.dashboard_user="$dash_user" >/dev/null 2>&1 &&
+       uci set AdGuardHome.AdGuardHome.dashboard_password="$dash_pass" >/dev/null 2>&1 &&
+       uci commit AdGuardHome >/dev/null 2>&1; then
+        rm -f "$configpath.pre-firstrun" "$backup_yaml" 2>/dev/null
+        log "备注:     3000 仪表盘账号已写入并同步到 LuCI（账号 $dash_user）"
+        /etc/init.d/AdGuardHome start >/dev/null 2>&1 || log "提示:     AdGuardHome 启动命令执行失败"
+        # 只为后续分流接口留出启动时间，端口未就绪也继续。
+        stop_wait=0
+        while [ "$stop_wait" -lt 10 ] && ! is_local_port_listening "$adg_port"; do
+            sleep 1
+            stop_wait=$((stop_wait + 1))
+        done
+        return 0
     fi
-
-    case "$guide_rc" in
-        1) log "提示:     3000 仪表盘未就绪，正在恢复原配置" ;;
-        2) log "提示:     后台账号密码保存失败，正在恢复原配置" ;;
-        3) log "提示:     后台同步后 3000 登录校验失败，正在恢复原配置" ;;
-        4) log "提示:     3000 仪表盘拒绝新账号密码，正在恢复原配置" ;;
-        *) log "提示:     3000 仪表盘新密码登录校验未通过，正在恢复原配置" ;;
-    esac
+    log "提示:     LuCI 账号密码写入失败，正在恢复原配置"
     uci set AdGuardHome.AdGuardHome.dashboard_user="$old_dash_user" >/dev/null 2>&1 || true
     uci set AdGuardHome.AdGuardHome.dashboard_password="$old_dash_pass" >/dev/null 2>&1 || true
     uci commit AdGuardHome >/dev/null 2>&1 || true
@@ -41605,8 +43639,9 @@ fix_adguard_runtime_if_possible() {
         yaml_file="$1"
         [ -f "$yaml_file" ] || return 0
 
-        if grep -q '^[[:space:]]*session_ttl:[[:space:]]*' "$yaml_file" 2>/dev/null; then
-            sed -i 's/^[[:space:]]*session_ttl:[[:space:]].*/session_ttl: 720h/' "$yaml_file"
+        # 新版核心的 http.session_ttl 由核心维护，旧模板才用顶层字段。
+        if grep -q '^session_ttl:[[:space:]]*' "$yaml_file" 2>/dev/null; then
+            sed -i 's/^session_ttl:[[:space:]].*/session_ttl: 720h/' "$yaml_file"
         elif grep -q '^bind_port:' "$yaml_file" 2>/dev/null; then
             awk '
                 {
@@ -41630,6 +43665,31 @@ fix_adguard_runtime_if_possible() {
 
 get_adguardhome_core_arch() { get_core_arch; }
 
+replace_adguardhome_core() (
+    local src="$1" bin="$2" bytes needed available stage version
+    if [ -x "$bin" ] && cmp -s "$src" "$bin"; then
+        "$bin" --version
+        return $?
+    fi
+    bytes="$(wc -c < "$src")" || return 1
+    needed=$(( (bytes + 1023) / 1024 ))
+    available="$(df -Pk "${bin%/*}" | awk 'END {print $4}')"
+    case "$available" in
+        ''|*[!0-9]*) ;;
+        *) if [ "$available" -lt "$needed" ]; then
+               printf '核心替换需要 %s KiB，目标分区可用 %s KiB。\n' "$needed" "$available" >&2
+               return 1
+           fi ;;
+    esac
+    stage="$(mktemp "$bin.new.XXXXXX")" || return 1
+    trap 'rm -f "$stage"' EXIT
+    trap 'exit 1' HUP INT TERM
+    cp "$src" "$stage" && chmod 755 "$stage" || return 1
+    version="$("$stage" --version)" || return 1
+    mv -f "$stage" "$bin" || return 1
+    printf '%s\n' "$version"
+)
+
 download_adguardhome_core() {
     optimize_adguardhome_cdn_order core
     core_arch="$(get_adguardhome_core_arch 2>/dev/null || true)"
@@ -41640,13 +43700,8 @@ download_adguardhome_core() {
     core_unpack="$WORKDIR/adguardhome/core"
     core_bin="/usr/bin/AdGuardHome/AdGuardHome"
 
-    log "提示: 正在从 CDN 下载 AdGuardHome 核心..."
-    download_from_mirrors "AdGuardHome_linux_${core_arch}.tar.gz" "$core_tar" "$ADGUARDHOME_CORE_MIRRORS" http-ranked || die "无法从全部 CDN 镜像获取 AdGuardHome 核心"
+    download_from_mirrors "AdGuardHome_linux_${core_arch}.tar.gz" "$core_tar" "$ADGUARDHOME_CORE_MIRRORS" || die "无法从全部 CDN 镜像获取 AdGuardHome 核心"
     [ -s "$core_tar" ] || die "AdGuardHome 核心下载失败"
-
-    for existing in "$core_bin"; do
-        [ -f "$existing" ] && backup_file "$existing"
-    done
 
     tar -xzf "$core_tar" -C "$core_unpack" >/dev/null 2>&1 || die "AdGuardHome 核心解压失败"
 
@@ -41658,10 +43713,22 @@ download_adguardhome_core() {
     done
     [ -n "$core_src" ] || die "无法定位解压后的 AdGuardHome 核心二进制"
 
-    cp "$core_src" "$core_bin.new" || die "AdGuardHome 核心写入失败"
-    chmod 755 "$core_bin.new" || die "AdGuardHome 核心执行权限设置失败"
-    adg_downloaded_version="$("$core_bin.new" --version 2>/dev/null)" || die "下载的 AdGuardHome 核心无法在当前设备运行"
-    mv -f "$core_bin.new" "$core_bin" || die "AdGuardHome 核心替换失败"
+    adg_downloaded_version="$(replace_adguardhome_core "$core_src" "$core_bin")" || die "AdGuardHome 核心替换失败，原核心保留"
+}
+
+ensure_adguardhome_core() {
+    local core_bin='/usr/bin/AdGuardHome/AdGuardHome'
+    # Previous installers left this partial copy on ENOSPC. Installation is locked.
+    if [ -f "$core_bin.new" ] && [ ! -L "$core_bin.new" ]; then
+        rm -f "$core_bin.new" || die "无法清理上次未完成的 AdGuardHome 核心副本"
+    fi
+    if [ "${1:-}" = reuse ] && [ -x "$core_bin" ] &&
+       adg_downloaded_version="$("$core_bin" --version 2>/dev/null)" &&
+       [ -n "$adg_downloaded_version" ]; then
+        log "已复用现有核心：$adg_downloaded_version"
+    else
+        download_adguardhome_core
+    fi
     uci set "AdGuardHome.AdGuardHome.coreversion=$adg_downloaded_version" >/dev/null 2>&1 || true
     uci commit AdGuardHome >/dev/null 2>&1 || true
     local adg_card adg_core_version adg_luci_version
@@ -41678,7 +43745,6 @@ download_adguardhome_core() {
     log "核心安装完成"
     log "核心:     AdGuardHome"
     log "版本:  $adg_downloaded_version"
-    log "arch:     $core_arch"
     log "path:     $core_bin"
 }
 
@@ -42288,8 +44354,7 @@ storage_expand_runtime_has_installed_app() {
             [ -x /usr/bin/picoclaw ] && return 0
             [ -x /usr/bin/picoclaw-launcher ] && return 0
             [ -x /etc/init.d/picoclaw ] && return 0
-            command -v opkg >/dev/null 2>&1 || return 1
-            opkg status picoclaw 2>/dev/null | grep -q '^Status: .* installed'
+            package_installed picoclaw
             ;;
         openclash_share)
             [ -d "$src" ] || return 1
@@ -42300,8 +44365,7 @@ storage_expand_runtime_has_installed_app() {
             ;;
         nradio_skills)
             [ -d "$src" ] || return 1
-            command -v opkg >/dev/null 2>&1 || return 1
-            opkg status nradio-skills 2>/dev/null | grep -q '^Status: .* installed'
+            package_installed nradio-skills
             ;;
         mt5700_bin)
             [ -x "$src" ]
@@ -44567,7 +46631,9 @@ local new_update = [[    function format_storage_size(total, used){
         var percent = Math.max(0, Math.min(100, (used / total) * 100));
         var text = format_storage_size(total, used);
 
-        $(detail_selector).text(text);
+        $(detail_selector).text(text).siblings(".nr_storage_available")
+            .text("可用 " + format_storage_size(total, Math.max(0, total - used)))
+            .parent().addClass("nr-storage-available-ready");
         if(mobile_selector)
             $(mobile_selector).text(text);
         $(progress_selector).css("width",percent.toFixed(1) + "%");
@@ -44796,6 +46862,10 @@ repair_dnsmasq_empty_upstream() {
 fix_adguard_start_order() {
     local adg_init='/etc/init.d/AdGuardHome' adg_was_enabled='0'
     [ -f "$adg_init" ] || return 0
+    if uses_apk && [ "$(installed_package_field luci-app-adguardhome origin)" = nradio/luci-app-adguardhome ]; then
+        chmod 755 "$adg_init" || return 1
+        [ ! -f /etc/config/AdGuardHome ] || chmod 600 /etc/config/AdGuardHome || return 1
+    fi
     "$adg_init" enabled >/dev/null 2>&1 && adg_was_enabled='1'
 
     # rc.d 按文件名排序；S120 会排到网络服务之前，使用两位序号接在 OpenClash 后。
@@ -44835,6 +46905,13 @@ ensure_adguard_autostart() {
     log "AdGuardHome 开机启动已启用（S99AdGuardHome）"
 }
 
+configure_adguard_dashboard_and_split() {
+    guide_adguard_dashboard_account ||
+        log "提示:     3000 仪表盘账号设置未完成，继续配置分流和开机启动"
+    install_nradio_cn_dns_split ||
+        log "提示:     国内 DNS 动态分流未完成，继续配置开机启动"
+}
+
 install_adguardhome_core_only() {
     require_c2000max_storage_ready
     require_nradio_oem_appcenter
@@ -44843,24 +46920,22 @@ install_adguardhome_core_only() {
         die "请先选择 1 > 4 > 1 完整安装 AdGuardHome"
     mkdir -p "$WORKDIR/adguardhome"
     log_stage 1 3 "下载并安装 AdGuardHome 核心"
-    download_adguardhome_core
-    verify_file_exists /usr/bin/AdGuardHome/AdGuardHome "AdGuardHome core"
+    ensure_adguardhome_core
     log_stage 2 3 "检查配置并完成账号引导"
     fix_adguard_runtime_if_possible
-    ensure_adguard_openclash_dns_chain || die "AdGuardHome 核心已安装，DNS 接入失败"
-    guide_adguard_dashboard_account || die "AdGuardHome 核心已安装，仪表盘账号设置未完成"
-    install_nradio_cn_dns_split || die "国内 DNS 动态分流接入失败，请查看上方错误"
+    ensure_adguard_openclash_dns_chain || log "提示:     AdGuardHome DNS 接入未完成，继续安装"
+    configure_adguard_dashboard_and_split
     log_stage 3 3 "完成启动设置"
     if [ -s "$(get_adguard_configpath)" ]; then
-        ensure_adguard_autostart || die "AdGuardHome 开机启动设置失败"
+        ensure_adguard_autostart || log "提示:     AdGuardHome 开机启动未确认，请查看上方提示"
     fi
     log "AdGuardHome 核心补装完成"
 }
 
 adguardhome_install_menu() {
     print_menu_header '主菜单 > 常用插件 > AdGuardHome'
-    print_menu_item 1 '完整安装 AdGuardHome' '安装 LuCI 页面、应用商店接入与核心'
-    print_menu_item 2 '单独安装 AdGuardHome 核心' '适用于插件已安装、核心下载失败'
+    print_menu_item 1 '完整安装 AdGuardHome'
+    print_menu_item 2 '单独安装 AdGuardHome 核心'
     print_menu_item 0 '返回上级'
     print_menu_prompt '0-2'
     read_category_choice
@@ -44879,18 +46954,16 @@ install_adguardhome() {
     require_nradio_oem_appcenter
 
     mkdir -p "$WORKDIR/adguardhome"
-    log_stage 1 5 "AdGuardHome 镜像探测与安装规划"
-    optimize_adguardhome_cdn_order
-    log "下一步将下载 AdGuardHome 安装包并修改系统文件: /etc/config/appcenter, $TPL 和 AdGuardHome LuCI 文件"
-    confirm_or_exit "确认继续安装 AdGuardHome 并修改系统吗？"
-    adg_luci_reused='0'
+    log_stage 1 5 "检查 AdGuardHome 安装状态"
     if is_adguardhome_luci_ready; then
-        adg_luci_reused='1'
         log "备注:     AdGuardHome LuCI $ADGUARDHOME_VERSION 已存在, 跳过重复安装"
+    elif uses_apk; then
+        optimize_adguardhome_cdn_order
+        install_adguard_luci_apk || die "AdGuardHome LuCI 源码构建或 APK 安装失败"
     else
+        optimize_adguardhome_cdn_order
         adg_ipk="$WORKDIR/adguardhome/luci-app-adguardhome.ipk"
         log_stage 2 5 "下载并安装 AdGuardHome LuCI 包"
-        log "提示: 正在从 CDN 下载 AdGuardHome 官方发行包..."
         adg_download_stall_time_saved="$DOWNLOAD_STALL_TIME"
         adg_download_stall_speed_saved="$DOWNLOAD_STALL_SPEED"
         adg_download_keep_partial_saved="${DOWNLOAD_KEEP_PARTIAL:-0}"
@@ -44899,7 +46972,7 @@ install_adguardhome() {
         if download_from_urls "$adg_ipk" --http-ranked $ADGUARDHOME_IPK_URLS; then
             adg_download_url="$LAST_DOWNLOAD_SOURCE"
         fi
-        if [ -z "$adg_download_url" ]; then
+        if [ -z "$adg_download_url" ] && [ "$LAST_DOWNLOAD_DNS_ONLY" != 1 ]; then
             log "提示: 首轮 AdGuardHome 安装包下载未完成，正在放宽速度阈值后重试..."
             DOWNLOAD_STALL_TIME="$DOWNLOAD_PARTIAL_RETRY_STALL_TIME"
             DOWNLOAD_STALL_SPEED="$DOWNLOAD_PARTIAL_RETRY_STALL_SPEED"
@@ -44912,10 +46985,12 @@ install_adguardhome() {
         DOWNLOAD_STALL_TIME="$adg_download_stall_time_saved"
         DOWNLOAD_STALL_SPEED="$adg_download_stall_speed_saved"
         DOWNLOAD_KEEP_PARTIAL="$adg_download_keep_partial_saved"
+        [ "$LAST_DOWNLOAD_DNS_ONLY" != 1 ] || die "AdGuardHome 安装包所有地址均无法解析，请检查当前线路 DNS"
         [ -n "$adg_download_url" ] || die "无法从全部 CDN 镜像下载 AdGuardHome 安装包"
         [ -s "$adg_ipk" ] || die "AdGuardHome 安装包下载失败"
         adg_download_size="$(wc -c < "$adg_ipk" | tr -d ' ')"
         log "已下载: AdGuardHome $ADGUARDHOME_VERSION ($adg_download_size bytes)"
+        log "安装包来源: $(extract_url_host "$adg_download_url")"
         install_ipk_file "$adg_ipk" "AdGuardHome"
     fi
 
@@ -44943,11 +47018,11 @@ install_adguardhome() {
     ensure_adguard_dashboard_auth_defaults
     repair_dnsmasq_empty_upstream || die "dnsmasq 上游修复失败"
 
-    adg_ver="$(opkg status luci-app-adguardhome 2>/dev/null | awk -F': ' '/Version: /{print $2; exit}')"
+    adg_ver="$(get_installed_package_version luci-app-adguardhome)"
     [ -n "$adg_ver" ] || adg_ver="$ADGUARDHOME_VERSION"
-    adg_size="$(opkg status luci-app-adguardhome 2>/dev/null | awk -F': ' '/Installed-Size: /{print $2; exit}')"
+    adg_size="$(installed_package_field luci-app-adguardhome installed-size)"
     [ -n "$adg_size" ] || adg_size="91326"
-    log_stage 4 5 "写入图标、应用商店入口、虚拟内存并校验 LuCI 路由"
+    log_stage 4 5 "写入 AdGuardHome 图标、应用商店入口和虚拟内存设置"
     backup_file "$CFG"
     adg_icon_name=""
     if install_adguardhome_embedded_icon; then
@@ -44962,48 +47037,25 @@ install_adguardhome() {
     ensure_plugin_autostart_order
     fix_adguard_runtime_if_possible
     ensure_existing_swap_access "AdGuardHome"
-    verify_appcenter_route "luci-app-adguardhome" "admin/services/AdGuardHome"
-    verify_file_exists /usr/lib/lua/luci/controller/AdGuardHome.lua "AdGuardHome"
-    grep -Fq 'function adgEnableTouchScroll(d)' /usr/lib/lua/luci/view/AdGuardHome/oem_wrapper.htm 2>/dev/null || die "AdGuardHome 手机 iframe 触摸滚动兼容内容缺失"
-    verify_luci_route admin/services/AdGuardHome "AdGuardHome"
-    verify_luci_route admin/services/AdGuardHome/overview "AdGuardHome"
-    verify_luci_route admin/services/AdGuardHome/settings "AdGuardHome"
-    verify_luci_route admin/services/AdGuardHome/base "AdGuardHome"
-    verify_luci_route admin/services/AdGuardHome/manual "AdGuardHome"
-    verify_luci_route admin/services/AdGuardHome/log "AdGuardHome"
 
-    log_stage 5 5 "安装核心并完成最终校验"
-    download_adguardhome_core
-    adg_core_downloaded='1'
-    verify_file_exists /usr/bin/AdGuardHome/AdGuardHome "AdGuardHome core"
+    log_stage 5 5 "安装核心并配置 DNS 和仪表盘"
+    ensure_adguardhome_core reuse
     fix_adguard_runtime_if_possible
-    ensure_adguard_openclash_dns_chain || die "AdGuardHome DNS 链事务失败，已恢复原配置"
-
-    # 安装内核后引导设置仪表盘账号密码（账号默认 admin，除非用户设置）
-    guide_adguard_dashboard_account || die "AdGuardHome 已安装，但 3000 仪表盘账号密码未设置成功；请检查上方错误后重跑 1 > 4"
-    install_nradio_cn_dns_split || die "国内 DNS 动态分流接入失败，请查看上方错误"
+    ensure_adguard_openclash_dns_chain || log "提示:     AdGuardHome DNS 接入未完成，继续安装"
+    configure_adguard_dashboard_and_split
 
     adg_installed_bin="$(uci -q get AdGuardHome.AdGuardHome.binpath 2>/dev/null || true)"
     [ -n "$adg_installed_bin" ] || adg_installed_bin='/usr/bin/AdGuardHome/AdGuardHome'
     if [ -x "$adg_installed_bin" ] && [ -s "$(get_adguard_configpath)" ]; then
-        ensure_adguard_autostart || die "AdGuardHome 开机启动设置失败"
+        ensure_adguard_autostart || log "提示:     AdGuardHome 开机启动未确认，请查看上方提示"
     fi
 
     log "安装完成"
     log "插件:   AdGuardHome"
     log "版本:  $adg_ver"
     log "路由:    admin/services/AdGuardHome"
-    if [ "$adg_core_downloaded" = '1' ]; then
-        log "核心:     AdGuardHome"
-        log "核心版本: $adg_downloaded_version"
-        log "核心路径: /usr/bin/AdGuardHome/AdGuardHome"
-    elif [ "$adg_luci_reused" = '1' ]; then
-        log "备注:     LuCI 安装包已是目标版本，仅刷新包装页和运行时检查"
-    elif [ -x /usr/bin/AdGuardHome/AdGuardHome ]; then
-        log "备注:     已检测到核心，配置和启动状态已检查"
-    else
-        log "备注:     LuCI 已装好；核心请在 AdGuardHome 页面里更新后再启动"
-    fi
+    log "核心版本: $adg_downloaded_version"
+    log "核心路径: /usr/bin/AdGuardHome/AdGuardHome"
     log "下一步: 关闭应用商店弹窗后按 Ctrl+F5，再重新打开 AdGuardHome"
 }
 
@@ -46023,7 +48075,7 @@ download_mosdns_core() {
 
     mkdir -p "$WORKDIR/mosdns/unpack"
     ensure_default_feeds
-    ensure_opkg_update || die "opkg update 失败，已停止 MosDNS 安装"
+    ensure_opkg_update || die "$NRADIO_PACKAGE_FORMAT 索引更新失败，已停止 MosDNS 安装"
     ensure_packages unzip || die "MosDNS 依赖安装失败：unzip"
     if command -v unzip >/dev/null 2>&1; then
         unzip -tq "$zip_path" >"$WORKDIR/mosdns-archive-validate.log" 2>&1 || {
@@ -46294,9 +48346,7 @@ EOF_MOSDNS_VIEW
     log "提示: dnsmasq 上游需手动设置为 127.0.0.1#$MOSDNS_PORT"
 }
 
-install_ddnsgo() {
-    require_c2000max_storage_ready
-    require_nradio_oem_appcenter
+install_ddnsgo_ipk_payload() {
     ensure_default_feeds
 
     mkdir -p "$WORKDIR/ddnsgo"
@@ -46318,7 +48368,6 @@ install_ddnsgo() {
     rank_url_list_hosts "ddnsgo-package" "DDNS-GO OpenWrt 安装包" "$ddnsgo_pkg_urls"
     if [ -n "${RANKED_URL_HOSTS:-}" ]; then
         ddnsgo_pkg_urls="$(reorder_urls_by_host_rank "$ddnsgo_pkg_urls" "$RANKED_URL_HOSTS")"
-        log "提示: DDNS-GO 下载主机优先级: $RANKED_URL_HOSTS"
     fi
     log "提示: DDNS-GO 实际下载源顺序: $(summarize_url_hosts $ddnsgo_pkg_urls)"
     ddnsgo_download_stall_time_saved="$DOWNLOAD_STALL_TIME"
@@ -46352,7 +48401,7 @@ install_ddnsgo() {
     ddnsgo_archive_size="$(ddnsgo_size_value "$ddnsgo_archive" "0")"
 
     log_stage 3 7 "解包并安装 DDNS-GO 三件套"
-    ensure_opkg_update || die "opkg update 失败，已停止 DDNS-GO 安装"
+    ensure_opkg_update || die "$NRADIO_PACKAGE_FORMAT 索引更新失败，已停止 DDNS-GO 安装"
     ddnsgo_extract_need="$(estimate_archive_extract_bytes "$ddnsgo_archive" 2>/dev/null || true)"
     rm -rf "$ddnsgo_unpack"
     mkdir -p "$ddnsgo_unpack"
@@ -46399,6 +48448,32 @@ install_ddnsgo() {
     install_ipk_file "$ddnsgo_core_ipk" "DDNS-GO 核心"
     install_ipk_file "$ddnsgo_luci_ipk" "DDNS-GO LuCI"
     install_ipk_file "$ddnsgo_i18n_ipk" "DDNS-GO 中文语言包"
+}
+
+install_ddnsgo() {
+    require_c2000max_storage_ready
+    require_nradio_oem_appcenter
+    if uses_apk; then
+        confirm_or_exit "确认安装 DDNS-GO 的本机架构 APK 并接入应用商店吗？"
+        ddnsgo_unpack="$WORKDIR/ddnsgo"
+        mkdir -p "$ddnsgo_unpack"
+        ddnsgo_archive="$ddnsgo_unpack/SNAPSHOT-$(get_primary_arch).tar.gz"
+        fetch_release_asset sirpdboy/luci-app-ddns-go "v$DDNSGO_RELEASE_VERSION" "${ddnsgo_archive##*/}" "$ddnsgo_archive" || die "DDNS-GO APK 下载失败"
+        tar -xzf "$ddnsgo_archive" -C "$ddnsgo_unpack" || die "DDNS-GO APK 解包失败"
+        set -- "$ddnsgo_unpack"/packages_ci/luci-app-ddns-go-*.apk
+        prepare_nradio_apk "$1" "$ddnsgo_unpack/ui.apk" luci-app-ddns-go || die "DDNS-GO LuCI 依赖适配失败"
+        ddnsgo_luci_ipk="$ddnsgo_unpack/ui.apk"
+        set -- "$ddnsgo_unpack"/packages_ci/luci-i18n-ddns-go-zh-cn-*.apk
+        ddnsgo_i18n_ipk="$1"
+        nradio_apk add --allow-untrusted "$ddnsgo_unpack"/packages_ci/ddns-go-*.apk "$ddnsgo_luci_ipk" "$ddnsgo_i18n_ipk" || die "DDNS-GO APK 安装失败"
+        DDNSGO_PACKAGE_VERSION="$(get_installed_package_version ddns-go)"
+        DDNSGO_LUCI_VERSION="$(get_installed_package_version luci-app-ddns-go)"
+        DDNSGO_I18N_VERSION="$(get_installed_package_version luci-i18n-ddns-go-zh-cn)"
+        ddnsgo_archive_size="$(wc -c < "$ddnsgo_archive")"
+        ddnsgo_download_host=GitHub
+    else
+        install_ddnsgo_ipk_payload
+    fi
     ddnsgo_installed_ver="$(get_installed_package_version "$DDNSGO_PACKAGE_NAME" 2>/dev/null || true)"
     [ -n "$ddnsgo_installed_ver" ] || ddnsgo_installed_ver="$DDNSGO_PACKAGE_VERSION"
     ddnsgo_core_size="$(ddnsgo_size_value "$DDNSGO_BIN_PATH" "$DDNSGO_CORE_SIZE")"
@@ -46426,6 +48501,8 @@ install_ddnsgo() {
     verify_file_exists "$DDNSGO_INIT_FILE" "$DDNSGO_APP_NAME"
     ensure_ddnsgo_config_defaults
     configure_ddnsgo_web_login
+    uci -q set ddns-go.config.enabled='1' && uci commit ddns-go || die "DDNS-GO 服务启用失败"
+    if uses_apk; then sed -i 's/chmod 644 "\$CONF"/chmod 600 "$CONF"/' "$DDNSGO_INIT_FILE"; fi
     enable_init_service_strict "$DDNSGO_INIT_FILE" "$DDNSGO_APP_NAME" || die "DDNS-GO 开机启动配置失败"
     ddnsgo_restart_log="$WORKDIR/ddnsgo-restart.log"
     if ! "$DDNSGO_INIT_FILE" restart >"$ddnsgo_restart_log" 2>&1; then
@@ -46436,9 +48513,9 @@ install_ddnsgo() {
     ensure_existing_swap_access "$DDNSGO_APP_NAME"
 
     log_stage 7 7 "逐项校验 DDNS-GO 文件、服务与应用商店入口"
-    opkg status "$DDNSGO_PACKAGE_NAME" >/dev/null 2>&1 || die "DDNS-GO verify failed: missing package $DDNSGO_PACKAGE_NAME"
-    opkg status "$DDNSGO_LUCI_PACKAGE_NAME" >/dev/null 2>&1 || die "DDNS-GO verify failed: missing package $DDNSGO_LUCI_PACKAGE_NAME"
-    opkg status "$DDNSGO_I18N_PACKAGE_NAME" >/dev/null 2>&1 || die "DDNS-GO verify failed: missing package $DDNSGO_I18N_PACKAGE_NAME"
+    for pkg in "$DDNSGO_PACKAGE_NAME" "$DDNSGO_LUCI_PACKAGE_NAME" "$DDNSGO_I18N_PACKAGE_NAME"; do
+        package_installed "$pkg" || die "DDNS-GO 缺少已装包：$pkg"
+    done
     verify_file_exists "$DDNSGO_BIN_PATH" "$DDNSGO_APP_NAME"
     verify_file_exists "$DDNSGO_INIT_FILE" "$DDNSGO_APP_NAME"
     verify_file_exists "$DDNSGO_CONFIG_FILE" "$DDNSGO_APP_NAME"
@@ -47271,7 +49348,14 @@ install_mt5700_webui() {
         return 0
     fi
     require_c2000max_storage_ready
-    mt5700_artifact="$mt5700_workdir/$MT5700_ARTIFACT_NAME"
+    local mt5700_build mt5700_file mt5700_urls mt5700_upstream
+    MT5700_PACKAGE_ARCH="$(get_primary_arch)"
+    [ -n "$MT5700_PACKAGE_ARCH" ] || die "无法读取 MT5700 的固件包架构"
+    if uses_apk; then mt5700_build=SNAPSHOT; else mt5700_build=openwrt-24.10; fi
+    mt5700_file="${MT5700_ARTIFACT_NAME:-packages-$MT5700_PACKAGE_ARCH-$mt5700_build.zip}"
+    mt5700_upstream="https://nightly.link/inotdream/mt5700webui-openwrt-server/workflows/build/feat%2Fgo-backend/$mt5700_file"
+    mt5700_urls="${MT5700_ARTIFACT_URLS:-$mt5700_upstream https://gh-proxy.com/$mt5700_upstream}"
+    mt5700_artifact="$mt5700_workdir/$mt5700_file"
     mt5700_unpack="$mt5700_workdir/unpack"
     mt5700_ipk=''
 
@@ -47282,19 +49366,22 @@ install_mt5700_webui() {
     mkdir -p "$mt5700_workdir" || die "创建 MT5700 WebUI 工作目录失败"
     log_stage 1 5 "下载 MT5700 WebUI 上游最新成功构建"
     # 滚动地址内容会变化，每次完整下载，避免旧包或旧断点混入新构建。
-    if ! DOWNLOAD_KEEP_PARTIAL=0 download_from_urls "$mt5700_artifact" $MT5700_ARTIFACT_URLS; then
+    if ! DOWNLOAD_KEEP_PARTIAL=0 download_from_urls "$mt5700_artifact" --http-ranked $mt5700_urls; then
         die "无法下载 MT5700 WebUI 最新构建，请稍后重新安装"
     fi
 
-    log_stage 2 5 "解包 MT5700 WebUI IPK"
+    log_stage 2 5 "解包 MT5700 WebUI（$NRADIO_PACKAGE_FORMAT，$MT5700_PACKAGE_ARCH）"
     rm -rf "$mt5700_unpack"
     mkdir -p "$mt5700_unpack" || die "创建 MT5700 WebUI 解压目录失败"
     unzip -oq "$mt5700_artifact" -d "$mt5700_unpack" >"$mt5700_workdir/unzip.log" 2>&1 || die "解压 MT5700 WebUI 官方构建产物失败"
-    for mt5700_candidate in \
-        "$mt5700_unpack/${MT5700_PACKAGE_NAME}_"*"_${MT5700_PACKAGE_ARCH}.ipk" \
-        "$mt5700_unpack"/*/"${MT5700_PACKAGE_NAME}_"*"_${MT5700_PACKAGE_ARCH}.ipk" \
-        "$mt5700_unpack"/*/*/"${MT5700_PACKAGE_NAME}_"*"_${MT5700_PACKAGE_ARCH}.ipk"
-    do
+    if uses_apk; then
+        set -- "$mt5700_unpack/${MT5700_PACKAGE_NAME}-"*"_${MT5700_PACKAGE_ARCH}.apk" "$mt5700_unpack"/*/"${MT5700_PACKAGE_NAME}-"*"_${MT5700_PACKAGE_ARCH}.apk"
+    else
+        set -- "$mt5700_unpack/${MT5700_PACKAGE_NAME}_"*"_${MT5700_PACKAGE_ARCH}.ipk" \
+            "$mt5700_unpack"/*/"${MT5700_PACKAGE_NAME}_"*"_${MT5700_PACKAGE_ARCH}.ipk" \
+            "$mt5700_unpack"/*/*/"${MT5700_PACKAGE_NAME}_"*"_${MT5700_PACKAGE_ARCH}.ipk"
+    fi
+    for mt5700_candidate do
         [ -s "$mt5700_candidate" ] || continue
         mt5700_ipk="$mt5700_candidate"
         break
@@ -47306,7 +49393,14 @@ install_mt5700_webui() {
     esac
 
     log_stage 3 5 "安装 MT5700 WebUI Go 后端与静态页面"
-    install_ipk_file "$mt5700_ipk" "$MT5700_APP_NAME 核心"
+    if uses_apk; then
+        case "$mt5700_ipk" in *.apk) ;; *) die "上游构建缺少 MT5700 APK" ;; esac
+        apk adbdump --format json "$mt5700_ipk" > "$mt5700_workdir/meta.json" || die "无法读取 MT5700 APK"
+        [ "$(jsonfilter -i "$mt5700_workdir/meta.json" -e '@.info.name')" = "$MT5700_PACKAGE_NAME" ] || die "MT5700 包名不匹配"
+        nradio_apk --cache-predownload add --allow-untrusted "$mt5700_ipk" || die "MT5700 APK 安装失败"
+    else
+        install_ipk_file "$mt5700_ipk" "$MT5700_APP_NAME 核心"
+    fi
     MT5700_PACKAGE_VERSION="$(get_installed_package_version "$MT5700_PACKAGE_NAME")"
     if [ -z "$MT5700_PACKAGE_VERSION" ]; then
         mt5700_ipk_basename="${mt5700_ipk##*/}"
@@ -47572,9 +49666,16 @@ for service in openbox openbox-panel; do
         "/etc/init.d/$service" disable
     }
 done
-if opkg status luci-app-nradio-openbox 2>/dev/null | grep -q '^Status:.* installed'; then
-    opkg remove luci-app-nradio-openbox || exit 1
-fi
+case "$(sed -n "s/^DISTRIB_RELEASE='\([^']*\)'/\1/p" /etc/openwrt_release)" in
+    25.12|25.12.*|25.12-*)
+        if apk info --installed luci-app-nradio-openbox >/dev/null 2>&1; then
+            apk del luci-app-nradio-openbox || exit 1
+        fi ;;
+    *)
+        if [ -s /usr/lib/opkg/status ] && opkg status luci-app-nradio-openbox 2>/dev/null | grep -q '^Status:.* installed'; then
+            opkg remove luci-app-nradio-openbox || exit 1
+        fi ;;
+esac
 case "$root" in
     /mnt/rootfs_2nd_data/nradio-apps/open-box|/mnt/app_data/open-box|/mnt/storage/data/open-box|/tmp/storage/*/open-box)
         [ -z "$root" ] || rm -rf "$root" || exit 1 ;;
@@ -47611,14 +49712,24 @@ EOF_OPENBOX_ICON
 }
 
 install_openbox() {
-    local root archive stage source name init_tmp core_running=0 openbox_version=0.1.480
+    local root archive stage source name init_tmp core_running=0 openbox_version asset meta digest url
     require_c2000max_storage_ready
     resolve_openbox_storage_paths
     root="$OPENBOX_INSTALL_ROOT"
     archive="$root/open-box-download.tar.gz"
-    log "Open-Box $openbox_version → $root"
     mkdir -p "$root" /opt
-    download_from_urls "$archive" "https://github.com/liandu2024/Open-Box/releases/download/v$openbox_version/open-box-v$openbox_version-linux-arm64.tar.gz" || die "Open-Box 下载失败"
+    meta="$root/open-box-release.json"
+    url="https://api.github.com/repos/liandu2024/Open-Box/releases/latest"
+    download_from_urls "$meta" "$url" "https://gh-proxy.com/$url" || die "Open-Box 官方版本查询失败"
+    openbox_version="$(jsonfilter -i "$meta" -e '@.tag_name')"
+    openbox_version="${openbox_version#v}"
+    asset="open-box-v$openbox_version-linux-$(get_core_arch).tar.gz"
+    url="$(jsonfilter -i "$meta" -e "@.assets[@.name=\"$asset\"].browser_download_url")"
+    digest="$(jsonfilter -i "$meta" -e "@.assets[@.name=\"$asset\"].digest")"
+    [ -n "$url" ] && [ -n "$digest" ] || die "Open-Box $openbox_version 缺少本机架构的正式安装包"
+    log "Open-Box $openbox_version → $root"
+    download_from_urls "$archive" "https://gh-proxy.com/$url" "$url" || die "Open-Box 下载失败"
+    verify_download_digest "$archive" "${digest#sha256:}"
     stage="$(mktemp -d "$root/.nradio-install.XXXXXX")" || die "Open-Box 暂存目录创建失败"
     if ! tar -xzf "$archive" -C "$stage" ||
         [ ! -s "$stage/bin/openbox-panel" ] || [ ! -s "$stage/openwrt/initd/openbox" ]; then
@@ -47730,7 +49841,7 @@ install_openlist() {
     openlist_official_ping_hosts="$RANKED_URL_HOSTS"
     [ -n "$openlist_official_ping_hosts" ] || openlist_official_ping_hosts="$OPENLIST_STABLE_HOST_ORDER"
     if [ "${OPENLIST_FAST_DOWNLOAD_MODE:-1}" = '1' ]; then
-        log "提示: OpenList 启用快速下载模式，gh-proxy 优先，失败回退官方地址"
+        log "提示: OpenList 快速下载模式"
     else
         openlist_package_urls="$(build_openlist_download_urls)"
         if [ -n "$openlist_official_ping_hosts" ]; then
@@ -47744,12 +49855,8 @@ install_openlist() {
         fi
     fi
     openlist_official_ping_hosts="$(printf '%s\n' "$openlist_official_ping_hosts" | sed 's/[[:space:]][[:space:]]*/ /g; s/^[[:space:]]*//; s/[[:space:]]*$//')"
-    log "提示: OpenList 下载优先使用 gh-proxy，官方地址和其他镜像作为后备"
     if [ "$openlist_c2000max_mode" = '1' ]; then
-        log "提示: 检测到 C2000MAX，OpenList 官方完整包体积较大，低内存设备可能在下载或解压阶段被系统 Killed"
-        log "提示: 本次将自动改用 OpenList lite 安装包，并把下载包与解压目录放到存储卡"
-        log "提示: C2000MAX 使用存储卡临时目录: $openlist_workdir"
-        log "说明: 这样可以减少 /tmp 内存占用，降低因文件过大导致安装失败的概率"
+        log "提示: 为降低内存不足导致安装中断的风险，C2000MAX 使用 OpenList lite，下载和解压目录为存储卡上的 $openlist_workdir"
     fi
     confirm_or_exit "确认继续安装 OpenList 并修改系统吗？"
 
@@ -47896,11 +50003,8 @@ install_openlist() {
     log "插件:   OpenList"
     log "版本:   $openlist_installed_version"
     log "路由:   nradioadv/system/openlist/basic"
-    log "图标:   内置 OpenList SVG"
     if [ -n "$openlist_download_host" ]; then
-        log "下载源: GitHub 官方 CDN（$openlist_download_host）"
-    else
-        log "下载源: GitHub 官方 CDN"
+        log "下载源: $openlist_download_host"
     fi
     if [ "$openlist_admin_initialized" = '1' ]; then
         log "初始账号: admin"
@@ -48066,9 +50170,7 @@ EOF_ZEROTIER_UCI
     uci -q commit zerotier >/dev/null 2>&1 || true
 }
 
-install_zerotier() {
-    require_c2000max_storage_ready
-    require_nradio_oem_appcenter
+install_zerotier_ipk_payload() {
     ensure_default_feeds
     mkdir -p "$WORKDIR/zerotier"
     zerotier_ipk="$WORKDIR/zerotier/${ZEROTIER_PACKAGE_NAME}.ipk"
@@ -48129,8 +50231,22 @@ install_zerotier() {
     zerotier_download_size="$(wc -c < "$zerotier_ipk" | tr -d ' ')"
 
     log_stage 3 5 "安装 ZeroTier 核心并准备配置"
-    ensure_opkg_update || die "opkg update 失败，已停止 ZeroTier 安装"
+    ensure_opkg_update || die "$NRADIO_PACKAGE_FORMAT 索引更新失败，已停止 ZeroTier 安装"
     install_ipk_file "$zerotier_ipk" "ZeroTier"
+}
+
+install_zerotier() {
+    require_c2000max_storage_ready
+    require_nradio_oem_appcenter
+    if uses_apk; then
+        confirm_or_exit "确认从本机 APK 源安装 ZeroTier 并接入应用商店吗？"
+        ensure_packages zerotier || die "ZeroTier APK 安装失败"
+        zerotier_version="$(get_installed_package_version zerotier)"
+        zerotier_download_size="$(installed_package_field zerotier installed-size)"
+        zerotier_download_host=""
+    else
+        install_zerotier_ipk_payload
+    fi
     ensure_zerotier_config_defaults
     [ -n "$zerotier_version" ] || zerotier_version="$(get_installed_package_version zerotier 2>/dev/null || true)"
     [ -n "$zerotier_version" ] || zerotier_version="installed"
@@ -48179,10 +50295,7 @@ install_zerotier() {
     log "说明:   如需联网请进入设置页填写网络 ID 后点“启动/重启服务”"
 }
 
-install_easytier() {
-    local easytier_layout='native'
-    require_c2000max_storage_ready
-    require_nradio_oem_appcenter
+install_easytier_ipk_payload() {
     ensure_default_feeds
 
     mkdir -p "$WORKDIR/easytier"
@@ -48199,7 +50312,6 @@ install_easytier() {
     easytier_official_ping_hosts="$RANKED_URL_HOSTS"
     [ -n "$easytier_official_ping_hosts" ] || easytier_official_ping_hosts="$EASYTIER_STABLE_HOST_ORDER"
     easytier_official_ping_hosts="$(printf '%s\n' "$easytier_official_ping_hosts" | sed 's/[[:space:]][[:space:]]*/ /g; s/^[[:space:]]*//; s/[[:space:]]*$//')"
-    log "提示: $EASYTIER_DISPLAY_NAME 下载优先使用 gh-proxy，官方地址和其他镜像作为后备"
     confirm_or_exit "确认继续安装 $EASYTIER_DISPLAY_NAME 并修改系统吗？"
 
     log_stage 2 5 "通过 GitHub 加速源下载 $EASYTIER_DISPLAY_NAME 官方安装包"
@@ -48213,7 +50325,7 @@ install_easytier() {
         easytier_package_urls="$(reorder_urls_by_host_rank "$easytier_package_urls" "$RANKED_URL_HOSTS")"
     fi
     log "提示: $EASYTIER_DISPLAY_NAME 实际下载源顺序: $(summarize_url_hosts $easytier_package_urls)"
-    log "提示: $EASYTIER_DISPLAY_NAME 官方安装包内容较大，下载与断点续传可能耗时较长，请耐心等待"
+    log "提示: 安装包较大，支持断点续传"
     easytier_download_stall_time_saved="$DOWNLOAD_STALL_TIME"
     easytier_download_stall_speed_saved="$DOWNLOAD_STALL_SPEED"
     easytier_download_max_time_saved="$DOWNLOAD_MAX_TIME"
@@ -48247,7 +50359,7 @@ install_easytier() {
     easytier_download_size="$(wc -c < "$easytier_archive" | tr -d ' ')"
 
     log_stage 3 5 "解压安装 $EASYTIER_DISPLAY_NAME 并修正 LuCI 控制器"
-    ensure_opkg_update || die "opkg update 失败，已停止 $EASYTIER_DISPLAY_NAME 安装"
+    ensure_opkg_update || die "$NRADIO_PACKAGE_FORMAT 索引更新失败，已停止 $EASYTIER_DISPLAY_NAME 安装"
     ensure_packages kmod-tun unzip || die "$EASYTIER_DISPLAY_NAME 依赖安装失败：kmod-tun/unzip"
     extract_easytier_release_bundle "$easytier_archive" "$easytier_unpack"
     for candidate in \
@@ -48288,6 +50400,28 @@ install_easytier() {
         install_ipk_file_force_flags_verify "$easytier_i18n_ipk" "$EASYTIER_DISPLAY_NAME 中文语言包" "$EASYTIER_I18N_PACKAGE_NAME" "/usr/lib/lua/luci/i18n/easytier.zh-cn.lmo" --nodeps --force-overwrite
     else
         log "备注: 未找到 $EASYTIER_DISPLAY_NAME 中文语言包，继续安装"
+    fi
+}
+
+install_easytier() {
+    local easytier_layout='native'
+    require_c2000max_storage_ready
+    require_nradio_oem_appcenter
+    if uses_apk; then
+        confirm_or_exit "确认从 EasyTier 官方构建安装本机 APK 并接入应用商店吗？"
+        easytier_unpack="$WORKDIR/easytier"
+        mkdir -p "$easytier_unpack"
+        asset="EasyTier-v$EASYTIER_VERSION-$(get_primary_arch)-SNAPSHOT.zip"
+        easytier_archive="$easytier_unpack/$asset"
+        fetch_release_asset EasyTier/luci-app-easytier "v$EASYTIER_VERSION" "$asset" "$easytier_archive" || die "EasyTier APK 下载失败"
+        easytier_download_host="$(extract_url_host "$LAST_DOWNLOAD_SOURCE" 2>/dev/null || true)"
+        unzip -oq "$easytier_archive" -d "$easytier_unpack" || die "EasyTier APK 解包失败"
+        set -- "$easytier_unpack"/luci-app-easytier-*.apk
+        prepare_nradio_apk "$1" "$easytier_unpack/ui.apk" luci-app-easytier || die "EasyTier LuCI 依赖适配失败"
+        nradio_apk add --allow-untrusted "$easytier_unpack/easytier-$EASYTIER_VERSION.apk" "$easytier_unpack/ui.apk" "$easytier_unpack"/luci-i18n-easytier-zh-cn-*.apk || die "EasyTier APK 安装失败"
+        easytier_download_size="$(wc -c < "$easytier_archive")"
+    else
+        install_easytier_ipk_payload
     fi
     if ! grep -Fq 'cbi("easytier_status")' "$EASYTIER_CONTROLLER"; then
         easytier_layout='legacy'
@@ -48338,9 +50472,7 @@ install_easytier() {
     log "版本:   $easytier_installed_ver"
     log "路由:   $EASYTIER_ROUTE"
     if [ -n "$easytier_download_host" ]; then
-        log "下载源: GitHub 官方 CDN（$easytier_download_host）"
-    else
-        log "下载源: GitHub 官方 CDN"
+        log "下载源: $easytier_download_host"
     fi
     log "说明:   如页面未立即刷新，请关闭应用商店弹窗后按 Ctrl+F5 再重新打开 $EASYTIER_DISPLAY_NAME"
 }
@@ -51339,7 +53471,6 @@ local cfg_label = current.uci_profile and ("UCI · " .. current.label) or (curre
       <div class="vpn-kv"><span>规则状态</span><strong id="vpn-route-ratio">-</strong></div>
       <div class="vpn-kv"><span>本地映射目标</span><strong id="vpn-map-ip">-</strong></div>
       <div class="vpn-kv"><span>映射规则</span><strong id="vpn-dnat-status" class="vpn-inline-badge vpn-badge-neutral">等待更新</strong></div>
-      <div id="vpn-route-note" class="vpn-card-note">各目标的路由、转发与在线状态见下方。</div>
     </article>
     <div id="vpn-route-panel" class="vpn-route-detail">
       <div class="vpn-panel-head">
@@ -51870,7 +54001,6 @@ function vpnCopyConfig() {
     setClass('vpn-dnat-status', 'vpn-inline-badge ' + (status.dnat_ok ? 'vpn-badge-ok' : 'vpn-badge-bad'));
     setText('vpn-dnat-status', status.dnat_status || '未启用');
     setText('vpn-map-ip', status.map_ip || '-');
-    setText('vpn-route-note', '下方“目标检查”展示每个目标的详细结果。');
 
     setText('vpn-action-hint', status.action_hint || '当前页会按配置状态自动切换主操作。');
     setText('vpn-runtime-note', status.runtime_note || '断开后如条件满足，可直接从当前页启动或接管启动。');
@@ -56211,7 +58341,7 @@ intro.instance_count = instance_count
 intro.enabled_count = enabled_count
 intro.running_count = running_count
 intro.file_cfg_count = file_cfg_count
-local s = m:section( TypedSection, "openvpn", translate("实例列表"), translate("这里展示当前已配置的 OpenVPN 实例及其运行状态。"))
+local s = m:section( TypedSection, "openvpn", translate("实例列表"))
 s.template = "openvpn/tblsection"
 s.template_addremove = "openvpn/cbi-select-input-add"
 s.addremove = true
@@ -58038,10 +60168,25 @@ install_openvpn() {
     log "下一步将下载 OpenVPN 核心/LuCI 包并修改 /etc/config/appcenter, $TPL 和 OpenVPN OEM 文件"
     confirm_or_exit "确认继续安装 OpenVPN 并修改系统吗？"
     mkdir -p "$WORKDIR/openvpn/pkg" "$WORKDIR/openvpn/data"
-    ensure_opkg_update || die "opkg update 失败，已停止 OpenVPN 安装"
+    ensure_opkg_update || die "$NRADIO_PACKAGE_FORMAT 索引更新失败，已停止 OpenVPN 安装"
 
     ovpn_ipk="$WORKDIR/openvpn/luci-app-openvpn.ipk"
     log_stage 2 5 "下载 OpenVPN LuCI 包与核心依赖"
+    if uses_apk; then
+        if ! package_installed openvpn-openssl; then
+            if nradio_apk add --simulate openvpn-openssl >/dev/null 2>&1; then
+                nradio_apk add openvpn-openssl || die "OpenVPN APK 安装失败"
+            else
+                nradio_apk fetch --output "$WORKDIR/openvpn/pkg" openvpn-openssl || die "OpenVPN 官方 APK 下载失败"
+                set -- "$WORKDIR/openvpn/pkg"/openvpn-openssl-*.apk
+                prepare_nradio_apk "$1" "$WORKDIR/openvpn/tun.apk" openvpn-openssl || die "无法准备 OpenVPN TUN 用户态安装包"
+                nradio_apk add --allow-untrusted "$WORKDIR/openvpn/tun.apk" || die "OpenVPN TUN 用户态包依赖解析失败"
+            fi
+        fi
+        openvpn --version >/dev/null || die "OpenVPN 二进制无法运行"
+        OPENVPN_VERSION="$(get_installed_package_version openvpn-openssl)"
+        ovpn_size="$(installed_package_field openvpn-openssl installed-size)"
+    else
     log "提示: 正在从软件源下载 OpenVPN LuCI 包..."
     ovpn_meta="$(resolve_package_meta_any_feed luci-app-openvpn 2>/dev/null || true)"
     [ -n "$ovpn_meta" ] || { sed -n '1,80p' "$FEEDS" >&2; die "无法从当前软件源解析 OpenVPN LuCI 安装包"; }
@@ -58096,12 +60241,13 @@ install_openvpn() {
 
     cp -rf "$WORKDIR/openvpn/data/etc" / >/dev/null 2>&1 || die "部署 OpenVPN /etc 文件失败"
     cp -rf "$WORKDIR/openvpn/data/usr" / >/dev/null 2>&1 || die "部署 OpenVPN /usr 文件失败"
+    ovpn_size="$(wc -c < "$ovpn_ipk" | tr -d ' ')"
+    fi
 
     write_openvpn_custom_ui_files
     fix_openvpn_luci_compat
 
     log_stage 4 5 "写入图标、应用商店与 OEM 集成"
-    ovpn_size="$(wc -c < "$ovpn_ipk" | tr -d ' ')"
     backup_file "$CFG"
     openvpn_icon_name=""
     if install_openvpn_embedded_icon; then
@@ -58120,7 +60266,6 @@ install_openvpn() {
     log "插件:   OpenVPN"
     log "版本:  $OPENVPN_VERSION"
     log "路由:    nradioadv/system/openvpnfull"
-    log "备注:     OpenVPN 核心与 LuCI 页面已安装，OEM 应用商店兼容页已接入"
     log "下一步: 关闭应用商店弹窗后按 Ctrl+F5，再重新打开 OpenVPN"
 }
 
@@ -58264,7 +60409,6 @@ configure_openvpn_runtime() {
     prompt_with_default '认证摘要算法（auth）是什么？' "${OVPN_AUTH_DIGEST:-}"
     ovpn_auth_digest="$PROMPT_RESULT"
 
-    printf '提示: 如果你还不确定服务端要求什么，建议先选 1（仅用户名密码）验证是否能连通。\n'
     prompt_with_default '认证方式 [1=仅用户名密码, 2=仅客户端证书/私钥, 3=用户名密码+客户端证书/私钥]' "${OVPN_AUTH_MODE:-1}"
     ovpn_auth_mode="$PROMPT_RESULT"
     case "$ovpn_auth_mode" in
@@ -59607,6 +61751,10 @@ is_ttyd_luci_ready() {
 }
 
 install_ttyd_binary() {
+    if [ "$NRADIO_PACKAGE_FORMAT" = apk ]; then
+        /usr/bin/ttyd --version || die "ttyd 二进制无法运行"
+        return 0
+    fi
     arch="$(map_ttyd_arch "$(uname -m 2>/dev/null || echo unknown)")"
     bin_name="ttyd.$arch"
     bin_tmp="$WORKDIR/$bin_name"
@@ -59743,6 +61891,7 @@ EOF
     [ -n "$current_port" ] || uci -q set ttyd.default.port='7681'
     current_shell="$(uci -q get ttyd.default.shell 2>/dev/null || true)"
     [ -n "$current_shell" ] || uci -q set ttyd.default.shell='/bin/sh'
+    if [ "$NRADIO_PACKAGE_FORMAT" = apk ]; then uci -q set ttyd.default.shell='/bin/login'; fi
     current_interface="$(uci -q get ttyd.default.interface 2>/dev/null || true)"
     [ -n "$current_interface" ] || uci -q set ttyd.default.interface='br-lan'
     uci -q set ttyd.default.credential='0'
@@ -61020,7 +63169,6 @@ local stage_class = embed_mode and "webssh-stage is-embed" or "webssh-stage"
       <div>
         <div class="webssh-eyebrow"><span class="webssh-eyebrow-dot"></span>浏览器终端入口</div>
         <h2 class="webssh-title">Web SSH / ttyd</h2>
-        <div class="webssh-desc">把终端本身放回首屏中心，状态和入口退到第二层。先在工作区里操作，再决定是否跳去独立页面或 LuCI 配置。</div>
         <div class="webssh-meta">
           <span id="webssh-runtime-badge" class="webssh-badge <%=status_data.runtime_tone%>"><%=status_data.runtime_label%></span>
           <span class="webssh-badge soft">协议 <span id="webssh-transport-inline"><%=status_data.transport_label%></span></span>
@@ -61073,11 +63221,7 @@ local stage_class = embed_mode and "webssh-stage is-embed" or "webssh-stage"
 
       <div class="webssh-panelhead">
         <div>
-          <div class="webssh-kicker">终端工作区</div>
-          <h3 class="webssh-paneltitle"><%=embed_mode and "把操作留在这张卡片里" or "让工作区成为第一层"%></h3>
-          <% if not embed_mode then %>
-          <div class="webssh-paneldesc">默认把 ttyd 留在这个工作区里，键盘激活、尺寸切换、状态刷新和失败提示都在这里完成。</div>
-          <% end %>
+          <h3 class="webssh-paneltitle">终端工作区</h3>
           <div class="webssh-panelmeta">
             <span id="webssh-check-badge" class="webssh-badge <%=status_data.self_check_tone%>"><%=status_data.self_check_label%></span>
             <span id="webssh-frame-state" class="webssh-badge soft">终端加载中</span>
@@ -61116,7 +63260,6 @@ local stage_class = embed_mode and "webssh-stage is-embed" or "webssh-stage"
       </div>
       <div class="webssh-footline">
         <span>默认进入 <code>/bin/sh --login</code>，适合应急维护和救援操作。</span>
-        <span><%=embed_mode and "卡片里保持轻量，复杂调整再进独立页面。" or "独立页面通常比 iframe 更稳定。"%></span>
       </div>
       <% else %>
       <div class="webssh-empty">当前没有可用终端。先安装 ttyd，再回到这个工作区。</div>
@@ -61435,7 +63578,7 @@ show_summary() {
     log "Web SSH 页面: /cgi-bin/luci/nradioadv/system/appcenter/webssh"
     log "LuCI ttyd 页面: /cgi-bin/luci/admin/system/ttyd/overview"
     log "直连 ttyd:     http://$lan_ip:7681/"
-    log "ttyd 访问认证: 已关闭"
+    if [ "$NRADIO_PACKAGE_FORMAT" = apk ]; then log "终端登录：系统账号认证"; else log "ttyd 访问认证: 已关闭"; fi
 }
 
 install_all() {
@@ -61475,7 +63618,8 @@ main "$@"
 __TTYD_HELPER__
     chmod 700 "$helper"
     log "running embedded ttyd/Web SSH installer..."
-    sh "$helper" 1 || die "ttyd/Web SSH 安装失败"
+    if uses_apk; then ensure_packages ttyd || die "ttyd APK 安装失败"; fi
+    NRADIO_PACKAGE_FORMAT="$NRADIO_PACKAGE_FORMAT" sh "$helper" 1 || die "ttyd/Web SSH 安装失败"
 
     install_webssh_embedded_icon || die "Web SSH 图标安装失败"
     if is_c2000pro_appcenter_environment; then
@@ -63644,14 +65788,9 @@ install_nradio_home_temperature_switch() {
     refresh_nradio_home_temperature_switch
     log "结果:   LuCI 首页 CPU / 5G 温度切换已安装或更新"
     log "版本:   $NRADIO_HOME_TEMP_VERSION"
-    log "显示:   主线路切换本机温度；AK68-798 副线切换 AK 自身 CPU / 5G 温度"
-    log "副线:   复用原厂聚合认证，每 10 秒读取；其他副线仅显示模组温度"
-    log "首屏:   AK68-798 真实双温随首页下发，直接显示读数；后续每 10 秒刷新"
-    log "操作:   首页点击温度按钮切换，当前浏览器自动记住选择"
-    log "读数:   温源分别计时，30 秒未更新标记过期；悬停可查看读数和更新时间"
-    log "手机:   温源按钮横排，状态卡片两列自适应高度"
-    log "网速:   首页立即采样，按后台新样本计算，重复样本和页面刷新不清零"
-    log "生效:   重新加载 LuCI 首页"
+    log "操作:   刷新 LuCI 首页，点击温度按钮切换 CPU / 5G 温度，浏览器会记住选择"
+    log "副线:   AK68-798 支持切换，其他副线仅显示模组温度"
+    log "读数:   30 秒未更新标记为过期，悬停可查看更新时间"
 }
 
 nradio_home_temperature_install_state() {
@@ -64497,7 +66636,6 @@ LUA_TOWER_STARTED
     log "入口:   /cgi-bin/luci/$NRADIO_CPEOPT_ROUTE"
     log "记录:   退频时间、白天滞留、自动搜网结果及稳定恢复时间"
     log "设置:   保留原厂拨号、SIM、频段策略；参数仅保存在插件自身目录"
-    log "说明:   尚未积累夜间实况，安装成功不代表已经确定当地关站时间"
 }
 
 uninstall_nradio_cpe_connection_monitoring() {
@@ -64682,6 +66820,10 @@ install_openwrt_luci_8080_theme() {
     mkdir -p "$WORKDIR/openwrt-luci-8080" || die "创建 OpenWrt LuCI 下载目录失败"
     openwrt_luci_8080_ipk="$WORKDIR/openwrt-luci-8080/luci-theme-bootstrap.ipk"
     require_nradio_main_theme_assets
+    if uses_apk; then
+        theme_data="$WORKDIR/openwrt-luci-8080/data"
+        stage_luci_source bootstrap "$theme_data" || die "Bootstrap 主题源码准备失败"
+    else
     log "下载:   OpenWrt 18.06.9 传统 Bootstrap 主题"
     download_file "$OPENWRT_LUCI_8080_THEME_URL" "$openwrt_luci_8080_ipk" || die "下载兼容版 luci-theme-bootstrap 失败"
 
@@ -64690,6 +66832,7 @@ install_openwrt_luci_8080_theme() {
     extract_ipk_archive "$openwrt_luci_8080_ipk" "$theme_pkg"
     mkdir -p "$theme_data" || die "创建 Bootstrap 解包目录失败"
     tar -xzf "$theme_pkg/data.tar.gz" -C "$theme_data" ./www/luci-static/bootstrap ./usr/lib/lua/luci/view/themes/bootstrap || die "解包 Bootstrap 主题资源失败"
+    fi
     [ -s "$theme_data/usr/lib/lua/luci/view/themes/bootstrap/header.htm" ] || die "Bootstrap 主题缺少 header.htm"
 
     # Replace the old shared link before writing any private theme resources.
@@ -64729,6 +66872,11 @@ prepare_openwrt_luci_8080_openvpn() {
     local ovpn_stage ovpn_meta ovpn_rest ovpn_feed ovpn_file ovpn_urls
     ovpn_stage="$WORKDIR/openvpn-8080"
     [ ! -f "$ovpn_stage/ready" ] || return 0
+    if uses_apk; then
+        stage_luci_source openvpn "$ovpn_stage/data" || die "OpenVPN Lua 页面源码准备失败"
+        touch "$ovpn_stage/ready"
+        return 0
+    fi
     ovpn_meta="$(resolve_package_meta_any_feed luci-app-openvpn 2>/dev/null || true)"
     [ -n "$ovpn_meta" ] || ovpn_meta="$(cat "${OPENWRT_LUCI_8080_PACKAGE_ROOT:-$OPENWRT_LUCI_8080_ROOT/packages}/openvpn.meta" 2>/dev/null || true)"
     [ -n "$ovpn_meta" ] || die "无法从当前软件源解析 OpenVPN 原生 LuCI 页面"
@@ -64749,6 +66897,11 @@ prepare_openwrt_luci_8080_adguard() {
     local adg_stage
     adg_stage="$WORKDIR/adguard-8080"
     [ ! -f "$adg_stage/ready" ] || return 0
+    if uses_apk; then
+        stage_luci_source adguard "$adg_stage/data" || die "AdGuardHome 页面源码准备失败"
+        touch "$adg_stage/ready"
+        return 0
+    fi
     mkdir -p "$adg_stage/data" || die "创建 AdGuardHome 8080 准备目录失败"
     fetch_openwrt_luci_8080_package "luci-app-adguardhome_${ADGUARDHOME_VERSION}_all.ipk" "$adg_stage/native.ipk" $ADGUARDHOME_IPK_URLS
     extract_ipk_archive "$adg_stage/native.ipk" "$adg_stage/pkg"
@@ -64762,6 +66915,10 @@ prepare_openwrt_luci_8080_system() {
         [ -s "/usr/lib/lua/luci/model/cbi/$system_model.lua" ] || die "缺少原生系统页面: $system_model"
     done
 
+    if uses_apk && { [ ! -x /sbin/block ] || [ ! -x /etc/init.d/fstab ]; }; then
+        ensure_packages block-mount || die "缺少本机 block-mount"
+        [ -x /sbin/block ] && [ -x /etc/init.d/fstab ] || die "block-mount 文件不完整"
+    fi
     if [ ! -x /sbin/block ] || [ ! -x /etc/init.d/fstab ]; then
         block_arch="$(get_primary_arch)"
         case "$block_arch" in
@@ -64816,6 +66973,11 @@ prepare_openwrt_luci_8080_firewall() {
     local firewall_stage firewall_package
     firewall_stage="$WORKDIR/firewall-8080"
     [ ! -f "$firewall_stage/ready" ] || return 0
+    if uses_apk; then
+        stage_luci_source firewall "$firewall_stage/data" || die "fw3 防火墙页面源码准备失败"
+        touch "$firewall_stage/ready"
+        return 0
+    fi
     mkdir -p "$firewall_stage/data" || die "创建防火墙原生页面准备目录失败"
     for firewall_package in luci-app-firewall luci-i18n-firewall-zh-cn; do
         fetch_openwrt_luci_8080_package "${firewall_package}_${OPENWRT_LUCI_8080_THEME_VERSION}_all.ipk" \
@@ -65263,7 +67425,9 @@ EOF_OPENWRT_LUCI_8080_APPLY
 
 
 prepare_openwrt_luci_8080_packages() {
-    if [ "${1:-}" = argon ]; then
+    if [ "${1:-}" = argon ] && uses_apk; then
+        stage_luci_source argon "$WORKDIR/argon-8080/data" || die "Argon 主题源码准备失败"
+    elif [ "${1:-}" = argon ]; then
         fetch_openwrt_luci_8080_package "${OPENWRT_LUCI_8080_ARGON_URL##*/}" "$WORKDIR/argon-8080/luci-theme-argon.ipk" \
             "https://gh-proxy.com/$OPENWRT_LUCI_8080_ARGON_URL" "$OPENWRT_LUCI_8080_ARGON_URL"
         extract_ipk_archive "$WORKDIR/argon-8080/luci-theme-argon.ipk" "$WORKDIR/argon-8080/pkg"
@@ -65587,6 +67751,10 @@ write_openwrt_luci_8080_plugin_state() {
     cat > "$OPENWRT_LUCI_8080_ROOT/plugin-state.lua" <<'EOF_OPENWRT_LUCI_8080_PLUGIN_STATE'
 local fs = require "nixio.fs"
 local M = {}
+local release = (fs.readfile("/etc/openwrt_release") or ""):match("DISTRIB_RELEASE='(%d+%.%d+)")
+local apk = release == "25.12" or (release ~= "21.02" and fs.access("/lib/apk/db/installed"))
+local database = apk and "/lib/apk/db/installed" or "/usr/lib/opkg/status"
+local metadata = apk and "/lib/apk/meta/*.json" or "/usr/lib/opkg/meta/*.json"
 local function record(rows, path)
 	local st = fs.stat(path)
 	if st then
@@ -65597,9 +67765,9 @@ local function record(rows, path)
 end
 local function index_rows()
 	local rows = { "luci8080-plugin-state-v1" }
-	record(rows, "/usr/lib/opkg/status")
+	record(rows, database)
 	for _, pattern in ipairs({ "/usr/lib/lua/luci/controller/*.lua",
-		"/usr/lib/lua/luci/controller/*/*.lua", "/usr/lib/opkg/meta/*.json" }) do
+		"/usr/lib/lua/luci/controller/*/*.lua", metadata }) do
 		for path in (fs.glob(pattern) or function() end) do record(rows, path) end
 	end
 	return rows
@@ -65677,7 +67845,7 @@ end
 function M.entries()
 	local entries = {}
 	local json = require "luci.jsonc"
-	for path in (fs.glob("/usr/lib/opkg/meta/*.json") or function() end) do
+	for path in (fs.glob(metadata) or function() end) do
 		local ok, meta = pcall(json.parse, fs.readfile(path) or "")
 		if ok and type(meta) == "table" and type(meta.entry) == "string" then
 			local route = meta.entry:match("^/cgi%-bin/luci/(admin/[^?#]+)")
@@ -65809,6 +67977,7 @@ local function copy(src, dst)
 	assert(fs.copy(src, dst), "复制软件包状态失败: " .. src)
 end
 local function active(instance)
+	if fs.access("/rom/lib/apk/db/installed") then return false end
 	local model = read(instance .. "/model.display"):match("[^\r\n]+")
 	if model ~= "NRadio_C8-688" and model ~= "NRadio_C5800-650" and
 	   model ~= "NRadio_C5800-688" and model ~= "NRadio_NBCPE" then return false end
@@ -65988,6 +68157,11 @@ end
 local function main()
 	if mode == "--run" then
 		local instance = assert(table.remove(arg, 1))
+		local release = read("/etc/openwrt_release"):match("DISTRIB_RELEASE='([^']+)'") or ""
+		for _, value in ipairs(arg) do
+			assert(not (release:match("^25%.12") and value:match("%.ipk$")), "此固件使用 APK")
+			assert(not (release:match("^21%.02") and value:match("%.apk$")), "此固件使用 IPK")
+		end
 		if not active(instance) then
 			nixio.exec("/bin/sh", "-c", "exec is-opkg " .. command("", arg):sub(4))
 			return 127
@@ -66037,6 +68211,7 @@ EOF_ISTORE_8080_STORAGE
 
 ensure_openwrt_luci_8080_istore_argon_dependency() {
     local istore_argon_source istore_argon_work istore_argon_fixed
+    uses_apk && return 0
     prepare_openwrt_luci_8080_storage
     [ "$OPENWRT_LUCI_8080_STORAGE_LABEL" = rootfs_2nd ] || return 0
     istore_argon_source="$OPENWRT_LUCI_8080_ROOT/packages/${OPENWRT_LUCI_8080_ARGON_URL##*/}"
@@ -66067,6 +68242,69 @@ EOF_ISTORE_ARGON_DEPENDENCY
     lua /usr/libexec/nradio-istore-8080/storage.lua --run "$OPENWRT_LUCI_8080_ROOT" opkg install "$istore_argon_fixed" || die "iStore Argon 依赖安装失败"
 }
 
+fetch_istore_native_apk() (
+    dest="$1"; repo="$2"; file="$3"; digest="$4"
+    if [ -s "$dest" ] && printf '%s  %s\n' "$digest" "$dest" | sha256sum -c - >/dev/null 2>&1; then exit 0; fi
+    download_from_urls "$dest" "https://istore.istoreos.com/repo-apk/$repo/$file" "https://repo.istoreos.com/repo-apk/$repo/$file" || exit 1
+    verify_download_digest "$dest" "$digest"
+)
+
+stage_quickstart_apk() (
+    umask 022
+    kind="$1"; stage="$2"; cache="$3"; cpu="$4"
+    case "$kind" in
+        core) case "$cpu" in aarch64_generic|aarch64_cortex-*) ;; *) exit 1 ;; esac
+            file=quickstart-0.13.0-r1.apk; repo=aarch64_generic/nas; digest=e113fa6816f5c344a80e1bdf740ef773554de3470c29962e51b8cdc37331bd9e ;;
+        luci) file=luci-app-quickstart-0.12.10-r1.apk; repo=all/nas_luci; digest=9d6114944184fb1afd2f3e1f9c27dd6dd9d9794ec45374d99674f6733ad40ddf ;;
+        zh) file=luci-i18n-quickstart-zh-cn-26.247.42887~c3af221.apk; repo=all/nas_luci; digest=ca320097dbc51b85e191fc737e7302bee8adf0fa97938ebe9be8b49f2817717e ;;
+        *) exit 1 ;;
+    esac
+    fetch_istore_native_apk "$cache/$file" "$repo" "$file" "$digest" || exit 1
+    mkdir -p "$stage/data" "$stage/control"
+    apk adbdump --format json "$cache/$file" > "$stage/meta.json" || exit 1
+    if [ "$kind" = core ]; then
+        mkdir -p "$stage/upstream"
+        apk extract --allow-untrusted --destination "$stage/upstream" "$cache/$file" || exit 1
+        for path in usr/sbin/quickstart usr/share/quickstart/manuf usr/libexec/quickstart/dhcpvalid.sh etc/config/quickstart etc/init.d/quickstart; do
+            mkdir -p "$stage/data/${path%/*}"
+            cp -p "$stage/upstream/$path" "$stage/data/$path" || exit 1
+        done
+    else
+        apk extract --allow-untrusted --destination "$stage/data" "$cache/$file" || exit 1
+    fi
+)
+
+build_quickstart_home_apk() (
+    umask 022
+    kind="$1"; stage="$2"; output="$3"
+    meta="$stage/meta.json"
+    upstream="$(jsonfilter -i "$meta" -e '@.info.name')"
+    case "$kind:$upstream" in
+        core:quickstart) name=nradio-quickstart-home ;;
+        luci:luci-app-quickstart) name=luci-app-nradio-quickstart-home ;;
+        zh:luci-i18n-quickstart-zh-cn) name=luci-i18n-nradio-quickstart-home-zh-cn ;;
+        *) exit 1 ;;
+    esac
+    version="$(jsonfilter -i "$meta" -e '@.info.version')"
+    arch="$(jsonfilter -i "$meta" -e '@.info.arch')"
+    if [ "$kind" = core ]; then arch="$(get_primary_arch)"; fi
+    deps="$(jsonfilter -i "$meta" -e '@.info.depends[*]' | awk -v kind="$kind" '
+        kind=="core" && $0=="mdadm" {next}
+        kind=="luci" && $0=="quickstart" {print "nradio-quickstart-home"; next}
+        kind=="luci" && $0=="luci-lua-runtime" {print "luci-base luci-mod-nradio-v3"; next}
+        kind=="zh" && $0=="luci-app-quickstart" {print "luci-app-nradio-quickstart-home"; next}
+        {print}
+    ' | tr '\n' ' ')"
+    lists="$stage/data/lib/apk/packages"
+    mkdir -p "$lists"
+    rm -f "$lists/$upstream.list"
+    [ "$kind" != core ] || printf '%s\n' /etc/config/quickstart > "$lists/$name.conffiles"
+    (cd "$stage/data" && find . ! -type d | sed 's|^\.||') > "$lists/$name.list"
+    "$APK_BUILDER" mkpkg --files "$stage/data" --output "$output" --info "name:$name" \
+        --info "version:$version" --info "arch:$arch" --info "depends:$deps !$upstream" \
+        --info "origin:nradio/$name" --info "description:QuickStart home for NROS"
+)
+
 install_quickstart_8080_home() {
     local qs_work qs_stage qs_data qs_kind qs_file qs_repo qs_live_work qs_wait qs_arch
     require_c2000max_storage_ready
@@ -66074,6 +68312,8 @@ install_quickstart_8080_home() {
     require_openwrt_luci_8080_supported_model
     prepare_openwrt_luci_8080_storage
     [ -s "$OPENWRT_LUCI_8080_CGI" ] || die "请先安装 8080 页面"
+    ensure_argon_8080_istore || return 1
+    if uses_apk; then ensure_full_ip_apk || die "QuickStart 需要当前固件的 ip-full"; fi
     if [ "$OPENWRT_LUCI_8080_STORAGE_LABEL" = rootfs_2nd ]; then
         qs_work="$ROOTFS_2ND_STORAGE_APPS_DIR/istore-root/.nradio-quickstart"
         qs_data="$ROOTFS_2ND_STORAGE_APPS_DIR/quickstart-home"
@@ -66089,6 +68329,10 @@ install_quickstart_8080_home() {
     log "QuickStart 首页适配：机型 $openwrt_luci_8080_storage_model，架构 $qs_arch"
     log "安装位置: $OPENWRT_LUCI_8080_STORAGE_LABEL；数据及缓存: $qs_data"
     for qs_kind in core luci zh; do
+        if uses_apk; then
+            stage_quickstart_apk "$qs_kind" "$qs_stage/$qs_kind" "$qs_work" "$qs_arch" || die "准备 QuickStart $qs_kind 原生 APK 失败"
+            continue
+        fi
         case "$qs_kind" in
             core) qs_file="quickstart_0.13.0-1_${qs_arch}.ipk"; qs_repo="$qs_arch/nas" ;;
             luci) qs_file='luci-app-quickstart_0.12.10-r1_all.ipk'; qs_repo='all/nas_luci' ;;
@@ -66113,7 +68357,7 @@ install_quickstart_8080_home() {
             tar -xzf "$qs_stage/$qs_kind/pkg/data.tar.gz" -C "$qs_stage/$qs_kind/data"
         fi
     done
-    lua - "$qs_stage" "$qs_data" <<'EOF_NRADIO_QUICKSTART_HOME'
+    lua - "$qs_stage" "$qs_data" "$NRADIO_PACKAGE_FORMAT" <<'EOF_NRADIO_QUICKSTART_HOME'
 local fs = require "nixio.fs"
 local stage, data = assert(arg[1]), assert(arg[2])
 local function read(path) return assert(fs.readfile(path), path) end
@@ -66128,7 +68372,7 @@ local names = {
     luci = { "luci-app-quickstart", "luci-app-nradio-quickstart-home" },
     zh = { "luci-i18n-quickstart-zh-cn", "luci-i18n-nradio-quickstart-home-zh-cn" }
 }
-for kind, nameset in pairs(names) do
+for kind, nameset in pairs(arg[3] == "ipk" and names or {}) do
     local path = stage .. "/" .. kind .. "/control/control"
     local value = read(path)
     value = replace(value, "Package: " .. nameset[1] .. "\n", "Package: " .. nameset[2] .. "\n")
@@ -66375,6 +68619,19 @@ write(path, source)
 assert(require("luci.template.parser").parse(path))
 EOF_NRADIO_QUICKSTART_HOME
     [ "$?" -eq 0 ] || die "准备 QuickStart 首页适配包失败"
+    if uses_apk; then
+        prepare_apk_builder
+        for qs_kind in core luci zh; do
+            build_quickstart_home_apk "$qs_kind" "$qs_stage/$qs_kind" "$qs_stage/$qs_kind.apk" || die "构建 QuickStart $qs_kind APK 失败"
+        done
+        nradio_apk --cache-predownload add --allow-untrusted "$qs_stage/core.apk" "$qs_stage/luci.apk" "$qs_stage/zh.apk" || die "安装 QuickStart 原生 APK 失败"
+        for qs_file in /etc/uci-defaults/50_luci-quickstart /etc/uci-defaults/luci-i18n-quickstart-zh-cn; do
+            [ -f "$qs_file" ] || continue
+            ( . "$qs_file" ) && rm -f "$qs_file" || die "应用 QuickStart 默认设置失败：$qs_file"
+        done
+        rm -f /tmp/luci-indexcache /tmp/luci-indexcache.*
+        /etc/init.d/rpcd reload || return 1
+    else
     for qs_kind in core luci zh; do
         tar -czf "$qs_stage/$qs_kind/pkg/control.tar.gz" -C "$qs_stage/$qs_kind/control" .
         tar -czf "$qs_stage/$qs_kind/pkg/data.tar.gz" -C "$qs_stage/$qs_kind/data" .
@@ -66390,6 +68647,7 @@ EOF_NRADIO_QUICKSTART_HOME
         mkdir -p "$qs_work/opkg-cache" "$qs_work/tmp"
         is-opkg opkg --cache "$qs_work/opkg-cache" --tmp-dir "$qs_work/tmp" install \
             "$qs_stage/core.ipk" "$qs_stage/luci.ipk" "$qs_stage/zh.ipk" || die "QuickStart 首页适配包安装失败"
+    fi
     fi
     /etc/init.d/quickstart enable
     /etc/init.d/quickstart restart
@@ -68185,7 +70443,7 @@ while sleep 15; do
     [ "$(cat "$root/theme.active" 2>/dev/null)" = argon ] || continue
     [ ! -d /var/run/nradio-plugin-assistant.lock ] || continue
     sync_lan || { mark_error '更新 8080 LAN 监听失败，稍后自动重试'; continue; }
-    pidof opkg >/dev/null 2>&1 && continue
+    pidof apk opkg >/dev/null 2>&1 && continue
     index="$(lua "$root/plugin-state.lua" --index-snapshot)" || { mark_error '读取插件索引失败'; continue; }
     ticks=$((ticks + 1))
     if [ "$index" = "$last_index" ] && [ -z "$pending" ] && [ "$ticks" -lt 4 ] && [ ! -f "$root/plugins.sync-error" ]; then
@@ -68235,15 +70493,52 @@ EOF_OPENWRT_LUCI_8080_SYNC_INIT
     /etc/init.d/nradio-luci8080-sync restart
 }
 
+istore_apk_index_ready() {
+    [ -s /tmp/is-root/etc/apk.conf ] &&
+        APK_CONFIG=/tmp/is-root/etc/apk.conf apk --no-network query --from repositories --fields name luci-app-store 2>/dev/null | grep -Fxq 'Name: luci-app-store'
+}
+
+refresh_istore_apk_index() {
+    istore_apk_index_ready && return 0
+    /bin/is-opkg update && istore_apk_index_ready
+}
+
 ensure_argon_8080_istore() {
     local istore_installer istore_url
     if [ -s /usr/lib/lua/luci/controller/store.lua ] &&
        [ -s /www/luci-static/istore/index.js ] &&
-       [ -s /etc/init.d/tasks ] && command -v is-opkg >/dev/null 2>&1; then
+       [ -s /etc/init.d/tasks ] && command -v is-opkg >/dev/null 2>&1 &&
+       { ! uses_apk || apk info --installed taskd luci-lib-xterm luci-lib-taskd luci-app-store >/dev/null 2>&1; }; then
+        if uses_apk; then
+            refresh_istore_apk_index || log "iStore 已安装，但当前读不到在线应用索引，可稍后重试更新"
+        fi
         log "iStore: 已安装，接入 8080 原生菜单"
         return 0
     fi
     require_c2000max_storage_ready
+    if uses_apk; then
+        local store_stage="$WORKDIR/istore-apk" store_cache="/var/run/nradio-plugin-assistant/istore-apk" pkg file digest
+        mkdir -p "$store_stage" "$store_cache"
+        set --
+        for pkg in taskd luci-lib-xterm luci-lib-taskd luci-app-store; do
+            case "$pkg" in
+                taskd) file=taskd-1.0.3-r2.apk; digest=0283c9702d737e75241a8465a3bce32196d35cc4e7e349e1df0c4a90d126144a ;;
+                luci-lib-xterm) file=luci-lib-xterm-4.18.0.apk; digest=6e8a0e76ade6b5b0ffef39a18a4e77273847e39e82e903551ba3c5dd9c46f804 ;;
+                luci-lib-taskd) file=luci-lib-taskd-1.0.26.apk; digest=ad073b8250b7b4e9b68390e7d48a365cd3baba870085fc4b17158956b335e69d ;;
+                luci-app-store) file=luci-app-store-0.2.1-r1.apk; digest=714258ac76abf7cd4100609ff2b596371e2e8f58e6c58e2b75f300260beedf89 ;;
+            esac
+            fetch_istore_native_apk "$store_cache/$file" all/store "$file" "$digest" || die "$pkg 的 APK 下载或校验失败"
+            if [ "$pkg" = taskd ]; then set -- "$@" "$store_cache/$file"; else
+                prepare_nradio_apk "$store_cache/$file" "$store_stage/$pkg.apk" "$pkg" || die "$pkg 的 NROS LuCI 依赖适配失败"
+                set -- "$@" "$store_stage/$pkg.apk"
+            fi
+        done
+        ensure_opkg_update || die "更新当前固件的 APK 索引失败"
+        nradio_apk --cache-predownload add --allow-untrusted "$@" || die "iStore 原生 APK 安装失败"
+        [ -x /bin/is-opkg ] || die "iStore 软件管理入口缺失"
+        refresh_istore_apk_index || log "iStore 已安装，但当前读不到在线应用索引，可稍后重试更新"
+        return 0
+    fi
     istore_installer="$WORKDIR/istore-reinstall.run"
     istore_url='https://raw.githubusercontent.com/linkease/openwrt-app-actions/main/applications/luci-app-systools/root/usr/share/systools/istore-reinstall.run'
     mkdir -p "$WORKDIR" || die "创建 iStore 安装临时目录失败"
@@ -87267,7 +89562,11 @@ run_menu_feature() {
     feature_choice="$1"
     show_support_page_hint='0'
 
-    case "$feature_choice" in 33|34) ;; *) require_nradio_menu_environment ;; esac
+    case "$feature_choice" in
+        16) require_supported_nradio_model_environment ;;
+        33|34) ;;
+        *) require_nradio_menu_environment ;;
+    esac
     require_menu_feature_supported_for_current_model "$feature_choice"
 
     case "$feature_choice" in
@@ -87413,12 +89712,26 @@ run_menu_feature() {
             ;;
         36)
             MENU_ACTION_COMPLETED='0'
-            if apply_openclash_adguard_preset; then
-                record_action_history "1 > 11" "OpenClash + AdGuard 联合设置" "PASS" "${BACKUP_DIR:-}"
-                MENU_ACTION_COMPLETED='1'
-            else
-                log '联合设置未完成，请查看上方实际错误；返回菜单，不记录成功。'
+            joint_status=0
+            if [ "${2:-}" = '--douyin-only' ]; then
+                apply_openclash_adguard_preset --douyin-only || joint_status=$?
+                MENU_ACTION_STATUS=$joint_status
+                return 0
             fi
+            apply_openclash_adguard_preset || joint_status=$?
+            case "$joint_status" in
+                0|20)
+                    joint_result='PASS'
+                    [ "$joint_status" != 20 ] || joint_result='PENDING'
+                    record_action_history "1 > 11" "OpenClash + AdGuard 联合设置" "$joint_result" "${BACKUP_DIR:-}"
+                    MENU_ACTION_COMPLETED='1'
+                    MENU_ACTION_STATUS=$joint_status
+                    ;;
+                *)
+                    MENU_ACTION_STATUS=$joint_status
+                    log '联合设置未完成，请查看上方错误。'
+                    ;;
+            esac
             ;;
         *)
             die_menu_input_issue "$feature_choice"
@@ -87465,7 +89778,7 @@ common_plugin_menu() {
         mt5700_menu_version="$(get_installed_package_version "$MT5700_PACKAGE_NAME" 2>/dev/null || true)"
         print_menu_item 9 "MT5700 WebUI${mt5700_menu_version:+ $mt5700_menu_version}"
         print_menu_item 10 'Open-Box'
-        print_menu_item 11 'OpenClash + AdGuard 一键设置' '安装完成并导入 YAML 后使用'
+        print_menu_item 11 'OpenClash + AdGuard 一键设置'
         print_menu_item 0 '返回上级'
         print_menu_prompt '0-11'
         read_category_choice
@@ -87484,7 +89797,7 @@ common_plugin_menu() {
             11) submenu_feature='36' ;;
             *) die_menu_input_issue "$UI_READ_RESULT" ;;
         esac
-        run_menu_feature "$submenu_feature"
+        run_menu_feature "$submenu_feature" "${1:-}"
         return 0
     done
 }
@@ -88328,6 +90641,29 @@ docker_ensure_opkg_update() {
 
 docker_install_packages_to_expand_disk() {
     export TMPDIR="$DOCKER_TMP_DIR"
+    if uses_apk; then
+        local kernel_version kernel_hash kernel_rev target_base kmods_feed feeds
+        feeds="$(nradio_apk_repositories)" || return 1
+        nradio_apk --cache-dir "$DOCKER_PACKAGE_DIR" update || die "更新 Docker 的固件 APK 索引失败"
+        set -- --cache-dir "$DOCKER_PACKAGE_DIR"
+        if ! nradio_apk "$@" add --simulate docker dockerd > "$WORKDIR/docker-solver.log" 2>&1; then
+            cat "$WORKDIR/docker-solver.log" >&2
+            kernel_version="$(get_installed_package_version kernel)"
+            kernel_hash="${kernel_version#*~}"; kernel_hash="${kernel_hash%-r*}"
+            kernel_rev="${kernel_version##*-r}"
+            target_base="$(awk -v target="/targets/$NRADIO_OPENWRT_TARGET/packages/packages.adb" 'index($1,target) {sub(/\/packages\/packages\.adb$/,"",$1); print $1; exit}' "$feeds")"
+            case "$kernel_hash" in ''|*[!0-9a-f]*) die "无法读取当前内核 ABI：$kernel_version" ;; esac
+            case "$kernel_rev" in ''|*[!0-9]*) die "无法读取当前内核包修订号：$kernel_version" ;; esac
+            [ -n "$target_base" ] || die "缺少当前目标 $NRADIO_OPENWRT_TARGET 的内核模块源"
+            kmods_feed="$target_base/kmods/${kernel_version%%\~*}-$kernel_rev-$kernel_hash/packages.adb"
+            set -- "$@" -X "$kmods_feed"
+            nradio_apk "$@" update && nradio_apk "$@" add --simulate docker dockerd ||
+                die "当前 Docker 依赖无法满足，内核 $kernel_version，对应索引 $kmods_feed"
+        fi
+        nradio_apk "$@" --cache-predownload add docker dockerd || die "Docker 原生 APK 安装失败"
+        docker_payload_manifest_prepare
+        return 0
+    fi
     docker_ensure_opkg_update
     log "缓存:   Docker package cache = $DOCKER_PACKAGE_DIR"
     log "缓存:   Docker workdir = $WORKDIR"
@@ -89098,9 +91434,10 @@ install_docker_plugin() {
 
     log_stage 5 6 "接入 NRadio 应用商店"
     write_plugin_uninstall_assets
-    docker_version="$(docker_get_feed_package_field openwrt_packages dockerd Version 2>/dev/null || true)"
+    docker_version="$(get_installed_package_version dockerd)"
+    if [ -z "$docker_version" ] && ! uses_apk; then docker_version="$(docker_get_feed_package_field openwrt_packages dockerd Version 2>/dev/null || true)"; fi
     [ -n "$docker_version" ] || docker_version="$(dockerd --version 2>/dev/null | sed -n 's/.*version \([^, ]*\).*/\1/p' | sed -n '1p' || true)"
-    [ -n "$docker_version" ] || docker_version="$SCRIPT_VERSION"
+    [ -n "$docker_version" ] || docker_version='未知'
     docker_size="$(docker_cached_package_size)"
     backup_file "$CFG"
     game_accel_set_appcenter_entry "$DOCKER_APP_NAME" "$DOCKER_PACKAGE_NAME" "$docker_version" "$docker_size" "$DOCKER_ROUTE" "$DOCKER_CONTROLLER" "$DOCKER_ICON_NAME"
@@ -89120,8 +91457,7 @@ install_docker_plugin() {
 
 qiyou_version() {
     qy_version="$(sed -n 's/^VERSION=//p' /tmp/qy/etc/PKG_INFO 2>/dev/null | head -n 1)"
-    [ -n "$qy_version" ] || qy_version='1.2.1'
-    printf '%s\n' "$qy_version"
+    printf '%s\n' "${qy_version:-未知}"
 }
 
 qiyou_size() {
@@ -89420,14 +91756,14 @@ qiyou_install_integrated() {
     require_c2000max_storage_ready
     game_accel_require_appcenter
     confirm_or_exit "确认安装奇游联机宝官方脚本并接入 NRadio 应用商店吗？"
-    command -v opkg >/dev/null 2>&1 || die "系统没有 opkg，无法按奇游官方方式安装依赖"
     log "[1/4] 下载奇游官方安装脚本"
     download_file "$QIYOU_INSTALLER_URL" "/tmp/qiyou-install.sh" || die "下载奇游入口脚本失败"
-    grep -q 'qyplug.sh' /tmp/qiyou-install.sh 2>/dev/null || die "奇游入口脚本内容异常，已停止执行"
+    grep -Fq 'static.qiyou.cn/upgrade/ljb/plugin/' /tmp/qiyou-install.sh || die "奇游入口脚本内容异常，已停止执行"
     sh -n /tmp/qiyou-install.sh >/dev/null 2>&1 || die "奇游入口脚本语法异常，已停止执行"
     log "[2/4] 安装奇游依赖"
-    ensure_opkg_update || die "opkg update 失败，已停止奇游依赖安装"
-    opkg install curl kmod-tun ip-full || die "安装 curl/kmod-tun/ip-full 失败"
+    ensure_opkg_update || die "$NRADIO_PACKAGE_FORMAT 索引更新失败，已停止奇游依赖安装"
+    if uses_apk; then ensure_full_ip_apk || die "奇游 ip-full 安装失败"; fi
+    ensure_packages curl kmod-tun ip-full || die "安装 curl/kmod-tun/ip-full 失败"
     log "[3/4] 执行奇游官方安装脚本"
     sh /tmp/qiyou-install.sh || die "奇游官方安装脚本执行失败"
     sleep 2
@@ -89481,11 +91817,7 @@ leigod_version() {
     if [ -f /usr/sbin/leigod/acc_version.ini ]; then
         lg_version="$(awk -F= '/version|VERSION|Ver|VER/ {print $2; exit}' /usr/sbin/leigod/acc_version.ini 2>/dev/null | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
     fi
-    if [ -z "$lg_version" ] && [ -f /usr/sbin/leigod/plugin_common.sh ]; then
-        lg_version="$(grep -m 1 '^download_base_url=' /usr/sbin/leigod/plugin_common.sh 2>/dev/null | sed 's/^download_base_url=//' | sed 's/"//g')"
-    fi
-    [ -n "$lg_version" ] || lg_version='LeigodAcc'
-    printf '%s\n' "$lg_version"
+    printf '%s\n' "${lg_version:-未知}"
 }
 
 leigod_size() {
@@ -89702,7 +92034,11 @@ nradio_leigod_prepare_deps() {
     opkg_install() {
         local pkg="$1" output rc
         log "安装依赖包: ${pkg}"
-        output=$(opkg install "$pkg" 2>&1)
+        if [ "$NRADIO_PACKAGE_FORMAT" = apk ]; then
+            output=$(apk --repositories-file "$NRADIO_APK_FEEDS" --timeout 20 --cache-predownload add "$pkg" 2>&1)
+        else
+            output=$(opkg install "$pkg" 2>&1)
+        fi
         rc=$?
         [ -z "$output" ] || printf '%s\n' "$output" | tee -a "${LOG_FILE:-/tmp/leigod_acc_install.log}"
         if [ "$rc" -eq 0 ]; then
@@ -89790,20 +92126,19 @@ leigod_install_integrated() {
 已经安装雷神时，建议优先使用“检测已安装并接入应用商店”。
 EOF_LEIGOD_RISK
     confirm_or_exit "确认安装雷神官方脚本并接入 NRadio 应用商店吗？"
-    command -v opkg >/dev/null 2>&1 || die "系统没有 opkg，无法自动安装雷神依赖"
     log "[1/4] 下载雷神官方安装脚本"
     download_file "$LEIGOD_INSTALLER_URL" "/tmp/leigod-plugin-install.sh" || die "下载雷神官方安装脚本失败"
     leigod_prepare_installer_compat || die "写入雷神安装兼容处理失败"
     log "[2/4] 安装雷神依赖"
-    ensure_opkg_update || die "opkg update 失败，已停止雷神依赖安装"
+    ensure_opkg_update || die "$NRADIO_PACKAGE_FORMAT 索引更新失败，已停止雷神依赖安装"
     lg_dep_failed=''
     for lg_pkg in curl libpcap iptables kmod-ipt-nat iptables-mod-tproxy kmod-ipt-ipset ipset kmod-tun kmod-ipt-tproxy tc-full conntrack miniupnpd luci-app-upnp; do
         if [ "$lg_pkg" = "miniupnpd" ] && command -v miniupnpd >/dev/null 2>&1; then
             continue
         fi
-        if ! opkg list-installed 2>/dev/null | grep -q "^$lg_pkg "; then
+        if ! package_installed "$lg_pkg"; then
             log "安装依赖：$lg_pkg"
-            if ! opkg install "$lg_pkg"; then
+            if ! ensure_packages "$lg_pkg"; then
                 lg_dep_failed="${lg_dep_failed} $lg_pkg"
             fi
         fi
@@ -89818,7 +92153,9 @@ EOF_LEIGOD_RISK
         /etc/init.d/miniupnpd enable >/dev/null 2>&1 || true
     fi
     log "[3/4] 执行雷神官方安装脚本"
-    sh /tmp/leigod-plugin-install.sh || die "雷神官方安装脚本执行失败"
+    local lg_feed=''
+    if uses_apk; then lg_feed="$(nradio_apk_repositories)" || return 1; fi
+    NRADIO_PACKAGE_FORMAT="$NRADIO_PACKAGE_FORMAT" NRADIO_APK_FEEDS="$lg_feed" sh /tmp/leigod-plugin-install.sh || die "雷神官方安装脚本执行失败"
     sleep 2
     leigod_installed || die "安装后仍未检测到 /usr/sbin/leigod/acc-gw.router.*"
     leigod_install_assets "[4/4] 写入雷神应用商店接入文件"
@@ -90099,7 +92436,8 @@ main_menu() {
 
     if [ -n "$choice" ]; then
         MENU_ACTION_COMPLETED='0'
-        case "$choice" in 1|2|3|4) require_nradio_menu_environment ;; esac
+        MENU_ACTION_STATUS=0
+        case "$choice" in 1|2|3) require_nradio_menu_environment ;; esac
         if is_current_model_ak798; then
             case "$choice" in
                 0|4|5) ;;
@@ -90117,7 +92455,8 @@ main_menu() {
                 return 0
                 ;;
             1)
-                common_plugin_menu
+                common_plugin_menu "${2:-}"
+                return "$MENU_ACTION_STATUS"
                 ;;
             2)
                 network_route_menu
@@ -90162,8 +92501,9 @@ main_menu() {
         print_menu_prompt "$menu_choice_prompt"
         read_category_choice
         MENU_ACTION_COMPLETED='0'
+        MENU_ACTION_STATUS=0
 
-        case "$UI_READ_RESULT" in 1|2|3|4) require_nradio_menu_environment ;; esac
+        case "$UI_READ_RESULT" in 1|2|3) require_nradio_menu_environment ;; esac
         if is_current_model_ak798; then
             case "$UI_READ_RESULT" in
                 0|4|5) ;;
@@ -90201,9 +92541,17 @@ main_menu() {
                 ;;
         esac
 
-        [ "${MENU_ACTION_COMPLETED:-0}" = '1' ] && return 0
+        [ "${MENU_ACTION_COMPLETED:-0}" = '1' ] && return "$MENU_ACTION_STATUS"
     done
 }
+
+if ! detect_package_platform; then
+    die "无法匹配 OpenWrt ${NRADIO_OPENWRT_RELEASE:-未知} 与本机包数据库；已停止，未调用 opkg 或 apk 安装"
+fi
+if [ "${1:-}" = '--package-platform' ]; then
+    printf 'OpenWrt=%s target=%s format=%s arch=%s kernel=%s\n' "$NRADIO_OPENWRT_RELEASE" "$NRADIO_OPENWRT_TARGET" "$NRADIO_PACKAGE_FORMAT" "$(get_primary_arch)" "$(uname -r)"
+    exit 0
+fi
 
 if [ "${1:-}" = '--verify-argon8080-code' ]; then
     require_root
@@ -90258,10 +92606,10 @@ fi
 
 if [ "${1:-}" = '--refresh-cn-dns-data' ]; then
     require_root
-    acquire_script_lock
-    # Use the same complete path as 1 > 11: lists, running DNS and capture.
-    apply_openclash_adguard_preset || exit $?
-    exit 0
+    command -v flock >/dev/null 2>&1 || acquire_script_lock
+    # Dispatch the actual 1 > 11 action even if a package menu holds the global lock.
+    run_menu_feature 36
+    exit "${MENU_ACTION_STATUS:-0}"
 fi
 
 if [ "${1:-}" = '--tune-openclash-runtime' ]; then
@@ -90330,6 +92678,12 @@ if [ "${1:-}" = '--repair-openclash-dashboard' ]; then
     patch_openclash_dashboard_buttons || die "哈基米面板按钮修复失败"
     log "哈基米面板与快捷操作按钮已修复，重新打开运行状态页生效"
     exit 0
+fi
+
+if [ "${1:-}" = '--adguard-phone-privacy' ]; then
+    require_root
+    apply_openclash_adguard_preset --adguard-phone-privacy
+    exit $?
 fi
 
 if [ "${1:-}" = '--repair-openclash-mwan' ]; then
