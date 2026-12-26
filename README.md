@@ -2,15 +2,15 @@
 
 NRadio 官方 NROS 路由器使用的 SSH 菜单脚本。
 
-- 当前版本：`V3.3.5`（2026-11-24）
+- 当前版本：`V3.3.7`（2026-12-26）
 - 公开版本：以 GitHub Releases 页面为准
-- 当前功能：C5800-688 NROS 2.4.1 应用商店适配、MAX / Ultra 新旧 SD 挂载、OpenClash + AdGuard 联合设置、基站时段监听，以及 8080 原生页面与双栈多线分流。
+- 当前功能：NROS 3.0 的 APK 安装、NROS 2.x 的 IPK 安装、MAX / Ultra 新旧 SD 挂载、OpenClash + AdGuard 联合设置、基站时段监听，以及 8080 原生页面与双栈多线分流。
 - 公网页：[https://nradio.mayebano.shop/](https://nradio.mayebano.shop/)
 - GitHub Releases：[发布页](https://github.com/561410590/ssh-nradio-plugin-installer/releases)
 
 ## 当前维护状态
 
-总脚本、支持页、仓库资料与检查规则使用 `V3.3.5`。脚本代理下载读取 GitHub `main`，支持页的 Mesh 与 AK68-798 透传插件使用同站文件。GitHub Release 与网站部署状态分别以发布页及部署结果为准。
+总脚本与支持页使用 `V3.3.7`。本地打开支持页时下载工作区脚本，在线下载指向 GitHub `main`。
 
 ## Mesh组网插件 1.20.1-4
 
@@ -45,12 +45,11 @@ NRadio 官方 NROS 路由器使用的 SSH 菜单脚本。
 | `NRadio_C5800-650` | `HC-WT9120` | NROS 2.x |
 | `NRadio_C5800-688` | `HC-WT9126` | NROS 2.x |
 | `NRadio_NBCPE` | `HC-WT9111` / `NRADIO-WT9111` | NROS 2.x |
-| `NRadio_C2000MAX` | `HC-WT9303` | NROS 2.x |
+| `NRadio_C2000MAX` | `HC-WT9303` | NROS 2.x；已核对 3.0.1 固件元数据 |
 | `NRadio_C2000Pro` | `UDX710` / `RG200U-CN` | NROS 2.x（有限兼容） |
 | `NRadio_AK68-798` | `HC-WT9194` / `HCMT7987-S256` | NROS 2.x（16 MiB NOR 轻量模式） |
-| `NRadio_C2000Ultra` | `HC-WT9500` / `HCMT7987-SNSD` | NROS 2.x（通用功能、SD 卡检测与 Swap） |
-
-支持页已预告 `NRadio_N5000`，当前为“即将支持、暂未适配”：不属于上表的当前支持范围，总脚本不会识别或放行，请等待正式适配公告。
+| `NRadio_C2000Ultra` | `HC-WT9500` / `HCMT7987-SNSD` | NROS 2.x；3.0.1 插件实测范围见支持页 |
+| `NRadio_N5000` | N5000 | NROS 2.x；已核对 3.0.1 固件元数据 |
 
 标准 OpenWrt 不适用。脚本不是应用商店安装包，也不是固件升级包。
 
@@ -83,6 +82,17 @@ cd /tmp && wget -O ssh-nradio-plugin-installer.sh https://ghproxy.vip/https://gi
 | 游戏加速器 | 奇游、雷神、状态读取和卸载链 |
 | 应用商店与页面美化 | 卡片视觉、状态徽标、手机保存按钮兼容、原厂还原、C2000Pro / AK68-798 轻量应用商店、OpenWrt LuCI 8080、Argon 主题与 iStore 插件接入 |
 | 设备维护与检测 | 统一体检、哈基米依赖修复、封版工具箱、C8/C5800 eMMC 存储扩展、PicoClaw / 鲲鹏小龙虾迁移与还原、通用卸载链、风扇控制、首页 CPU/5G 温度、基站时段监听 V10、硬件加速管理 |
+
+## V3.3.7 更新
+
+- 完整应用商店保留宽屏四列和手机单列，长版本号可换行。系统盘与扩展盘用量分别在 80% 和 90% 变色提醒。
+- C5800-688 适配 NROS 2.4.3 多线策略，沿用原厂权重。DNS 排除已离线的线路，IPv6 叠加按需补充 NAT66。
+- 联合设置修正 OpenClash 节点 DNS 覆写，保留 AdGuardHome 手动订阅、自定义规则和允许列表。手机隐私订阅可单独启用。
+
+## V3.3.6 更新
+
+- 脚本核对 OpenWrt 发行版与包数据库，21.02 用 opkg 安装 IPK，25.12 用 apk 安装 APK。运行 `sh /root/ssh-nradio-plugin-installer.sh --package-platform` 可查看识别结果。
+- C2000Ultra 3.0.1 实机验证了 MosDNS 查询和 DDNS-Go 重启后的管理端口。隔离固件验证了 iStore 与 QuickStart 页面。Docker 客户端可运行，容器服务仍缺少与该固件内核 ABI 匹配的模块。
 
 ## V3.3.5 更新
 
@@ -393,9 +403,9 @@ cd /tmp && wget -O ssh-nradio-plugin-installer.sh https://ghproxy.vip/https://gi
 
 | 文件 | 用途 |
 | --- | --- |
-| `00-current/ssh-nradio-plugin-installer.sh` | V3.3.5 单一总脚本，包含 NROS 2.4.1 应用商店适配、基站时段监听及设备维护 |
+| `00-current/ssh-nradio-plugin-installer.sh` | V3.3.7 单一总脚本，包含 NROS 3.0 软件包适配、基站时段监听及设备维护 |
 | `00-current/nradio-smart-band.sh` | 历史独立开发校验源；旧智能频段已退役，不是当前运行或发布依赖 |
-| `40-server-web/mayebano-support/index.html` | V3.3.5 支持页入口，2026-11-24 更新 |
+| `40-server-web/mayebano-support/index.html` | V3.3.7 支持页入口，2026-12-26 更新 |
 | `40-server-web/mayebano-support/AK68-798-SSH-2222.nr` | AK68-798 SSH 2222 配置恢复包 |
 | `40-server-web/mayebano-support/nradio-ssh-manager.ipk` | C8-788 在 NRadio 应用商店本地安装的 SSH 管理包 |
 | `40-server-web/mayebano-support/nradio-mesh.ipk` | NROS 应用商店本地安装的 Mesh 组网包 |
@@ -433,15 +443,15 @@ sh -n 00-current/ssh-nradio-plugin-installer.sh
 bash -n 00-current/ssh-nradio-plugin-installer.sh
 ```
 
-`CHECKSUMS.txt` 记录 V3.3.5 配套文件；独立 `nradio-smart-band.sh` 不进入发布文件清单。发布前重新核对总脚本、支持页、AK68-798 SSH 配置包、四个插件 IPK 和 `vercel.json` 的 hash 与大小。
+`CHECKSUMS.txt` 记录 V3.3.7 配套文件的 SHA-256 与字节数，涵盖总脚本、支持页及网页资源、AK68-798 SSH 配置包、四个插件 IPK 和 `vercel.json`。
 
 ## 脚本校验
 
 当前脚本：
 
 ```text
-SHA256  e14ebb818db09dce6230080ff64866e396ee39fc7c94ec0cef44ccfc90977982
-Bytes   4028333
+SHA256  f92864d114795682546e948fd520179f9b499da627c7f72fb6a40d9e9cd5ca82
+Bytes   4137133
 Path    00-current/ssh-nradio-plugin-installer.sh
 ```
 

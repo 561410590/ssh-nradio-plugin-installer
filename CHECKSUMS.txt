@@ -1,10 +1,10 @@
-# NRadio V3.3.5 release checksums
+# NRadio V3.3.7 release checksums
 
-Generated from local file contents on 2026-11-24.
+Generated from local file contents on 2026-12-26.
 
 ```text
-e14ebb818db09dce6230080ff64866e396ee39fc7c94ec0cef44ccfc90977982  4028333  00-current/ssh-nradio-plugin-installer.sh
-9dda9fcba33807f3e55684874e03a284272377d1e75d8d8dbbb20adfa4980cac    89435  40-server-web/mayebano-support/index.html
+f92864d114795682546e948fd520179f9b499da627c7f72fb6a40d9e9cd5ca82  4137133  00-current/ssh-nradio-plugin-installer.sh
+94e10a5aa9732cadf74a710099c1d1ff68173a9d34a55e11a592d4f857f99658    81532  40-server-web/mayebano-support/index.html
 970ee082b03762421d585b6538806b184bdce9d7a7ce6e8379915a3b32c727a1      258  40-server-web/mayebano-support/AK68-798-SSH-2222.nr
 13485656cc0f72664db1fb0a82dc645d30e745c6d0158067e15a67f63f46565c     4319  40-server-web/mayebano-support/nradio-ssh-manager.ipk
 6319c33633e3a1f413474f2b1b826e059dc44c26c0816e85b078ac5a5a794541  7499156  40-server-web/mayebano-support/nradio-mesh.ipk
