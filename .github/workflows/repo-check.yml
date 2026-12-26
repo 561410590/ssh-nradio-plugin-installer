@@ -420,7 +420,7 @@ jobs:
           grep -Fq 'PicoClaw' 40-server-web/mayebano-support/index.html
           grep -Fq 'NROS 3.0' 40-server-web/mayebano-support/index.html
           grep -Fq 'OpenWrt 25.12' 40-server-web/mayebano-support/index.html
-          grep -Fq '--install-quickstart8080' 40-server-web/mayebano-support/index.html
+          grep -Fq -- '--install-quickstart8080' 40-server-web/mayebano-support/index.html
           ! grep -q 'ChatGPT 会员' 40-server-web/mayebano-support/index.html || exit 1
           grep -q '动态 Swap' 40-server-web/mayebano-support/index.html
           grep -q '/_vercel/insights/script.js' 40-server-web/mayebano-support/index.html
